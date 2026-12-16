@@ -20,8 +20,8 @@ Design and Analysis of Algorithms project · team names · December 2026
 
 ## 3. What we built
 
-- A phone-first website: setup wizard, today's plan with reasons, the bill line by line, what-if, sources, and a tariff admin page.
-- React + Recharts, FastAPI, SQLAlchemy (SQLite, PostgreSQL ready), Docker, GitHub Actions.
+- A phone-first website: setup from last month's bill (read on the device, every value checked by the person) or by hand, today's plan with reasons, the bill line by line, what-if, sources, and a tariff admin page.
+- Next.js + Tailwind + Recharts, FastAPI, SQLAlchemy (SQLite, PostgreSQL ready), Docker, GitHub Actions.
 - Never breaks a requirement; every figure labelled as an estimate; every rate dated and sourced.
 
 ## 4. Live demo (5 minutes)
@@ -101,8 +101,9 @@ Show `docs/benchmarks/segment_tree.png`, `battery_dp.png`, `string_matching.png`
 
 ## 15. How we know it's right
 
-- 265 automated tests: hand-checked golden bills, property tests, every exact method against brute force, ours against HiGHS, the API end to end.
-- CI on every push; type-checked website; manual checks on phone and desktop, light and dark.
+- 268 automated tests: hand-checked golden bills, property tests, every exact method against brute force, ours against HiGHS, the API end to end.
+- 194 website tests, including the bill reader; the website redesign re-ran every recorded API request and got identical answers.
+- CI on every push (tests, lint, type check, build, both Docker images started together); manual checks on phone, tablet and desktop, light and dark.
 - Two-person rule for every new tariff.
 
 ## 16. Limits and next steps
@@ -116,12 +117,13 @@ Show `docs/benchmarks/segment_tree.png`, `battery_dp.png`, `string_matching.png`
 
 ## Demo script
 
-Run `python -m uvicorn api.main:app --port 8000` beforehand and open http://localhost:8000 on a phone-sized window.
+Beforehand, run the API (`python -m uvicorn api.main:app --port 8000`) and the website (`cd web; npm run build; npm start`), then open http://localhost:3000 in a phone-sized window.
 
-1. **Welcome → "TOU home with 5 kW of solar (Lahore)".** The plan opens on the current month. Point at the estimate notice and the tariff date.
+1. **Home page → Try a sample home → "TOU home with 5 kW of solar (Lahore)".** The plan opens on the current month. Point at the estimate notice and the tariff date.
 2. **Plan: pick July in the month box.** Read two actions and open one "Why?". Show the day chart: load bars, the solar curve, the peak band. Tick one action Done.
 3. **Switch the month to December.** The geyser moves into solar hours; the saving is Rs 9,227 a month.
 4. **Bill tab.** The plan against usual habits, line by line; the weather range; the sources.
 5. **What-if.** 3 kWp more panels: Rs 41,996 a year, payback 7.9 years at the entered cost.
 6. **Algorithms page.** The Dijkstra graph (Rs 32.52 against Rs 6.12), the partition demo, two benchmark plots.
-7. **If time allows:** start a new home, search "pankha" and "pani ki motor" in the appliance step; or show the admin page refusing a draft's creator as its verifier.
+7. **Start from a bill.** On Start, read a bill (a PDF or a photo): show how each value is marked (read, check this, worked out, not found), the checks, and that nothing is used until it's confirmed.
+8. **If time allows:** start a new home by hand, search "pankha" and "pani ki motor" in the appliance step; or show the admin page refusing a draft's creator as its verifier.

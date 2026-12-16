@@ -1,7 +1,7 @@
-"""The website's backend: FastAPI over the bijli engine.
+"""The planner API: FastAPI over the bijli engine. The website (web/, Next.js) forwards /api here.
 
 Run:  python -m uvicorn api.main:app --port 8000
-Then open http://localhost:8000 (after building the site: cd web && npm run build).
+The API's documentation is then at http://localhost:8000/docs; the README says how to run the website.
 
 Households stay in the browser (localStorage) and are sent with each
 request, so planning needs no account. Saving a home to the server files
@@ -24,8 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from bijli.calibration import calibrate
@@ -51,7 +50,6 @@ from .serialize import ESTIMATE_NOTICE, bill_json, chemistry_defaults, plan_json
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCATIONS = json.loads((repository.DATA_DIR / "locations.json").read_text(encoding="utf-8"))["locations"]
-DIST = Path(os.environ.get("BIJLI_WEB_DIST", ROOT / "web" / "dist"))
 BENCHMARKS = ROOT / "docs" / "benchmarks" / "results.json"
 CLIENT_ID = re.compile(r"^[A-Za-z0-9-]{8,64}$")
 
@@ -452,20 +450,10 @@ def sro_rows(body: TextRequest, name: str = Depends(admin)) -> list[dict]:
     return [asdict(r) for r in find_tariff_rows(body.text)]
 
 
-# --- the website ---------------------------------------------------------------------------------
-
-if (DIST / "assets").is_dir():
-    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
+# --- the root ------------------------------------------------------------------------------------
+# The website is the Next.js app in web/, served on its own; it forwards /api/* here.
 
 
-@app.get("/{path:path}", include_in_schema=False)
-def site(path: str):
-    if path.startswith("api/"):
-        raise HTTPException(404, "No such API route.")
-    file = (DIST / path).resolve()
-    if path and file.is_file() and DIST.resolve() in file.parents:
-        return FileResponse(file)
-    index = DIST / "index.html"
-    if not index.exists():
-        return JSONResponse({"detail": "The website isn't built yet: run `npm run build` in web/. The API is at /api and /docs."}, status_code=503)
-    return FileResponse(index)
+@app.get("/", include_in_schema=False)
+def root() -> dict:
+    return {"name": "Bijli planner API", "docs": "/docs", "health": "/api/health"}

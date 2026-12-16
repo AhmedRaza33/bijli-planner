@@ -1,4 +1,4 @@
-"""The website's API, end to end with a temporary database."""
+"""The planner API, end to end with a temporary database."""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -28,6 +28,13 @@ def api(tmp_path_factory):
 
 def home(name="TOU home with 5 kW of solar (Lahore)"):
     return sample_homes()[name].to_dict()
+
+
+def test_the_api_serves_no_website(api):
+    # The website is the Next.js app in web/; the API only points to its own documentation.
+    assert api.get("/").json()["docs"] == "/docs"
+    assert api.get("/plan").status_code == 404
+    assert api.get("/api/no-such-route").status_code == 404
 
 
 def test_meta_lists_everything_the_wizard_needs(api):

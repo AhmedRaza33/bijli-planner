@@ -1,8 +1,11 @@
-# docker compose up --build            -> http://localhost:8000 with SQLite in a volume
+# docker compose up --build            -> the site on http://localhost:3000, the API's docs on http://localhost:8000/docs,
+#                                         SQLite in a volume
 # docker compose --profile postgres up -> the same, on PostgreSQL (set POSTGRES_PASSWORD and DATABASE_URL in .env)
 services:
-  bijli:
-    build: .
+  api:
+    build:
+      context: .
+      target: api
     ports:
       - "8000:8000"
     environment:
@@ -12,6 +15,19 @@ services:
       DATABASE_URL: ${DATABASE_URL:-}
     volumes:
       - bijli-data:/data
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        # Where the site forwards /api/*: the api service above. Fixed when the site is built.
+        BIJLI_API_URL: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
     restart: unless-stopped
 
   db:
