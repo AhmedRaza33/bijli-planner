@@ -1,0 +1,510 @@
+{
+  "note": "The design doc's five fixed test homes, used from week 2 to the end. Appliances start from library defaults; overrides are listed per appliance. Bill units and load-shedding hours are illustrative, not real bills or schedules.",
+  "homes": [
+    {
+      "name": "Small protected home (Lahore)",
+      "utility": "LESCO",
+      "city": "Lahore",
+      "sanctioned_load_kw": 1.0,
+      "phase": 1,
+      "consumer_class": "auto",
+      "export_mode": "none",
+      "pv_kwp": 0,
+      "appliances": [
+        {
+          "type_id": "fan_conventional",
+          "quantity": 2
+        },
+        {
+          "type_id": "led_bulb",
+          "quantity": 4
+        },
+        {
+          "type_id": "fridge",
+          "quantity": 1
+        },
+        {
+          "type_id": "led_tv",
+          "quantity": 1
+        },
+        {
+          "type_id": "water_motor",
+          "quantity": 1,
+          "hours_summer": 0.5,
+          "hours_winter": 0.5
+        },
+        {
+          "type_id": "iron",
+          "quantity": 1,
+          "hours_summer": 0.25,
+          "hours_winter": 0.25
+        },
+        {
+          "type_id": "washing_machine",
+          "quantity": 1,
+          "days_per_week": 2
+        }
+      ],
+      "bills": [
+        {
+          "year": 2026,
+          "month": 6,
+          "units": 185
+        },
+        {
+          "year": 2026,
+          "month": 7,
+          "units": 190
+        },
+        {
+          "year": 2026,
+          "month": 8,
+          "units": 188
+        },
+        {
+          "year": 2026,
+          "month": 9,
+          "units": 176
+        },
+        {
+          "year": 2026,
+          "month": 10,
+          "units": 150
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "units": 102
+        }
+      ]
+    },
+    {
+      "name": "Unprotected 300-unit home (Islamabad)",
+      "utility": "IESCO",
+      "city": "Islamabad",
+      "sanctioned_load_kw": 3.0,
+      "phase": 1,
+      "consumer_class": "auto",
+      "export_mode": "none",
+      "pv_kwp": 0,
+      "appliances": [
+        {
+          "type_id": "fan_conventional",
+          "quantity": 4
+        },
+        {
+          "type_id": "led_bulb",
+          "quantity": 8
+        },
+        {
+          "type_id": "fridge",
+          "quantity": 1
+        },
+        {
+          "type_id": "ac_inverter_1_5ton",
+          "quantity": 1,
+          "hours_summer": 5
+        },
+        {
+          "type_id": "led_tv",
+          "quantity": 1
+        },
+        {
+          "type_id": "wifi_router",
+          "quantity": 1
+        },
+        {
+          "type_id": "laptop",
+          "quantity": 1
+        },
+        {
+          "type_id": "water_motor",
+          "quantity": 1
+        },
+        {
+          "type_id": "washing_machine",
+          "quantity": 1
+        },
+        {
+          "type_id": "iron",
+          "quantity": 1
+        }
+      ],
+      "bills": [
+        {
+          "year": 2026,
+          "month": 6,
+          "units": 430
+        },
+        {
+          "year": 2026,
+          "month": 7,
+          "units": 440
+        },
+        {
+          "year": 2026,
+          "month": 8,
+          "units": 425
+        },
+        {
+          "year": 2026,
+          "month": 9,
+          "units": 380
+        },
+        {
+          "year": 2026,
+          "month": 10,
+          "units": 310
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "units": 200
+        }
+      ]
+    },
+    {
+      "name": "TOU home with 5 kW of solar (Lahore)",
+      "utility": "LESCO",
+      "city": "Lahore",
+      "sanctioned_load_kw": 7.0,
+      "phase": 3,
+      "consumer_class": "auto",
+      "export_mode": "net_billing",
+      "pv_kwp": 5.0,
+      "appliances": [
+        {
+          "type_id": "fan_conventional",
+          "quantity": 6
+        },
+        {
+          "type_id": "led_bulb",
+          "quantity": 12
+        },
+        {
+          "type_id": "fridge",
+          "quantity": 1
+        },
+        {
+          "type_id": "deep_freezer",
+          "quantity": 1
+        },
+        {
+          "type_id": "ac_inverter_1_5ton",
+          "quantity": 1,
+          "name": "AC in bedroom"
+        },
+        {
+          "type_id": "ac_inverter_1_5ton",
+          "quantity": 1,
+          "name": "AC in lounge",
+          "usual_start": 15,
+          "hours_summer": 8,
+          "precool": true
+        },
+        {
+          "type_id": "led_tv",
+          "quantity": 2
+        },
+        {
+          "type_id": "wifi_router",
+          "quantity": 1
+        },
+        {
+          "type_id": "laptop",
+          "quantity": 2
+        },
+        {
+          "type_id": "water_motor",
+          "quantity": 1
+        },
+        {
+          "type_id": "washing_machine",
+          "quantity": 1
+        },
+        {
+          "type_id": "iron",
+          "quantity": 1
+        },
+        {
+          "type_id": "geyser_electric",
+          "quantity": 1
+        },
+        {
+          "type_id": "kettle",
+          "quantity": 1
+        },
+        {
+          "type_id": "microwave",
+          "quantity": 1
+        }
+      ],
+      "bills": [
+        {
+          "year": 2026,
+          "month": 6,
+          "units": 900,
+          "peak_units": 260,
+          "export_units": 480
+        },
+        {
+          "year": 2026,
+          "month": 7,
+          "units": 920,
+          "peak_units": 270,
+          "export_units": 450
+        },
+        {
+          "year": 2026,
+          "month": 8,
+          "units": 880,
+          "peak_units": 255,
+          "export_units": 430
+        },
+        {
+          "year": 2026,
+          "month": 9,
+          "units": 760,
+          "peak_units": 220,
+          "export_units": 470
+        },
+        {
+          "year": 2026,
+          "month": 10,
+          "units": 560,
+          "peak_units": 160,
+          "export_units": 520
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "units": 330,
+          "peak_units": 100,
+          "export_units": 560
+        }
+      ]
+    },
+    {
+      "name": "UPS home with lead-acid batteries (Multan)",
+      "utility": "MEPCO",
+      "city": "Multan",
+      "sanctioned_load_kw": 4.0,
+      "phase": 1,
+      "consumer_class": "auto",
+      "export_mode": "none",
+      "pv_kwp": 0,
+      "storage": {
+        "setup": "ups",
+        "chemistry": "lead_acid",
+        "capacity_kwh": 2.4
+      },
+      "appliances": [
+        {
+          "type_id": "fan_conventional",
+          "quantity": 5,
+          "on_backup": true
+        },
+        {
+          "type_id": "led_bulb",
+          "quantity": 8,
+          "on_backup": true
+        },
+        {
+          "type_id": "fridge",
+          "quantity": 1
+        },
+        {
+          "type_id": "ac_non_inverter_1ton",
+          "quantity": 1,
+          "hours_summer": 6
+        },
+        {
+          "type_id": "led_tv",
+          "quantity": 1,
+          "on_backup": true
+        },
+        {
+          "type_id": "wifi_router",
+          "quantity": 1,
+          "on_backup": true
+        },
+        {
+          "type_id": "water_motor",
+          "quantity": 1
+        },
+        {
+          "type_id": "washing_machine",
+          "quantity": 1
+        },
+        {
+          "type_id": "iron",
+          "quantity": 1
+        }
+      ],
+      "bills": [
+        {
+          "year": 2026,
+          "month": 6,
+          "units": 520
+        },
+        {
+          "year": 2026,
+          "month": 7,
+          "units": 540
+        },
+        {
+          "year": 2026,
+          "month": 8,
+          "units": 530
+        },
+        {
+          "year": 2026,
+          "month": 9,
+          "units": 470
+        },
+        {
+          "year": 2026,
+          "month": 10,
+          "units": 380
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "units": 200
+        }
+      ],
+      "outages": [
+        {
+          "start_hour": 1,
+          "end_hour": 2
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 21
+        }
+      ]
+    },
+    {
+      "name": "Hybrid home with a lithium battery (Karachi)",
+      "utility": "K-Electric",
+      "city": "Karachi",
+      "sanctioned_load_kw": 8.0,
+      "phase": 3,
+      "consumer_class": "auto",
+      "export_mode": "net_metering",
+      "pv_kwp": 6.0,
+      "storage": {
+        "setup": "hybrid",
+        "chemistry": "lithium",
+        "capacity_kwh": 5.0
+      },
+      "appliances": [
+        {
+          "type_id": "fan_efficient",
+          "quantity": 6,
+          "on_backup": true
+        },
+        {
+          "type_id": "led_bulb",
+          "quantity": 10,
+          "on_backup": true
+        },
+        {
+          "type_id": "fridge",
+          "quantity": 1,
+          "on_backup": true
+        },
+        {
+          "type_id": "ac_inverter_1_5ton",
+          "quantity": 2
+        },
+        {
+          "type_id": "led_tv",
+          "quantity": 2,
+          "on_backup": true
+        },
+        {
+          "type_id": "wifi_router",
+          "quantity": 1,
+          "on_backup": true
+        },
+        {
+          "type_id": "laptop",
+          "quantity": 2,
+          "on_backup": true
+        },
+        {
+          "type_id": "water_motor",
+          "quantity": 1,
+          "on_backup": true
+        },
+        {
+          "type_id": "washing_machine",
+          "quantity": 1
+        },
+        {
+          "type_id": "iron",
+          "quantity": 1
+        },
+        {
+          "type_id": "kettle",
+          "quantity": 1
+        },
+        {
+          "type_id": "microwave",
+          "quantity": 1
+        }
+      ],
+      "bills": [
+        {
+          "year": 2026,
+          "month": 6,
+          "units": 820,
+          "peak_units": 240,
+          "export_units": 420
+        },
+        {
+          "year": 2026,
+          "month": 7,
+          "units": 800,
+          "peak_units": 235,
+          "export_units": 400
+        },
+        {
+          "year": 2026,
+          "month": 8,
+          "units": 790,
+          "peak_units": 230,
+          "export_units": 380
+        },
+        {
+          "year": 2026,
+          "month": 9,
+          "units": 760,
+          "peak_units": 220,
+          "export_units": 420
+        },
+        {
+          "year": 2026,
+          "month": 10,
+          "units": 700,
+          "peak_units": 200,
+          "export_units": 460
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "units": 180,
+          "peak_units": 60,
+          "export_units": 600
+        }
+      ],
+      "outages": [
+        {
+          "start_hour": 19,
+          "end_hour": 20
+        }
+      ]
+    }
+  ]
+}

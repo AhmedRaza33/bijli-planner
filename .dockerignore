@@ -1,0 +1,13 @@
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.hypothesis
+local_data
+research
+web/node_modules
+web/dist
+app
+tests
+docs/benchmarks/*.png

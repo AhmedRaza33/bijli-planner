@@ -1,0 +1,424 @@
+{
+  "generated": "2026-12-15T18:10:53+00:00",
+  "machine": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel, Python 3.12.6",
+  "quick": false,
+  "experiments": [
+    {
+      "id": "day_solvers",
+      "title": "Planning one day",
+      "x_label": "Slots in the day (T)",
+      "y_label": "Time (ms)",
+      "series": [
+        {
+          "name": "Greedy",
+          "key": "greedy",
+          "x": [
+            24,
+            48,
+            96
+          ],
+          "y": [
+            0.6145,
+            1.1394,
+            2.4213
+          ],
+          "slope": 0.99,
+          "growth": 1.02
+        },
+        {
+          "name": "Greedy + battery DP",
+          "key": "dp",
+          "x": [
+            24,
+            48,
+            96
+          ],
+          "y": [
+            0.5563,
+            1.2558,
+            2.4252
+          ],
+          "slope": 1.06,
+          "growth": 1.02
+        },
+        {
+          "name": "LP relaxation (HiGHS)",
+          "key": "lp",
+          "x": [
+            24,
+            48,
+            96
+          ],
+          "y": [
+            3.1827,
+            3.6718,
+            5.7955
+          ],
+          "slope": 0.43,
+          "growth": 1.01
+        },
+        {
+          "name": "LP relaxation (our simplex)",
+          "key": "simplex",
+          "x": [
+            24,
+            48
+          ],
+          "y": [
+            59.4455,
+            277.2296
+          ],
+          "slope": 2.22,
+          "growth": 1.07
+        },
+        {
+          "name": "MILP (HiGHS)",
+          "key": "milp",
+          "x": [
+            24,
+            48,
+            96
+          ],
+          "y": [
+            20.1166,
+            20.553,
+            94.647
+          ],
+          "slope": 1.12,
+          "growth": 1.02
+        },
+        {
+          "name": "Branch and bound (ours)",
+          "key": "bnb",
+          "x": [
+            24,
+            48,
+            96
+          ],
+          "y": [
+            280.7004,
+            459.9943,
+            11544.4189
+          ],
+          "slope": 2.68,
+          "growth": 1.06
+        }
+      ],
+      "note": "The TOU home with solar in July: 5 flexible loads, a pre-cooled AC, a demand charge.",
+      "seconds": 13.94
+    },
+    {
+      "id": "battery_dp",
+      "title": "Battery DP over charge levels",
+      "x_label": "Charge levels (L)",
+      "y_label": "Time (ms)",
+      "series": [
+        {
+          "name": "Any start (cyclic day)",
+          "key": "dp",
+          "x": [
+            20,
+            40,
+            80,
+            160
+          ],
+          "y": [
+            5.1373,
+            17.8485,
+            266.4339,
+            2530.9364
+          ],
+          "slope": 3.07,
+          "growth": 1.04
+        },
+        {
+          "name": "Known start",
+          "key": "greedy",
+          "x": [
+            20,
+            40,
+            80,
+            160
+          ],
+          "y": [
+            3.0571,
+            3.9509,
+            8.1316,
+            22.8557
+          ],
+          "slope": 0.97,
+          "growth": 1.01
+        }
+      ],
+      "note": "T = 96 slots. In theory the cyclic day grows like L^3 and a known start like L^2; the inner minimum runs in numpy, so at these sizes the known start still looks linear.",
+      "seconds": 2.89
+    },
+    {
+      "id": "segment_tree",
+      "title": "Range updates and queries",
+      "x_label": "Array size n (= operations)",
+      "y_label": "Time (ms)",
+      "series": [
+        {
+          "name": "Segment tree, O(n log n)",
+          "key": "fast",
+          "x": [
+            256,
+            1024,
+            4096,
+            16384
+          ],
+          "y": [
+            3.1534,
+            18.3481,
+            93.6384,
+            503.8368
+          ],
+          "slope": 1.22,
+          "growth": 1.0
+        },
+        {
+          "name": "Plain array, O(n^2)",
+          "key": "baseline",
+          "x": [
+            256,
+            1024,
+            4096,
+            16384
+          ],
+          "y": [
+            0.7269,
+            10.9773,
+            174.4859,
+            2852.6306
+          ],
+          "slope": 1.99,
+          "growth": 1.0
+        }
+      ],
+      "seconds": 3.67
+    },
+    {
+      "id": "string_matching",
+      "title": "Worst case for the naive scan",
+      "x_label": "Pattern length m",
+      "y_label": "Character comparisons",
+      "series": [
+        {
+          "name": "KMP, O(n + m)",
+          "key": "fast",
+          "x": [
+            8,
+            32,
+            128,
+            512
+          ],
+          "y": [
+            39994,
+            39970,
+            39874,
+            39490
+          ],
+          "slope": -0.0,
+          "growth": 1.0
+        },
+        {
+          "name": "Naive, O(n m)",
+          "key": "baseline",
+          "x": [
+            8,
+            32,
+            128,
+            512
+          ],
+          "y": [
+            159952,
+            639040,
+            2543872,
+            9978880
+          ],
+          "slope": 0.99,
+          "growth": 1.01
+        }
+      ],
+      "note": "Text of 20,000 a's then b; pattern of m - 1 a's then b. The naive scan rereads almost the whole pattern at every shift; KMP never moves back in the text.",
+      "seconds": 0.79
+    },
+    {
+      "id": "edit_distance",
+      "title": "Edit distance of two strings of length n",
+      "x_label": "Length n",
+      "y_label": "Time (ms)",
+      "series": [
+        {
+          "name": "Wagner-Fischer DP, O(n^2)",
+          "key": "fast",
+          "x": [
+            50,
+            100,
+            200,
+            400,
+            800
+          ],
+          "y": [
+            0.3899,
+            1.5441,
+            5.3953,
+            23.9416,
+            121.214
+          ],
+          "slope": 2.05,
+          "growth": 1.01
+        }
+      ],
+      "seconds": 0.15
+    },
+    {
+      "id": "slab_guard",
+      "title": "Slab guard: choosing saving actions",
+      "x_label": "Saving actions K",
+      "y_label": "Time (ms)",
+      "series": [
+        {
+          "name": "DP, O(K V)",
+          "key": "fast",
+          "x": [
+            4,
+            8,
+            12,
+            14,
+            16,
+            18
+          ],
+          "y": [
+            0.0127,
+            0.0213,
+            0.0601,
+            0.0882,
+            0.1045,
+            0.1178
+          ],
+          "slope": 1.6,
+          "growth": 1.19
+        },
+        {
+          "name": "All subsets, O(2^K K)",
+          "key": "baseline",
+          "x": [
+            4,
+            8,
+            12,
+            14,
+            16,
+            18
+          ],
+          "y": [
+            0.0193,
+            0.1266,
+            2.2838,
+            9.7889,
+            42.5078,
+            180.7814
+          ],
+          "slope": 5.97,
+          "growth": 1.95
+        }
+      ],
+      "note": "V, the units to save, is half the total the actions could save.",
+      "log_x": false,
+      "seconds": 0.24
+    },
+    {
+      "id": "brute_force",
+      "title": "Exact answers as one-go appliances are added",
+      "x_label": "One-go appliances",
+      "y_label": "Time (ms)",
+      "series": [
+        {
+          "name": "Brute force, O(T^n)",
+          "key": "brute_force",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            0.5041,
+            7.0756,
+            134.888,
+            1949.9839
+          ],
+          "slope": 5.83,
+          "growth": 16.01
+        },
+        {
+          "name": "MILP (HiGHS)",
+          "key": "milp",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            2.8061,
+            12.3481,
+            9.145,
+            20.1457
+          ],
+          "slope": 1.27,
+          "growth": 1.75
+        }
+      ],
+      "note": "Exhaustive search multiplies its work by about 16 start times per appliance.",
+      "log_x": false,
+      "seconds": 2.23
+    },
+    {
+      "id": "sorting",
+      "title": "Sorting the greedy's energy pieces",
+      "x_label": "Items n",
+      "y_label": "Time (ms)",
+      "series": [
+        {
+          "name": "Our merge sort, O(n log n)",
+          "key": "fast",
+          "x": [
+            1000,
+            4000,
+            16000,
+            64000
+          ],
+          "y": [
+            1.1642,
+            5.7964,
+            25.8991,
+            137.3304
+          ],
+          "slope": 1.14,
+          "growth": 1.0
+        },
+        {
+          "name": "Python's Timsort (C)",
+          "key": "baseline",
+          "x": [
+            1000,
+            4000,
+            16000,
+            64000
+          ],
+          "y": [
+            0.0644,
+            0.3169,
+            1.5942,
+            7.6538
+          ],
+          "slope": 1.15,
+          "growth": 1.0
+        }
+      ],
+      "seconds": 0.2
+    }
+  ]
+}

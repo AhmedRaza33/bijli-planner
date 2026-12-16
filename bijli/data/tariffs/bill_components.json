@@ -1,0 +1,61 @@
+{
+  "components": [
+    {
+      "code": "QTA",
+      "label": "Quarterly tariff adjustment",
+      "basis": "per_kwh",
+      "value": 1.1948,
+      "billing_months": ["2026-12", "2027-01", "2027-02"],
+      "excluded_classes": ["lifeline", "prepaid"],
+      "source_ref": "SRO 2356(I)/2026, 9 Dec 2026",
+      "source_url": "https://ke.com.pk/wp-content/uploads/2026/12/SRO-2356I-2026-Dated-09-12-2026.pdf",
+      "note": "Adjustment for Jul-Sep 2026. Not charged to lifeline consumers, prepaid consumers or incremental-package units."
+    },
+    {
+      "code": "FCA",
+      "label": "Fuel charges adjustment",
+      "basis": "per_kwh_user",
+      "excluded_classes": ["lifeline"],
+      "source_ref": "NEPRA monthly decision",
+      "source_url": "https://nepra.org.pk",
+      "note": "NEPRA sets it after each month, so the user enters it. The lifeline exclusion is an assumption."
+    },
+    {
+      "code": "ED",
+      "label": "Electricity duty",
+      "basis": "pct_of_energy",
+      "value_by_group": {"KE": 1.5, "XWDISCO": 0.0},
+      "source_ref": "K-Electric tariff structure page",
+      "source_url": "https://www.ke.com.pk/customer-services/tariff-structure/",
+      "note": "Provincial duty. K-Electric lists 1.5% of variable charges for homes. Other DISCOs default to 0% because collection was announced to stop from July 2025 (unverified); set it if your bill shows it."
+    },
+    {
+      "code": "GST",
+      "label": "General sales tax",
+      "basis": "pct_of_subtotal",
+      "value": 18.0,
+      "source_ref": "K-Electric FAQ",
+      "source_url": "https://ke.com.pk/faqs/",
+      "note": "Assumed base: energy charges + fixed charges + adjustments."
+    },
+    {
+      "code": "PTV",
+      "label": "PTV fee",
+      "basis": "fixed_user",
+      "source_ref": "Finance Act, as mentioned in NEPRA decision TCD.01/973-2025",
+      "source_url": "https://nepra.org.pk/consumer%20affairs/cad/Authority%20Decisions/PESCO/2025/04%20Apr/TCD-01%20PESCO%20&%20KHALID%20AYUB%2005-03-2025%20973.pdf",
+      "note": "Amount not verified, so the default is 0. Enter the amount shown on your bill."
+    },
+    {
+      "code": "ITAX",
+      "label": "Advance income tax (section 235)",
+      "basis": "pct_if_bill_at_least",
+      "value": 7.5,
+      "threshold": 25000,
+      "applies_to": "non_filers",
+      "source_ref": "K-Electric FAQ",
+      "source_url": "https://ke.com.pk/faqs/",
+      "note": "For people not on the active taxpayer list, when the bill is Rs 25,000 or more. Assumed base: the bill before this tax."
+    }
+  ]
+}

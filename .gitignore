@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.venv/
+*.egg-info/
+
+# Saved homes, plans, drafts and admin tokens stay on this computer
+local_data/
+
+# Secrets for docker compose (POSTGRES_PASSWORD, ADMIN_TOKENS, DATABASE_URL)
+.env
+
+# Website build output and packages
+web/node_modules/
+web/dist/
+
+# Local tool settings and OS files
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+*.log

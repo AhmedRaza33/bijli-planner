@@ -1,0 +1,392 @@
+{
+  "note": "Default appliance library from the design doc. Every value is editable; the label on the user's own appliance always wins. Daily use values are assumptions. power_min_w and power_max_w are the plausible range used by the input checks. min_run_minutes: once on, a pausable appliance runs at least this long, so the plan is practical to follow (an assumption). aliases: other names, including Roman Urdu, for search.",
+  "appliances": [
+    {
+      "id": "fan_conventional",
+      "name": "Ceiling fan (conventional)",
+      "power_w": 100,
+      "power_min_w": 75,
+      "power_max_w": 130,
+      "hours_summer": 14,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "ProPakistani, Jun 2025 (80-130 W); WealthPK, May 2023 (over 75 W)",
+      "aliases": [
+        "ceiling fan",
+        "pankha",
+        "fan"
+      ]
+    },
+    {
+      "id": "fan_efficient",
+      "name": "Ceiling fan (energy-efficient)",
+      "power_w": 50,
+      "power_min_w": 40,
+      "power_max_w": 65,
+      "hours_summer": 14,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "ProPakistani, Jun 2025 (45-55 W); NEECA target 40-60 W via WealthPK, May 2023",
+      "aliases": [
+        "inverter fan",
+        "dc fan",
+        "energy saver fan",
+        "pankha"
+      ]
+    },
+    {
+      "id": "led_bulb",
+      "name": "LED bulb or tube",
+      "power_w": 12,
+      "power_min_w": 3,
+      "power_max_w": 40,
+      "hours_summer": 6,
+      "hours_winter": 6,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "Typical label value (assumption); range is an assumption",
+      "aliases": [
+        "bulb",
+        "light",
+        "batti",
+        "led"
+      ]
+    },
+    {
+      "id": "fridge",
+      "name": "Fridge-freezer (about 350 L)",
+      "power_w": 70.8,
+      "power_min_w": 25,
+      "power_max_w": 150,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "1.7 kWh a day as a steady average: most a new 350 L model may use under NEECA's limit 0.576 x adjusted volume + 420 kWh a year (SRO 414(I)/2024, via CLASP); range is an assumption",
+      "aliases": [
+        "refrigerator",
+        "fridge",
+        "frij",
+        "freezer"
+      ]
+    },
+    {
+      "id": "deep_freezer",
+      "name": "Deep freezer",
+      "power_w": 62.5,
+      "power_min_w": 25,
+      "power_max_w": 150,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "1.5 kWh a day placeholder; no reliable source found. Use the label's kWh a year divided by 365",
+      "aliases": [
+        "freezer",
+        "deep freezer"
+      ]
+    },
+    {
+      "id": "ac_inverter_1ton",
+      "name": "Inverter AC, 1 ton",
+      "power_w": 900,
+      "power_min_w": 300,
+      "power_max_w": 1450,
+      "hours_summer": 8,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "comfort",
+      "run": "fixed",
+      "usual_start": 22,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "OLX Pakistan, Apr 2025: 0.9 kWh per running hour (300-1,450 W)",
+      "aliases": [
+        "air conditioner",
+        "ac",
+        "inverter ac"
+      ]
+    },
+    {
+      "id": "ac_inverter_1_5ton",
+      "name": "Inverter AC, 1.5 ton",
+      "power_w": 1300,
+      "power_min_w": 400,
+      "power_max_w": 2500,
+      "hours_summer": 8,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "comfort",
+      "run": "fixed",
+      "usual_start": 22,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "OLX Pakistan, Apr 2025: 1.3 kWh per running hour (400-2,500 W)",
+      "aliases": [
+        "air conditioner",
+        "ac",
+        "inverter ac",
+        "split"
+      ]
+    },
+    {
+      "id": "ac_inverter_2ton",
+      "name": "Inverter AC, 2 ton",
+      "power_w": 1800,
+      "power_min_w": 600,
+      "power_max_w": 2700,
+      "hours_summer": 8,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "comfort",
+      "run": "fixed",
+      "usual_start": 22,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "OLX Pakistan, Apr 2025: 1.8 kWh per running hour (600-2,700 W)",
+      "aliases": [
+        "air conditioner",
+        "ac",
+        "inverter ac"
+      ]
+    },
+    {
+      "id": "ac_non_inverter_1ton",
+      "name": "Non-inverter AC, 1 ton",
+      "power_w": 1500,
+      "power_min_w": 1000,
+      "power_max_w": 1800,
+      "hours_summer": 8,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "comfort",
+      "run": "fixed",
+      "usual_start": 22,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "OLX Pakistan, Apr 2025: 1,500 W while the compressor runs; range is an assumption",
+      "aliases": [
+        "air conditioner",
+        "ac",
+        "non inverter ac",
+        "window ac"
+      ]
+    },
+    {
+      "id": "water_motor",
+      "name": "Water motor, 1 HP",
+      "power_w": 750,
+      "power_min_w": 250,
+      "power_max_w": 1100,
+      "hours_summer": 1,
+      "hours_winter": 1,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "pausable",
+      "usual_start": 19,
+      "window_start": 6,
+      "window_end": 22,
+      "source": "1 HP = 746 W output; Penn State EGEE 102 lists pumps at 250-1,100 W",
+      "aliases": [
+        "pump",
+        "water pump",
+        "motor",
+        "tanki motor",
+        "pani ki motor"
+      ],
+      "min_run_minutes": 15
+    },
+    {
+      "id": "washing_machine",
+      "name": "Washing machine (semi-automatic)",
+      "power_w": 500,
+      "power_min_w": 300,
+      "power_max_w": 600,
+      "hours_summer": 1,
+      "hours_winter": 1,
+      "days_per_week": 3,
+      "role": "flexible",
+      "run": "one_go",
+      "usual_start": 19,
+      "window_start": 8,
+      "window_end": 20,
+      "source": "Penn State EGEE 102: clothes washer 350-500 W",
+      "aliases": [
+        "washer",
+        "kapray dhonay ki machine",
+        "washing"
+      ]
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "power_w": 1800,
+      "power_min_w": 1000,
+      "power_max_w": 2200,
+      "hours_summer": 0.5,
+      "hours_winter": 0.5,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "one_go",
+      "usual_start": 20,
+      "window_start": 8,
+      "window_end": 22,
+      "source": "Penn State EGEE 102: 1,000-1,800 W; Anex AG-1022 label 2,200 W (Powerhouse Express, Oct 2026)",
+      "aliases": [
+        "press",
+        "istri",
+        "steam iron"
+      ]
+    },
+    {
+      "id": "geyser_electric",
+      "name": "Electric geyser, 50 L",
+      "power_w": 2000,
+      "power_min_w": 1000,
+      "power_max_w": 3000,
+      "hours_summer": 0,
+      "hours_winter": 1.5,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "pausable",
+      "usual_start": 18,
+      "window_start": 9,
+      "window_end": 18,
+      "source": "NasGas NEG-50 label, 2,000 W (Powerhouse Express, Oct 2026); range is an assumption",
+      "aliases": [
+        "water heater",
+        "geyser",
+        "geezer",
+        "gizer",
+        "heater",
+        "electric geyser"
+      ],
+      "min_run_minutes": 15
+    },
+    {
+      "id": "kettle",
+      "name": "Electric kettle",
+      "power_w": 1850,
+      "power_min_w": 1500,
+      "power_max_w": 2200,
+      "hours_summer": 0.17,
+      "hours_winter": 0.17,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 7,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "Westpoint WF-578 label, 1,850 W (Powerhouse Express, Oct 2026); range is an assumption",
+      "aliases": [
+        "electric kettle",
+        "chai kettle"
+      ]
+    },
+    {
+      "id": "microwave",
+      "name": "Microwave oven",
+      "power_w": 1250,
+      "power_min_w": 750,
+      "power_max_w": 1500,
+      "hours_summer": 0.25,
+      "hours_winter": 0.25,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 13,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "Samsung MG23K3515AK label, 1,250 W input (Powerhouse Express, Oct 2026); Penn State: 750-1,100 W",
+      "aliases": [
+        "oven",
+        "microwave oven"
+      ]
+    },
+    {
+      "id": "led_tv",
+      "name": "LED TV",
+      "power_w": 60,
+      "power_min_w": 30,
+      "power_max_w": 200,
+      "hours_summer": 5,
+      "hours_winter": 5,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "Penn State EGEE 102: 40-60 W for a 36-inch set; range is an assumption",
+      "aliases": [
+        "tv",
+        "television",
+        "led"
+      ]
+    },
+    {
+      "id": "laptop",
+      "name": "Laptop",
+      "power_w": 50,
+      "power_min_w": 20,
+      "power_max_w": 100,
+      "hours_summer": 4,
+      "hours_winter": 4,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 20,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "Penn State EGEE 102; range is an assumption",
+      "aliases": [
+        "computer",
+        "notebook"
+      ]
+    },
+    {
+      "id": "wifi_router",
+      "name": "Wi-Fi router",
+      "power_w": 10,
+      "power_min_w": 5,
+      "power_max_w": 20,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "source": "Penn State EGEE 102: 5-20 W",
+      "aliases": [
+        "router",
+        "internet",
+        "wifi",
+        "modem"
+      ]
+    }
+  ]
+}

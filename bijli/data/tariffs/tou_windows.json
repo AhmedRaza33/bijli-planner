@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "XWDISCO": {
+      "ref": "NEPRA decision TCD.01/973-2025, 5 Mar 2025, quoting the approved tariff terms",
+      "url": "https://nepra.org.pk/consumer%20affairs/cad/Authority%20Decisions/PESCO/2025/04%20Apr/TCD-01%20PESCO%20&%20KHALID%20AYUB%2005-03-2025%20973.pdf"
+    },
+    "KE": {
+      "ref": "K-Electric tariff structure page, read 2026-12-15",
+      "url": "https://www.ke.com.pk/customer-services/tariff-structure/"
+    }
+  },
+  "windows": {
+    "XWDISCO": [
+      {"months": [12, 1, 2], "start": 17, "end": 21},
+      {"months": [3, 4, 5], "start": 18, "end": 22},
+      {"months": [6, 7, 8], "start": 19, "end": 23},
+      {"months": [9, 10, 11], "start": 18, "end": 22}
+    ],
+    "KE": [
+      {"months": [4, 5, 6, 7, 8, 9, 10], "start": 18.5, "end": 22.5},
+      {"months": [11, 12, 1, 2, 3], "start": 18, "end": 22}
+    ]
+  }
+}

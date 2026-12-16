@@ -1,0 +1,11 @@
+{
+  "note": "Cities with solar profiles. Coordinates are the points used for the PVGIS 5.3 fetch (ERA5 2019-2023, 20 deg tilt facing south, 14% system losses), retrieved 2026-12-15.",
+  "locations": [
+    {"name": "Lahore", "latitude": 31.5204, "longitude": 74.3587, "default_utility": "LESCO"},
+    {"name": "Karachi", "latitude": 24.8607, "longitude": 67.0011, "default_utility": "K-Electric"},
+    {"name": "Islamabad", "latitude": 33.6844, "longitude": 73.0479, "default_utility": "IESCO"},
+    {"name": "Peshawar", "latitude": 34.0151, "longitude": 71.5249, "default_utility": "PESCO"},
+    {"name": "Multan", "latitude": 30.1575, "longitude": 71.5249, "default_utility": "MEPCO"},
+    {"name": "Quetta", "latitude": 30.1798, "longitude": 66.975, "default_utility": "QESCO"}
+  ]
+}

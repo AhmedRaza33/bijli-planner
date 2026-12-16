@@ -1,0 +1,30 @@
+# docker compose up --build            -> http://localhost:8000 with SQLite in a volume
+# docker compose --profile postgres up -> the same, on PostgreSQL (set POSTGRES_PASSWORD and DATABASE_URL in .env)
+services:
+  bijli:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # "name:token,name:token" with long random tokens; without it, two are generated into /data/admin_tokens.json
+      ADMIN_TOKENS: ${ADMIN_TOKENS:-}
+      # For PostgreSQL: postgresql+psycopg://bijli:<password>@db:5432/bijli
+      DATABASE_URL: ${DATABASE_URL:-}
+    volumes:
+      - bijli-data:/data
+    restart: unless-stopped
+
+  db:
+    image: postgres:17
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: bijli
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}  # required with this profile: set it in .env
+      POSTGRES_DB: bijli
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  bijli-data:
+  pg-data:

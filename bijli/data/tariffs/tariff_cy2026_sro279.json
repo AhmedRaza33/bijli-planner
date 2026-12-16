@@ -1,0 +1,61 @@
+{
+  "id": "CY2026-SRO279",
+  "name": "Uniform residential tariff A-1, calendar year 2026, as revised in February 2026",
+  "source_ref": "SRO 279(I)/2026",
+  "source_url": "https://ke.com.pk/wp-content/uploads/2026/02/SRO-279I-dated-Feb-12-2026-2.pdf",
+  "notified_on": "2026-02-12",
+  "effective_from": "2026-02-12",
+  "effective_to": null,
+  "review_after": "2026-12-31",
+  "status": "verified",
+  "verified_note": "Rates typed from the SRO PDF on 2026-12-15 and cross-checked with the IESCO tariff guide. The SRO notifies NEPRA's decision of 11 Feb 2026 for all ex-WAPDA DISCOs and K-Electric. effective_from is the notification date; confirm the first billing month it applies to.",
+  "utility_groups": ["XWDISCO", "KE"],
+  "slab_classes": {
+    "lifeline": {
+      "previous_slab_benefit": false,
+      "slabs": [
+        {"max_units": 50, "rate": 3.95, "fixed_per_kw": 0},
+        {"max_units": 100, "rate": 7.74, "fixed_per_kw": 0}
+      ]
+    },
+    "protected": {
+      "previous_slab_benefit": true,
+      "slabs": [
+        {"max_units": 100, "rate": 10.54, "fixed_per_kw": 200},
+        {"max_units": 200, "rate": 13.01, "fixed_per_kw": 300}
+      ]
+    },
+    "unprotected": {
+      "previous_slab_benefit": false,
+      "slabs": [
+        {"max_units": 100, "rate": 22.44, "fixed_per_kw": 275},
+        {"max_units": 200, "rate": 28.91, "fixed_per_kw": 300},
+        {"max_units": 300, "rate": 33.10, "fixed_per_kw": 350},
+        {"max_units": 400, "rate": 36.46, "fixed_per_kw": 400},
+        {"max_units": 500, "rate": 38.95, "fixed_per_kw": 500},
+        {"max_units": 600, "rate": 40.22, "fixed_per_kw": 675},
+        {"max_units": 700, "rate": 41.85, "fixed_per_kw": 675},
+        {"max_units": null, "rate": 47.20, "fixed_per_kw": 675}
+      ]
+    }
+  },
+  "tou": {
+    "min_sanctioned_kw": 5,
+    "peak_rate": 46.85,
+    "offpeak_rate": 34.53,
+    "fixed_per_kw": 675,
+    "fixed_basis": "Larger of 50% of sanctioned load and the maximum demand (MDI)"
+  },
+  "prepaid": {"rate": 42.12, "fixed_per_kw": 675},
+  "minimum_charge": {
+    "single_phase": 75,
+    "three_phase": 150,
+    "note": "Applies only where no fixed charge applies"
+  },
+  "protected_rule": {
+    "max_units_per_month": 200,
+    "months": 6,
+    "verified": false,
+    "note": "Commonly applied test, not restated in the SRO (assumption A2 in the design doc)."
+  }
+}

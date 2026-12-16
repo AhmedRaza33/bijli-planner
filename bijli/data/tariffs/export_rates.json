@@ -1,0 +1,22 @@
+{
+  "rates": [
+    {
+      "mode": "net_billing",
+      "basis": "NAEPP",
+      "rate": 8.13,
+      "period": "Jul-Sep 2026",
+      "source_ref": "SRO 2356(I)/2026, 9 Dec 2026",
+      "source_url": "https://ke.com.pk/wp-content/uploads/2026/12/SRO-2356I-2026-Dated-09-12-2026.pdf",
+      "note": "Systems connected from 9 Feb 2026 earn the national average energy purchase price for exports, credited in later bills or paid quarterly."
+    },
+    {
+      "mode": "net_metering",
+      "basis": "NAPPP",
+      "rate": 25.32,
+      "period": "Jul-Sep 2026",
+      "source_ref": "SRO 2356(I)/2026, 9 Dec 2026",
+      "source_url": "https://ke.com.pk/wp-content/uploads/2026/12/SRO-2356I-2026-Dated-09-12-2026.pdf",
+      "note": "Legacy agreements: exports offset imports unit for unit. Any monthly surplus is valued at NAPPP here, which is an assumption."
+    }
+  ]
+}
