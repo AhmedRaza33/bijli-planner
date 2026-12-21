@@ -7,11 +7,10 @@ import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
 
 export const WIZARD_STEPS = [
-  { href: "/start", label: "Start" },
-  { href: "/setup/connection", label: "Connection" },
-  { href: "/setup/solar", label: "Solar and backup" },
+  { href: "/start", label: "Your bill" },
+  { href: "/setup/solar", label: "Solar" },
   { href: "/setup/appliances", label: "Appliances" },
-  { href: "/setup/bills", label: "Past bills" },
+  { href: "/plan", label: "Your savings" },
 ];
 
 export function WizardProgress({ step }: { step: number }) {
@@ -20,7 +19,7 @@ export function WizardProgress({ step }: { step: number }) {
       <p className="eyebrow">
         Step {step} of {WIZARD_STEPS.length}
       </p>
-      <ol className="grid grid-cols-5 gap-1.5">
+      <ol className="grid grid-cols-4 gap-1.5">
         {WIZARD_STEPS.map((s, i) => {
           const n = i + 1;
           const state = n < step ? "done" : n === step ? "current" : "todo";

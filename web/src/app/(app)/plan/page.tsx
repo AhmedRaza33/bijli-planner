@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PlanScreen } from "@/components/screens/plan";
 
 export const metadata: Metadata = {
-  title: "Today's plan",
+  title: "Your savings",
   description: "When to run each appliance today for the smallest bill, keeping every rule you set.",
 };
 

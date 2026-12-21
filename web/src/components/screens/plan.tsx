@@ -1,19 +1,23 @@
 "use client";
 
+import { useState } from "react";
 import { DayChart, LinesChart } from "@/components/charts/charts";
 import { SLOT, usePalette } from "@/components/charts/palette";
 import { NeedHome, WhenReady } from "@/components/app/home-guard";
+import { Button, ButtonLink } from "@/components/ui/button";
+import Link from "next/link";
 import { Disclosure } from "@/components/ui/disclosure";
 import { Loading } from "@/components/ui/feedback";
 import { Checkbox, Segmented, Select, Toggle } from "@/components/ui/field";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { ErrorBox, Notice } from "@/components/ui/notice";
-import { Footnote, PageHeader, Section, Stat, StatRow } from "@/components/ui/page";
+import { Badge, Footnote, PageHeader, Section, Stat, StatRow } from "@/components/ui/page";
 import { DataTable } from "@/components/ui/table";
 import type { ActionItem, PlanResponse } from "@/lib/api/types";
 import { cx } from "@/lib/cx";
-import { MONTHS, fixed, monthYear, num, rs, todayKey } from "@/lib/domain/format";
-import { SCENARIO_SHORT, objectiveParts, planYears, problemSize, todayEntries, usualItems, type TodayEntry } from "@/lib/domain/plan";
+import { MONTHS, fixed, hourLabel, monthYear, num, rs, todayKey } from "@/lib/domain/format";
+import { SCENARIO_SHORT, objectiveParts, peakSummary, planYears, problemSize, todayEntries, usualItems, type TodayEntry } from "@/lib/domain/plan";
+import { MATCH_LABEL, billedUnits, seasonOf } from "@/lib/domain/household";
 import { useApp, useDoneTicks, usePlan } from "@/lib/state/app-state";
 
 const ACTION_ICON: Record<ActionItem["kind"], IconName> = { charge: "battery", discharge: "battery", reserve: "battery", hold: "battery", precool: "snow" };
@@ -219,75 +223,303 @@ function WhyPlan({ plan }: { plan: PlanResponse }) {
   );
 }
 
+/** One change to make, in plain words, for the short list. */
+interface Change {
+  id: string;
+  icon: IconName;
+  title: string;
+  detail: string;
+  saving: number | null;
+}
+
+function changesFrom(plan: PlanResponse): Change[] {
+  const moved: Change[] = plan.items
+    .filter((i) => i.moved && i.feasible)
+    .sort((x, y) => y.saving_rs - x.saving_rs)
+    .map((i) => ({
+      id: `item:${i.key}`,
+      icon: "clock",
+      // "15:00-16:00" reads as "at"; "1 h between 15:00 and 17:00" as "for".
+      title: `Run the ${i.name.split(" (")[0].split(",")[0].toLowerCase()} ${i.planned_text.includes("between") ? "for" : "at"} ${i.planned_text.replace(/(\d)-(\d)/g, "$1–$2")}`,
+      detail: `instead of ${i.usual_text.replace(/(\d)-(\d)/g, "$1–$2")}`,
+      saving: i.saving_rs >= 0.5 ? i.saving_rs : null,
+    }));
+  const actions: Change[] = plan.actions.map((a) => ({ id: `action:${a.kind}:${a.when}`, icon: ACTION_ICON[a.kind], title: a.title, detail: a.when, saving: null }));
+  return [...moved, ...actions];
+}
+
+function PeakHours({ plan }: { plan: PlanResponse }) {
+  const { household, settings } = useApp();
+  if (!household) return null;
+  const p = peakSummary(plan, household.appliances, settings.month);
+  const window = `${hourLabel(p.window[0])}–${hourLabel(p.window[1])}`;
+  const solar = plan.day.solar_kwh > 0;
+  const heavy = p.heavy.slice(0, 4);
+  return (
+    <section aria-labelledby="peak-hours" className="space-y-4 rounded-lg border border-rule bg-surface p-5 sm:p-6">
+      <div className="flex items-start gap-3">
+        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-sunken text-ink-2">
+          <Icon name="clock" size={18} />
+        </span>
+        <div className="min-w-0 space-y-1">
+          <h2 id="peak-hours" className="text-[1.25rem] leading-7">
+            Peak hours: {window}
+          </h2>
+          {p.tou ? (
+            <p className="text-[0.9375rem] leading-6 text-ink-2">
+              Your meter is time-of-use, so each unit in these hours costs <span className="font-medium text-ink">{rs(p.peakRate, 2)}</span> instead of {rs(p.otherRate, 2)}. With the plan you take{" "}
+              {num(p.planPeakUnits, 1)} units from the grid in peak hours a day, instead of {num(p.usualPeakUnits, 1)}.
+            </p>
+          ) : (
+            <p className="text-[0.9375rem] leading-6 text-ink-2">
+              Your {num(household.sanctioned_load_kw)} kW connection pays <span className="font-medium text-ink">{rs(p.peakRate, 2)}</span> a unit at every hour, so peak hours cost no more per
+              unit. Higher peak rates apply only to time-of-use meters, from 5 kW. {solar ? "But there is no sun in these hours, so what runs then comes from the grid." : "Every unit still counts towards your slab."}
+            </p>
+          )}
+        </div>
+      </div>
+      {heavy.length > 0 && (p.tou || solar) && (
+        <div className="space-y-2">
+          <p className="text-sm font-medium">Heavy appliances you run in these hours</p>
+          <ul className="divide-y divide-rule border-y border-rule">
+            {heavy.map((a) => (
+              <li key={a.name} className="flex items-baseline justify-between gap-4 py-2.5 text-[0.9375rem]">
+                <span className="min-w-0">
+                  {a.name} <span className="text-sm text-ink-3">
+                    {num(a.kw, 1)} kW, {num(a.peakHours, 1)} h in peak
+                  </span>
+                </span>
+                <span className="shrink-0 text-right font-mono text-sm text-bad">
+                  {p.tou ? "+" : ""}
+                  {rs(a.extraRs)}
+                  <span className="text-ink-3"> a day{p.tou ? " extra" : " from the grid"}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[0.8125rem] text-ink-3">
+            {p.tou ? "The extra over running them at other times." : "At your slab rate."} Worked out from each appliance&apos;s usual start time and hours.
+          </p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** The bills as a reference: how the units the plan starts from compare with what the meter recorded. */
+function BillReference({ plan }: { plan: PlanResponse }) {
+  const { household } = useApp();
+  if (!household) return null;
+  const season = seasonOf(plan.meta.month);
+  const billed = billedUnits(household.bills, season);
+  if (billed == null) return null;
+  const listed = plan.usage.habits.import_kwh;
+  const gap = (listed - billed) / Math.max(billed, 1);
+  const match = Math.abs(gap) <= 0.2 ? "close" : gap > 0 ? "high" : "low";
+  return (
+    <section aria-label="Compared with your bills" className="flex flex-wrap items-start gap-x-4 gap-y-2 rounded-lg border border-rule bg-surface px-5 py-4">
+      <Badge tone={match === "close" ? "good" : "warn"}>{MATCH_LABEL[match]}</Badge>
+      <p className="min-w-0 flex-1 text-[0.9375rem] leading-6 text-ink-2">
+        These figures start from your appliance list: about <span className="font-medium text-ink">{num(listed, 0)} units</span> a month from the grid
+        {household.pv_kwp > 0 ? " after your solar" : ""}. Your {season} bills show about <span className="font-medium text-ink">{num(billed, 0)}</span>.
+        {match === "high" && " If the list is right, you can expect a higher bill; if not, check its hours."}
+        {match === "low" && " An appliance may be missing, or some hours too short."}{" "}
+        {match !== "close" && (
+          <Link href="/setup/appliances" className="link">
+            Check the appliances
+          </Link>
+        )}
+      </p>
+    </section>
+  );
+}
+
+const SHORT_LIST = 4;
+
+function Summary({ plan }: { plan: PlanResponse }) {
+  const { settings } = useApp();
+  const saving = plan.monthly_saving_rs;
+  const now = plan.bills.habits.net_cost;
+  const after = plan.bills.plan.net_cost;
+  const changes = changesFrom(plan);
+  const [more, setMore] = useState(false);
+  const shown = more ? changes : changes.slice(0, SHORT_LIST);
+  const g = plan.guard;
+  const month = MONTHS[settings.month - 1];
+
+  return (
+    <div className="space-y-8">
+      <section aria-label="Your saving" className="rounded-xl border border-rule bg-surface p-6 sm:p-8">
+        {saving >= 1 ? (
+          <>
+            <p className="text-[1.0625rem] text-ink-2">You can save about</p>
+            <p className="figure mt-1 text-[3.25rem] leading-none text-good sm:text-[4rem]">{rs(saving)}</p>
+            <p className="mt-2 text-[1.0625rem] text-ink-2">on your {month} bill</p>
+          </>
+        ) : (
+          <>
+            <p className="figure text-[2rem] leading-tight sm:text-[2.5rem]">You&apos;re already doing well</p>
+            <p className="mt-2 max-w-prose text-[1.0625rem] text-ink-2">With your appliances and this tariff, running things at their usual time is already the cheapest way.</p>
+          </>
+        )}
+        <div className="mt-7 grid grid-cols-2 gap-4 border-t border-rule pt-6 sm:max-w-md">
+          <div>
+            <p className="text-sm text-ink-3">Your bill now, by your list</p>
+            <p className="figure text-[1.625rem] leading-tight">{rs(now)}</p>
+          </div>
+          <div>
+            <p className="text-sm text-ink-3">With these changes</p>
+            <p className="figure text-[1.625rem] leading-tight text-good">{rs(after)}</p>
+          </div>
+        </div>
+      </section>
+
+      <BillReference plan={plan} />
+
+      {plan.violations.length > 0 && (
+        <Notice tone="critical" title="The plan breaks a rule. Please report this.">
+          <ul className="list-disc pl-5">
+            {plan.violations.map((v) => (
+              <li key={v}>{v}</li>
+            ))}
+          </ul>
+        </Notice>
+      )}
+
+      {changes.length > 0 && (
+        <section aria-labelledby="how-to-save" className="space-y-3">
+          <h2 id="how-to-save" className="text-[1.375rem] leading-7">
+            How to save
+          </h2>
+          <ol className="divide-y divide-rule rounded-lg border border-rule bg-surface">
+            {shown.map((c, i) => (
+              <li key={c.id} className="flex items-start gap-4 px-5 py-4">
+                <span className="figure mt-0.5 w-5 shrink-0 text-lg text-ink-3" aria-hidden>
+                  {i + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium leading-6">{c.title}</p>
+                  <p className="text-sm text-ink-2">{c.detail}</p>
+                </div>
+                {c.saving != null && (
+                  <p className="shrink-0 text-right">
+                    <span className="block font-mono text-sm font-medium text-good">−{rs(c.saving)}</span>
+                    <span className="text-[0.75rem] text-ink-3">a day</span>
+                  </p>
+                )}
+              </li>
+            ))}
+          </ol>
+          {changes.length > SHORT_LIST && (
+            <Button variant="ghost" size="sm" onClick={() => setMore((m) => !m)}>
+              {more ? "Show fewer" : `Show ${changes.length - SHORT_LIST} more`}
+            </Button>
+          )}
+        </section>
+      )}
+
+      <PeakHours plan={plan} />
+
+      {g?.worth_it && (
+        <Notice tone="good" title={`Stay under ${g.limit} units`}>
+          {g.message}
+        </Notice>
+      )}
+
+      {plan.warnings.filter((w) => w !== plan.meta.k_note).length > 0 && (
+        <div className="space-y-2">
+          {plan.warnings.filter((w) => w !== plan.meta.k_note).map((w) => (
+            <Notice key={w} tone="warning">
+              {w}
+            </Notice>
+          ))}
+        </div>
+      )}
+
+      <Footnote className="flex items-start gap-1.5">
+        <Icon name="info" size={14} className="mt-[3px] shrink-0" />
+        {plan.meta.estimate_notice}
+      </Footnote>
+    </div>
+  );
+}
+
+function Details({ plan }: { plan: PlanResponse }) {
+  const solar = plan.day.solar_kwh > 0;
+  return (
+    <div className="space-y-12">
+      <div className="space-y-3">
+        <PlanControls />
+        <StatRow>
+          <Stat label="Saved on a day like this" value={rs(plan.day.saving_rs)} tone="good" />
+          <Stat label="Bill with the plan" value={rs(plan.bills.plan.net_cost)} sub={`Instead of ${rs(plan.bills.habits.net_cost)}`} />
+          <Stat
+            label={solar ? "Solar used at home" : "Units from the grid today"}
+            value={solar ? `${num(plan.day.self_use_kwh, 1)} of ${num(plan.day.solar_kwh, 1)} kWh` : `${num(plan.day.import_kwh, 1)} kWh`}
+            sub={solar ? `${num(plan.day.export_kwh, 1)} kWh to the grid` : `${num(plan.day.usual_import_kwh, 1)} on your usual day`}
+          />
+        </StatRow>
+      </div>
+
+      <div className="grid grid-cols-1 gap-x-10 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <Today plan={plan} />
+        <div className="min-w-0">
+          <DayChart plan={plan} />
+        </div>
+      </div>
+
+      <Charts plan={plan} />
+      <WhyPlan plan={plan} />
+
+      <Footnote>
+        Rates: {plan.meta.tariff.name} ({plan.meta.tariff.source_ref}), in effect from {plan.meta.tariff.effective_from}. {fixed(plan.meta.slot_minutes, 0)}-minute slots.
+      </Footnote>
+    </div>
+  );
+}
+
 function PlanBody() {
   const { household, settings, requestPlan } = useApp();
   const state = usePlan();
+  const [detailed, setDetailed] = useState(false);
   if (!household) return <NeedHome what="your plan" />;
   const plan = state?.data;
   const fresh = state?.status === "ok";
-  const solar = plan ? plan.day.solar_kwh > 0 : false;
 
   return (
     <div className="space-y-10">
-      <PageHeader eyebrow={household.name} title="Today's plan" intro={`A typical ${monthYear(settings.year, settings.month)} day: what to run when, and what it saves.`} actions={<PlanControls />} />
+      <PageHeader
+        eyebrow={household.name}
+        title="Your savings"
+        intro={`For a typical ${monthYear(settings.year, settings.month)}, from your bill, solar and appliances.`}
+        actions={
+          <ButtonLink href="/setup/solar" size="sm">
+            <Icon name="edit" size={16} />
+            Change my details
+          </ButtonLink>
+        }
+      />
 
       {state?.status === "error" && <ErrorBox error={state.error} onRetry={() => requestPlan(true)} />}
-      {state?.status === "loading" && !plan && <Loading text="Planning your day…" className="py-24" />}
+      {state?.status === "loading" && !plan && <Loading text="Working out your savings…" className="py-24" />}
 
       {plan && (
-        <div className={cx("space-y-12 transition-opacity duration-200", !fresh && "opacity-55")} aria-busy={!fresh}>
-          {plan.violations.length > 0 && (
-            <Notice tone="critical" title="The plan breaks a rule. Please report this.">
-              <ul className="list-disc pl-5">
-                {plan.violations.map((v) => (
-                  <li key={v}>{v}</li>
-                ))}
-              </ul>
-            </Notice>
-          )}
+        <div className={cx("space-y-10 transition-opacity duration-200", !fresh && "opacity-55")} aria-busy={!fresh}>
+          <Summary plan={plan} />
 
-          <div className="space-y-3">
-            <StatRow>
-              {plan.monthly_saving_rs >= 1 ? (
-                <Stat size="lg" tone="good" label="Saved this month by following the plan" value={rs(plan.monthly_saving_rs)} sub={`About ${rs(plan.day.saving_rs)} on a day like this`} />
-              ) : (
-                <Stat size="lg" label="Saved this month by following the plan" value="Rs 0" sub="Your usual times are already the cheapest" />
-              )}
-              <Stat label="Bill with the plan" value={rs(plan.bills.plan.net_cost)} sub={`Instead of ${rs(plan.bills.habits.net_cost)}`} />
-              <Stat
-                label={solar ? "Solar used at home" : "Units from the grid today"}
-                value={solar ? `${num(plan.day.self_use_kwh, 1)} of ${num(plan.day.solar_kwh, 1)} kWh` : `${num(plan.day.import_kwh, 1)} kWh`}
-                sub={solar ? `${num(plan.day.export_kwh, 1)} kWh to the grid` : `${num(plan.day.usual_import_kwh, 1)} on your usual day`}
-              />
-            </StatRow>
-            <Footnote className="flex items-start gap-1.5">
-              <Icon name="info" size={14} className="mt-[3px] shrink-0" />
-              {plan.meta.estimate_notice}
-            </Footnote>
-            {plan.warnings.length > 0 && (
-              <div className="space-y-2 pt-2">
-                {plan.warnings.map((w) => (
-                  <Notice key={w} tone="warning">
-                    {w}
-                  </Notice>
-                ))}
-              </div>
-            )}
+          <div className="border-t border-rule pt-8">
+            <Button onClick={() => setDetailed((d) => !d)} aria-expanded={detailed} aria-controls="plan-details">
+              <Icon name="chevronDown" size={17} className={cx("transition-transform", detailed && "rotate-180")} />
+              {detailed ? "Hide detailed info" : "Show detailed info"}
+            </Button>
+            {!detailed && <p className="mt-2 text-sm text-ink-3">The day hour by hour, charts, the bill line by line and how the plan was worked out.</p>}
           </div>
 
-          <div className="grid grid-cols-1 gap-x-10 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <Today plan={plan} />
-            <div className="min-w-0">
-              <DayChart plan={plan} />
+          {detailed && (
+            <div id="plan-details">
+              <Details plan={plan} />
             </div>
-          </div>
-
-          <Charts plan={plan} />
-          <WhyPlan plan={plan} />
-
-          <Footnote>
-            Rates: {plan.meta.tariff.name} ({plan.meta.tariff.source_ref}), in effect from {plan.meta.tariff.effective_from}. {fixed(plan.meta.slot_minutes, 0)}-minute slots.
-          </Footnote>
+          )}
         </div>
       )}
     </div>

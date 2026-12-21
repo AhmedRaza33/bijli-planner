@@ -30,89 +30,89 @@
    "price": 34.53,
    "peak": false,
    "solar": 0.0,
-   "usual_load": 2.018,
-   "usual_grid": 2.018,
-   "plan_load": 2.018,
-   "plan_grid": 2.018
+   "usual_load": 2.043,
+   "usual_grid": 2.043,
+   "plan_load": 2.043,
+   "plan_grid": 2.043
   },
   {
    "time": "01:00",
    "price": 34.53,
    "peak": false,
    "solar": 0.0,
-   "usual_load": 2.018,
-   "usual_grid": 2.018,
-   "plan_load": 2.018,
-   "plan_grid": 2.018
+   "usual_load": 2.043,
+   "usual_grid": 2.043,
+   "plan_load": 2.043,
+   "plan_grid": 2.043
   },
   {
    "time": "02:00",
    "price": 34.53,
    "peak": false,
    "solar": 0.0,
-   "usual_load": 2.018,
-   "usual_grid": 2.018,
-   "plan_load": 2.018,
-   "plan_grid": 2.018
+   "usual_load": 2.043,
+   "usual_grid": 2.043,
+   "plan_load": 2.043,
+   "plan_grid": 2.043
   },
   {
    "time": "03:00",
    "price": 34.53,
    "peak": false,
    "solar": 0.0,
-   "usual_load": 2.018,
-   "usual_grid": 2.018,
-   "plan_load": 2.018,
-   "plan_grid": 2.018
+   "usual_load": 2.043,
+   "usual_grid": 2.043,
+   "plan_load": 2.043,
+   "plan_grid": 2.043
   },
   {
    "time": "04:00",
    "price": 34.53,
    "peak": false,
    "solar": 0.0,
-   "usual_load": 1.458,
-   "usual_grid": 1.458,
-   "plan_load": 1.458,
-   "plan_grid": 1.458
+   "usual_load": 2.043,
+   "usual_grid": 2.043,
+   "plan_load": 2.043,
+   "plan_grid": 2.043
   },
   {
    "time": "05:00",
    "price": 34.53,
    "peak": false,
    "solar": 0.02,
-   "usual_load": 0.415,
-   "usual_grid": 0.395,
-   "plan_load": 0.415,
-   "plan_grid": 0.395
+   "usual_load": 2.043,
+   "usual_grid": 2.023,
+   "plan_load": 2.043,
+   "plan_grid": 2.023
   },
   {
    "time": "06:00",
    "price": 34.53,
    "peak": false,
    "solar": 0.242,
-   "usual_load": 0.118,
-   "usual_grid": 0.0,
-   "plan_load": 0.118,
-   "plan_grid": 0.0
+   "usual_load": 0.743,
+   "usual_grid": 0.501,
+   "plan_load": 0.743,
+   "plan_grid": 0.501
   },
   {
    "time": "07:00",
    "price": 34.53,
    "peak": false,
    "solar": 0.76,
-   "usual_load": 0.376,
-   "usual_grid": 0.0,
-   "plan_load": 0.376,
-   "plan_grid": 0.0
+   "usual_load": 1.058,
+   "usual_grid": 0.298,
+   "plan_load": 1.058,
+   "plan_grid": 0.298
   },
   {
    "time": "08:00",
    "price": 34.53,
    "peak": false,
    "solar": 1.356,
-   "usual_load": 0.118,
+   "usual_load": 0.143,
    "usual_grid": 0.0,
-   "plan_load": 0.118,
+   "plan_load": 0.143,
    "plan_grid": 0.0
   },
   {
@@ -120,9 +120,9 @@
    "price": 34.53,
    "peak": false,
    "solar": 1.877,
-   "usual_load": 0.118,
+   "usual_load": 0.143,
    "usual_grid": 0.0,
-   "plan_load": 0.118,
+   "plan_load": 0.143,
    "plan_grid": 0.0
   },
   {
@@ -130,9 +130,9 @@
    "price": 34.53,
    "peak": false,
    "solar": 2.244,
-   "usual_load": 0.118,
+   "usual_load": 0.143,
    "usual_grid": 0.0,
-   "plan_load": 0.118,
+   "plan_load": 0.143,
    "plan_grid": 0.0
   },
   {
@@ -140,9 +140,9 @@
    "price": 34.53,
    "peak": false,
    "solar": 2.373,
-   "usual_load": 0.118,
+   "usual_load": 0.143,
    "usual_grid": 0.0,
-   "plan_load": 0.118,
+   "plan_load": 0.143,
    "plan_grid": 0.0
   },
   {
@@ -150,9 +150,9 @@
    "price": 34.53,
    "peak": false,
    "solar": 2.37,
-   "usual_load": 0.118,
+   "usual_load": 0.143,
    "usual_grid": 0.0,
-   "plan_load": 1.966,
+   "plan_load": 2.37,
    "plan_grid": 0.0
   },
   {
@@ -160,9 +160,9 @@
    "price": 34.53,
    "peak": false,
    "solar": 2.225,
-   "usual_load": 0.374,
+   "usual_load": 0.456,
    "usual_grid": 0.0,
-   "plan_load": 2.225,
+   "plan_load": 2.146,
    "plan_grid": 0.0
   },
   {
@@ -170,9 +170,9 @@
    "price": 34.53,
    "peak": false,
    "solar": 1.937,
-   "usual_load": 0.118,
+   "usual_load": 0.143,
    "usual_grid": 0.0,
-   "plan_load": 1.808,
+   "plan_load": 1.833,
    "plan_grid": 0.0
   },
   {
@@ -180,7 +180,7 @@
    "price": 34.53,
    "peak": false,
    "solar": 1.502,
-   "usual_load": 1.418,
+   "usual_load": 1.443,
    "usual_grid": 0.0,
    "plan_load": 1.502,
    "plan_grid": 0.0
@@ -190,8 +190,8 @@
    "price": 34.53,
    "peak": false,
    "solar": 0.935,
-   "usual_load": 1.418,
-   "usual_grid": 0.482,
+   "usual_load": 1.443,
+   "usual_grid": 0.508,
    "plan_load": 0.935,
    "plan_grid": 0.0
   },
@@ -200,84 +200,84 @@
    "price": 34.53,
    "peak": false,
    "solar": 0.371,
-   "usual_load": 1.418,
-   "usual_grid": 1.046,
-   "plan_load": 0.371,
-   "plan_grid": 0.0
+   "usual_load": 1.443,
+   "usual_grid": 1.072,
+   "plan_load": 0.457,
+   "plan_grid": 0.086
   },
   {
    "time": "18:00",
    "price": 34.53,
    "peak": false,
    "solar": 0.055,
-   "usual_load": 2.282,
-   "usual_grid": 2.227,
-   "plan_load": 2.672,
-   "plan_grid": 2.617
+   "usual_load": 2.307,
+   "usual_grid": 2.252,
+   "plan_load": 2.697,
+   "plan_grid": 2.642
   },
   {
    "time": "19:00",
    "price": 46.85,
    "peak": true,
    "solar": 0.0,
-   "usual_load": 3.074,
-   "usual_grid": 3.074,
-   "plan_load": 1.989,
-   "plan_grid": 1.989
+   "usual_load": 3.272,
+   "usual_grid": 3.272,
+   "plan_load": 2.015,
+   "plan_grid": 2.015
   },
   {
    "time": "20:00",
    "price": 46.85,
    "peak": true,
    "solar": 0.0,
-   "usual_load": 3.121,
-   "usual_grid": 3.121,
-   "plan_load": 2.382,
-   "plan_grid": 2.382
+   "usual_load": 3.307,
+   "usual_grid": 3.307,
+   "plan_load": 2.407,
+   "plan_grid": 2.407
   },
   {
    "time": "21:00",
    "price": 46.85,
    "peak": true,
    "solar": 0.0,
-   "usual_load": 1.822,
-   "usual_grid": 1.822,
-   "plan_load": 1.822,
-   "plan_grid": 1.822
+   "usual_load": 2.407,
+   "usual_grid": 2.407,
+   "plan_load": 2.684,
+   "plan_grid": 2.684
   },
   {
    "time": "22:00",
    "price": 46.85,
    "peak": true,
    "solar": 0.0,
-   "usual_load": 2.264,
-   "usual_grid": 2.264,
-   "plan_load": 2.264,
-   "plan_grid": 2.264
+   "usual_load": 3.707,
+   "usual_grid": 3.707,
+   "plan_load": 3.5,
+   "plan_grid": 3.5
   },
   {
    "time": "23:00",
    "price": 34.53,
    "peak": false,
    "solar": 0.0,
-   "usual_load": 2.046,
-   "usual_grid": 2.046,
-   "plan_load": 2.046,
-   "plan_grid": 2.046
+   "usual_load": 2.287,
+   "usual_grid": 2.287,
+   "plan_load": 2.287,
+   "plan_grid": 2.287
   }
  ],
  "bills": {
-  "usual": 36763.97,
-  "plan": 33566.41,
-  "saving": 3197.56,
-  "day_saving": 80.23,
+  "usual": 45573.68,
+  "plan": 41913.09,
+  "saving": 3660.59,
+  "day_saving": 89.86,
   "units": {
-   "usual": 806.0,
-   "plan": 714.0
+   "usual": 987.0,
+   "plan": 889.0
   },
   "peak_units": {
-   "usual": 319.0,
-   "plan": 262.0
+   "usual": 393.0,
+   "plan": 329.0
   }
  },
  "appliances": [
@@ -390,31 +390,31 @@
  "moved": [
   {
    "name": "Water motor, 1 HP",
-   "usual": "19:00-19:50",
-   "planned": "12:00-12:50",
-   "saving": 23.85,
-   "reason": "Run the water motor 12:00-12:50 instead of 19:00-19:50. Solar covers it, saving about Rs 24 a day."
+   "usual": "19:00-20:00",
+   "planned": "12:00-13:00",
+   "saving": 29.04,
+   "reason": "Run the water motor 12:00-13:00 instead of 19:00-20:00. Solar covers it, saving about Rs 29 a day."
   },
   {
    "name": "Washing machine (semi-automatic)",
    "usual": "19:00-20:00",
-   "planned": "13:00-14:00",
+   "planned": "12:00-13:00",
    "saving": 19.36,
-   "reason": "Run the washing machine 13:00-14:00 instead of 19:00-20:00. Solar covers it, saving about Rs 19 each time it runs."
+   "reason": "Run the washing machine 12:00-13:00 instead of 19:00-20:00. Solar covers it, saving about Rs 19 each time it runs."
   },
   {
    "name": "Iron",
    "usual": "20:00-20:30",
    "planned": "12:00-12:30",
    "saving": 34.85,
-   "reason": "Run the iron 12:00-12:30 instead of 20:00-20:30. Solar covers it, saving about Rs 35 each time it runs."
+   "reason": "Run the iron 12:00-12:30 instead of 20:00-20:30. Solar covers it, saving about Rs 35 a day."
   }
  ],
  "actions": [
   {
    "title": "Pre-cool with the AC in lounge",
-   "when": "12:00-16:00 and 18:00-19:00",
-   "reason": "Run the AC in lounge harder at 12:00-16:00 and 18:00-19:00 to cool the room to about 26 C, so it can run 1.8 kWh less at 16:00-18:00 and 19:00-20:00. That saves about Rs 21 today, and the room is never warmer than with your usual use."
+   "when": "12:00-16:00 and 18:00-19:00 and 21:00-22:00",
+   "reason": "Run the AC in lounge harder at 12:00-16:00 and 18:00-19:00 and 21:00-22:00 to cool the room to about 26 C, so it can run 2.0 kWh less at 16:00-18:00 and 19:00-20:00 and 22:00-23:00. That saves about Rs 18 today, and the room is never warmer than with your usual use."
   }
  ],
  "cliff": {

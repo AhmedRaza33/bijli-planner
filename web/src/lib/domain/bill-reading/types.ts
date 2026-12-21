@@ -69,8 +69,20 @@ export interface BillReading {
   unitRate: Field<number>;
   payable: Field<number>;
   dueDate: Field<string>;
+  /** "protected", "unprotected", "lifeline" or "prepaid": the class the bill charges at. */
+  consumerClass: Field<string>;
+  /** "Domestic", "Commercial": what the connection is for. */
+  tariffCategory: Field<string>;
+  readingDate: Field<string>;
+  issueDate: Field<string>;
+  /** The amount after the due date (the final one, when the bill gives two). */
+  payableAfter: Field<number>;
+  /** The meter's status for the month, as printed ("Pro-Rata Consumption"). */
+  billStatus: Field<string>;
   charges: Charge[];
   history: HistoryRow[];
+  /** Set when the bill was read box by box from a layout it's known to have. */
+  layout?: "online";
 }
 
 export type FieldKey = { [K in keyof BillReading]: BillReading[K] extends Field<unknown> ? K : never }[keyof BillReading];

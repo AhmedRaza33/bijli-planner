@@ -3,10 +3,12 @@
 // file itself never leaves the device: the libraries load their code, never the file.
 
 import type { BillFileKind } from "@/lib/domain/bill-reading/file";
+import { findOnlineBill, zonesFromWords, type ZoneKey } from "@/lib/domain/bill-reading/online-bill";
 import { textAmount } from "@/lib/domain/bill-reading/read";
 import type { Token } from "@/lib/domain/bill-reading/types";
+import { recogniseZones } from "./zones";
 
-export type Stage = "opening" | "reading-text" | "loading-ocr" | "recognising";
+export type Stage = "opening" | "reading-text" | "loading-ocr" | "recognising" | "reading-boxes";
 
 export interface Progress {
   stage: Stage;
@@ -20,6 +22,8 @@ export interface FileText {
   tokens: Token[];
   pages: number;
   method: "text" | "ocr";
+  /** The online bill's boxes, each read on its own, when the page has that layout. */
+  zones: Record<ZoneKey, Token[]> | null;
 }
 
 /** A problem with the file the person can do something about: the message says what. */
@@ -31,6 +35,9 @@ const MIN_TEXT = 40;
 /** Text recognition works best with text 20–40 px tall: about this long a side for a bill page. */
 const OCR_LONG_SIDE = 2400;
 const OCR_MIN_LONG_SIDE = 1600;
+/** The online bill's boxes are cut from a sharper drawing: 5 px to the point, within what phones allow a canvas. */
+const BOX_SCALE = 5;
+const BOX_MAX_PIXELS = 16_000_000;
 
 function aborted(signal: AbortSignal) {
   if (signal.aborted) throw new DOMException("Stopped", "AbortError");
@@ -41,7 +48,8 @@ export async function readBillFile(file: File, kind: BillFileKind, onProgress: (
   if (kind === "pdf") return readPdf(file, onProgress, signal);
   const canvas = await imageToCanvas(file);
   aborted(signal);
-  return recognise([canvas], onProgress, signal);
+  // A picture of the online bill: its boxes are cut from the same picture.
+  return recognise([canvas], onProgress, signal, async () => ({ canvas, factor: 1 }));
 }
 
 // --- PDF ------------------------------------------------------------------------------------------
@@ -116,8 +124,9 @@ async function readPdf(file: File, onProgress: (p: Progress) => void, signal: Ab
       }
     }
     if (textAmount(words) >= MIN_TEXT) {
-      await task.destroy();
-      return { tokens: joinTouching(words), pages, method: "text" };
+      const tokens = joinTouching(words);
+      const placement = findOnlineBill(tokens);
+      return { tokens, pages, method: "text", zones: placement ? zonesFromWords(tokens, placement) : null };
     }
     // A scan: draw each page and recognise the text in it.
     const canvases: HTMLCanvasElement[] = [];
@@ -133,10 +142,22 @@ async function readPdf(file: File, onProgress: (p: Progress) => void, signal: Ab
       await page.render({ canvas, viewport }).promise;
       canvases.push(canvas);
     }
-    await task.destroy();
-    return recognise(canvases, onProgress, signal);
+    // The page with the online bill on it, drawn again more sharply for reading its boxes.
+    const sharper = async (n: number) => {
+      const page = await doc.getPage(n);
+      const base = page.getViewport({ scale: 1 });
+      const scale = Math.min(BOX_SCALE, Math.sqrt(BOX_MAX_PIXELS / (base.width * base.height)));
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      await page.render({ canvas, viewport }).promise;
+      return { canvas, factor: canvas.width / canvases[n - 1].width };
+    };
+    return await recognise(canvases, onProgress, signal, sharper);
   } finally {
     signal.removeEventListener("abort", stop);
+    void task.destroy();
   }
 }
 
@@ -164,7 +185,12 @@ async function imageToCanvas(file: File): Promise<HTMLCanvasElement> {
 
 // --- text recognition -----------------------------------------------------------------------------
 
-async function recognise(canvases: HTMLCanvasElement[], onProgress: (p: Progress) => void, signal: AbortSignal): Promise<FileText> {
+async function recognise(
+  canvases: HTMLCanvasElement[],
+  onProgress: (p: Progress) => void,
+  signal: AbortSignal,
+  sharper: (page: number) => Promise<{ canvas: HTMLCanvasElement; factor: number }>,
+): Promise<FileText> {
   onProgress({ stage: "loading-ocr" });
   let Tesseract: typeof import("tesseract.js");
   let worker: import("tesseract.js").Worker;
@@ -206,7 +232,25 @@ async function recognise(canvases: HTMLCanvasElement[], onProgress: (p: Progress
         }
       }
     }
-    return { tokens, pages: canvases.length, method: "ocr" };
+    // The online bill: read again box by box, which is far more exact than the whole page.
+    const placement = findOnlineBill(tokens);
+    let zones: Record<ZoneKey, Token[]> | null = null;
+    if (placement) {
+      onProgress({ stage: "reading-boxes", fraction: 0 });
+      const { canvas, factor } = await sharper(placement.page);
+      aborted(signal);
+      zones = await recogniseZones(
+        worker,
+        placement,
+        canvas,
+        factor,
+        (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h }),
+        (c) => c,
+        (done, total) => onProgress({ stage: "reading-boxes", fraction: done / total }),
+        () => aborted(signal),
+      );
+    }
+    return { tokens, pages: canvases.length, method: "ocr", zones };
   } catch (error) {
     aborted(signal);
     throw error instanceof ReadError ? error : new ReadError("Text recognition stopped part-way. Try again, or try a smaller image.");

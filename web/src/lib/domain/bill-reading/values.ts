@@ -24,6 +24,12 @@ export const VALUE_KEYS = [
   "unitRate",
   "payable",
   "dueDate",
+  "consumerClass",
+  "tariffCategory",
+  "readingDate",
+  "issueDate",
+  "payableAfter",
+  "billStatus",
 ] as const satisfies readonly FieldKey[];
 
 export function valuesFrom(reading: BillReading): BillValues {
@@ -37,7 +43,7 @@ export function valuesFrom(reading: BillReading): BillValues {
 
 /** A reading with nothing found: for filling the form in by hand. */
 export function emptyReading(): BillReading {
-  const fields = Object.fromEntries(VALUE_KEYS.map((k) => [k, missing()])) as Omit<BillReading, "charges" | "history">;
+  const fields = Object.fromEntries(VALUE_KEYS.map((k) => [k, missing()])) as unknown as Omit<BillReading, "charges" | "history" | "layout">;
   return { ...fields, charges: [], history: [] } as BillReading;
 }
 
@@ -63,6 +69,12 @@ export function emptyValues(): BillValues {
     unitRate: null,
     payable: null,
     dueDate: null,
+    consumerClass: null,
+    tariffCategory: null,
+    readingDate: null,
+    issueDate: null,
+    payableAfter: null,
+    billStatus: null,
     charges: [],
     history: [],
   };

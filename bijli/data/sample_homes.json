@@ -1,5 +1,5 @@
 {
-  "note": "The design doc's five fixed test homes, used from week 2 to the end. Appliances start from library defaults; overrides are listed per appliance. Bill units and load-shedding hours are illustrative, not real bills or schedules.",
+  "note": "The design doc's five fixed test homes, used from week 2 to the end. Appliances start from library defaults; overrides are listed per appliance. Bill units and load-shedding hours are illustrative, not real bills or schedules; the bill units are what each home's appliance list takes from the grid, so each list matches its bills.",
   "homes": [
     {
       "name": "Small protected home (Lahore)",
@@ -49,12 +49,12 @@
         {
           "year": 2026,
           "month": 6,
-          "units": 185
+          "units": 182
         },
         {
           "year": 2026,
           "month": 7,
-          "units": 190
+          "units": 188
         },
         {
           "year": 2026,
@@ -64,17 +64,17 @@
         {
           "year": 2026,
           "month": 9,
-          "units": 176
+          "units": 182
         },
         {
           "year": 2026,
           "month": 10,
-          "units": 150
+          "units": 188
         },
         {
           "year": 2026,
           "month": 11,
-          "units": 102
+          "units": 98
         }
       ]
     },
@@ -134,32 +134,32 @@
         {
           "year": 2026,
           "month": 6,
-          "units": 430
+          "units": 509
         },
         {
           "year": 2026,
           "month": 7,
-          "units": 440
+          "units": 526
         },
         {
           "year": 2026,
           "month": 8,
-          "units": 425
+          "units": 526
         },
         {
           "year": 2026,
           "month": 9,
-          "units": 380
+          "units": 509
         },
         {
           "year": 2026,
           "month": 10,
-          "units": 310
+          "units": 526
         },
         {
           "year": 2026,
           "month": 11,
-          "units": 200
+          "units": 146
         }
       ]
     },
@@ -243,43 +243,43 @@
         {
           "year": 2026,
           "month": 6,
-          "units": 900,
-          "peak_units": 260,
+          "units": 936,
+          "peak_units": 270,
           "export_units": 480
         },
         {
           "year": 2026,
           "month": 7,
-          "units": 920,
-          "peak_units": 270,
+          "units": 987,
+          "peak_units": 290,
           "export_units": 450
         },
         {
           "year": 2026,
           "month": 8,
-          "units": 880,
-          "peak_units": 255,
+          "units": 993,
+          "peak_units": 288,
           "export_units": 430
         },
         {
           "year": 2026,
           "month": 9,
-          "units": 760,
-          "peak_units": 220,
+          "units": 972,
+          "peak_units": 281,
           "export_units": 470
         },
         {
           "year": 2026,
           "month": 10,
-          "units": 560,
-          "peak_units": 160,
+          "units": 1012,
+          "peak_units": 289,
           "export_units": 520
         },
         {
           "year": 2026,
           "month": 11,
-          "units": 330,
-          "peak_units": 100,
+          "units": 262,
+          "peak_units": 79,
           "export_units": 560
         }
       ]
@@ -345,32 +345,32 @@
         {
           "year": 2026,
           "month": 6,
-          "units": 520
+          "units": 620
         },
         {
           "year": 2026,
           "month": 7,
-          "units": 540
+          "units": 641
         },
         {
           "year": 2026,
           "month": 8,
-          "units": 530
+          "units": 641
         },
         {
           "year": 2026,
           "month": 9,
-          "units": 470
+          "units": 620
         },
         {
           "year": 2026,
           "month": 10,
-          "units": 380
+          "units": 641
         },
         {
           "year": 2026,
           "month": 11,
-          "units": 200
+          "units": 140
         }
       ],
       "outages": [
@@ -459,43 +459,43 @@
         {
           "year": 2026,
           "month": 6,
-          "units": 820,
-          "peak_units": 240,
+          "units": 872,
+          "peak_units": 255,
           "export_units": 420
         },
         {
           "year": 2026,
           "month": 7,
-          "units": 800,
-          "peak_units": 235,
+          "units": 910,
+          "peak_units": 267,
           "export_units": 400
         },
         {
           "year": 2026,
           "month": 8,
-          "units": 790,
-          "peak_units": 230,
+          "units": 915,
+          "peak_units": 266,
           "export_units": 380
         },
         {
           "year": 2026,
           "month": 9,
-          "units": 760,
-          "peak_units": 220,
+          "units": 884,
+          "peak_units": 256,
           "export_units": 420
         },
         {
           "year": 2026,
           "month": 10,
-          "units": 700,
-          "peak_units": 200,
+          "units": 911,
+          "peak_units": 260,
           "export_units": 460
         },
         {
           "year": 2026,
           "month": 11,
-          "units": 180,
-          "peak_units": 60,
+          "units": 139,
+          "peak_units": 46,
           "export_units": 600
         }
       ],

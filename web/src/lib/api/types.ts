@@ -361,8 +361,12 @@ export interface Calibration {
   billed_units: number;
   estimated_units: number;
   days: number;
+  /** The factor that would make the list match the bills; not applied. */
   k: number;
+  /** Always false now: the plan uses the list as entered. */
   applied: boolean;
+  /** How the list compares with the bills. */
+  match: "close" | "high" | "low" | "none";
   message: string;
   billed_per_day: number;
   estimated_per_day: number;

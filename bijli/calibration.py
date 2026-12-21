@@ -1,10 +1,13 @@
-"""Calibration: scale appliance usage so the estimate matches the bills.
+"""Checking the appliance list against the bills.
 
-Bill units are the only measured data most homes have. For each season the
-app finds the factor k at which the appliance estimate imports as many units
-as the bills show, and scales usage hours by k. Imports rise with k, so k is
-found by bisection. If k falls outside 0.5-1.5 the estimate is probably
-missing an appliance or has wrong hours, so the app asks instead of scaling.
+The plan is made from the appliance list as the household enters it: that is
+what they want to optimise, and for a home that already has solar the bill
+shows only what the panels didn't cover. Bill units are kept as a reference.
+For each season the app compares the units the list would take from the grid
+(after solar) with what the bills show, and says whether the list is close.
+It also finds the factor k at which the list would match the bills (imports
+rise with k, so k is found by bisection), as a hint for how far off it is; k
+is not applied.
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ from .models.solar import solar_kw
 
 K_RANGE = (0.5, 1.5)
 K_SEARCH = (0.05, 10.0)
+CLOSE = 0.2  # a list within 20% of the bills counts as close
 
 
 @dataclass
@@ -29,8 +33,9 @@ class SeasonCalibration:
     billed_units: float = 0.0
     estimated_units: float = 0.0  # with usage as entered (k = 1)
     days: int = 0
-    k: float = 1.0
-    applied: bool = False
+    k: float = 1.0  # the factor that would make the list match the bills; not applied
+    applied: bool = False  # kept for older callers: the list is never scaled now
+    match: str = "none"  # close, high or low against the bills; none without bills
     message: str = ""
 
     @property
@@ -82,16 +87,25 @@ def calibrate_season(home: Household, season: str) -> SeasonCalibration:
                 hi = mid
         result.k = (lo + hi) / 2
     est, billed = result.estimated_per_day, result.billed_per_day
-    if K_RANGE[0] <= result.k <= K_RANGE[1]:
-        result.applied = True
+    month_est, month_billed = est * 30, billed * 30
+    after = " after solar" if home.pv_kwp > 0 else ""
+    if abs(est - billed) <= CLOSE * billed:
+        result.match = "close"
         result.message = (
-            f"Your {season} bills show {billed:.1f} units a day and the appliance list gives {est:.1f}. "
-            f"Usage hours are scaled by {result.k:.2f} to match."
+            f"Your appliance list takes about {month_est:,.0f} units a month from the grid{after}, "
+            f"close to the {month_billed:,.0f} on your {season} bills."
+        )
+    elif est > billed:
+        result.match = "high"
+        result.message = (
+            f"Your appliance list takes about {month_est:,.0f} units a month from the grid{after}, more than the "
+            f"{month_billed:,.0f} on your {season} bills. Check the hours you entered: some may be too long for {season}."
         )
     else:
+        result.match = "low"
         result.message = (
-            f"The appliance list gives {est:.1f} units a day but your {season} bills show {billed:.1f}. "
-            f"That gap (factor {result.k:.2f}) is too large to scale away: check for a missing appliance or wrong hours."
+            f"Your appliance list takes about {month_est:,.0f} units a month from the grid{after}, fewer than the "
+            f"{month_billed:,.0f} on your {season} bills. An appliance may be missing, or some hours too short."
         )
     return result
 
@@ -101,9 +115,8 @@ def calibrate(home: Household) -> dict[str, SeasonCalibration]:
 
 
 def k_for_month(calibration: dict[str, SeasonCalibration], month: int) -> tuple[float, str]:
+    """Usage is always planned as entered; the note says how the list compares with the bills."""
     season = calibration.get(season_of(month))
-    if season is None:
-        return 1.0, "Calibration is off: usage as entered."
-    if season.applied:
-        return season.k, f"Usage scaled by {season.k:.2f} to match your {season.season} bills."
+    if season is None or not season.bill_months:
+        return 1.0, "Usage as entered."
     return 1.0, season.message

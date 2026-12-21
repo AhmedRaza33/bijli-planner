@@ -4,7 +4,7 @@ import calendar
 
 import pytest
 
-from bijli.calibration import calibrate_season, estimated_import_units
+from bijli.calibration import calibrate_season, estimated_import_units, k_for_month
 from bijli.models.appliances import from_type, power_ranges
 from bijli.models.household import BillRecord, Household, check_household
 from bijli.models.load import build_load, occupancy
@@ -72,22 +72,26 @@ def test_calibration_keeps_one_go_runs_the_same_length():
     assert washing.energy_kwh == pytest.approx(0.5 * 3 / 7 * 1.3)
 
 
-def test_calibration_matches_the_bills():
+def test_the_factor_that_would_match_the_bills_is_found_but_not_applied():
     home = sample_homes()["TOU home with 5 kW of solar (Lahore)"]
     result = calibrate_season(home, "summer")
-    assert result.applied
+    assert not result.applied  # the plan uses the list as entered
     estimate = sum(estimated_import_units(home, y, m, result.k) for y, m in result.bill_months)
     assert estimate == pytest.approx(result.billed_units, rel=1e-6)
+    assert k_for_month({"summer": result}, 7)[0] == 1.0
 
 
-def test_calibration_asks_instead_of_scaling_a_large_gap():
-    home = Household(
-        appliances=[from_type("fridge"), from_type("led_bulb", 4)],
-        bills=[BillRecord(2026, 7, 900)],  # far more than a fridge and 4 bulbs use
-    )
-    result = calibrate_season(home, "summer")
-    assert not result.applied
-    assert "missing appliance" in result.message
+def test_the_bills_say_whether_the_list_is_close():
+    small = Household(appliances=[from_type("fridge"), from_type("led_bulb", 4)], bills=[BillRecord(2026, 7, 900)])
+    low = calibrate_season(small, "summer")
+    assert low.match == "low" and "missing" in low.message
+    big = Household(appliances=[from_type("fridge"), from_type("led_bulb", 4)], bills=[BillRecord(2026, 7, 5)])
+    high = calibrate_season(big, "summer")
+    assert high.match == "high" and "Check the hours" in high.message
+    home = sample_homes()["TOU home with 5 kW of solar (Lahore)"]
+    est = calibrate_season(home, "summer")
+    exact = Household(**{**home.__dict__, "bills": [BillRecord(y, m, est.estimated_units / len(est.bill_months)) for y, m in est.bill_months]})
+    assert calibrate_season(exact, "summer").match == "close"
 
 
 def _habits(imported, exported, peak):

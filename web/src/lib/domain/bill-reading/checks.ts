@@ -39,6 +39,12 @@ export interface BillValues {
   unitRate: number | null;
   payable: number | null;
   dueDate: string | null;
+  consumerClass: string | null;
+  tariffCategory: string | null;
+  readingDate: string | null;
+  issueDate: string | null;
+  payableAfter: number | null;
+  billStatus: string | null;
   charges: ChargeValue[];
   history: HistoryRow[];
 }

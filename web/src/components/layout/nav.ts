@@ -8,7 +8,7 @@ export interface NavItem {
 
 /** The four screens of a planned home, in the header on wide screens and the tab bar on phones. */
 export const APP_TABS: NavItem[] = [
-  { href: "/plan", label: "Plan", icon: "plan" },
+  { href: "/plan", label: "Savings", icon: "plan" },
   { href: "/bill", label: "Bill", icon: "bill" },
   { href: "/what-if", label: "What-if", icon: "whatif" },
   { href: "/settings", label: "Settings", icon: "settings" },

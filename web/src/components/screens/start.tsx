@@ -37,7 +37,7 @@ function SampleHomes() {
     <section id="samples" className="scroll-mt-24 border-t border-rule pt-8">
       <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
         <div className="space-y-2">
-          <h2 className="text-[1.375rem] leading-7">Or look around first</h2>
+          <h2 className="text-[1.375rem] leading-7">Or see an example first</h2>
           <p className="text-sm leading-6 text-ink-2">Five example homes, from a small protected connection to a hybrid inverter with a lithium battery. Open one to see its plan.</p>
         </div>
         <div className="min-w-0">
@@ -107,14 +107,18 @@ export function StartScreen() {
   };
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-10">
       <WizardProgress step={1} />
       <header className="max-w-2xl space-y-3">
-        <h1 className="text-[2.125rem] leading-[1.08] sm:text-[2.625rem]">Set up your home</h1>
-        <p className="text-[1.0625rem] leading-7 text-ink-2">The plan needs your connection and what you run. Most of it is on your electricity bill, so that&apos;s the quickest place to start.</p>
+        <h1 className="text-[2.125rem] leading-[1.08] sm:text-[2.625rem]">{reviewing ? "Check your bill" : "Upload your bill"}</h1>
+        <p className="text-[1.0625rem] leading-7 text-ink-2">
+          {reviewing
+            ? "Here's what we read. You only need to look at anything we couldn't read clearly."
+            : "Last month's bill, as a PDF or a photo. We read your company, load, units and past months from it, so you don't have to type them."}
+        </p>
       </header>
 
-      {ready && household && setupDone && (
+      {ready && household && setupDone && !reviewing && (
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-rule bg-surface px-5 py-4">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 items-center justify-center rounded-md bg-sunken text-ink-2">
@@ -122,49 +126,28 @@ export function StartScreen() {
             </span>
             <div>
               <p className="font-medium">{household.name}</p>
-              <p className="text-sm text-ink-2">Set up in this browser</p>
+              <p className="text-sm text-ink-2">Already set up in this browser</p>
             </div>
           </div>
           <ButtonLink href="/plan" variant="primary">
-            Open my plan
+            See my savings
           </ButtonLink>
         </div>
       )}
 
-      <div className={reviewing ? "grid grid-cols-1" : "grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10"}>
-        <section aria-labelledby="from-bill" className="rounded-lg border border-rule bg-surface p-5 sm:p-7">
-          <div className="mb-5 space-y-1.5">
-            <h2 id="from-bill" className="text-2xl leading-8">
-              {reviewing ? "Check what was read" : "Start from your bill"}
-            </h2>
-            <p className="text-[0.9375rem] leading-6 text-ink-2">
-              {reviewing
-                ? "Every field says where its value came from. Correct anything that doesn't match the bill, fill in what's missing, then confirm."
-                : "Your company, sanctioned load and a year of units are read from it. You check every field before anything is used."}
-            </p>
-          </div>
-          <BillImport mode="new-home" onStepChange={setStep} />
-        </section>
+      <section aria-label="Your bill" className="max-w-4xl rounded-lg border border-rule bg-surface p-5 sm:p-7">
+        <BillImport mode="new-home" onStepChange={setStep} />
+      </section>
 
-        <div className={reviewing ? "hidden" : "flex flex-col divide-y divide-rule border-y border-rule"}>
-          <div className="space-y-3 py-6">
-            <h2 className="text-xl leading-7">{inProgress ? `Carry on with “${household?.name}”` : "Fill it in yourself"}</h2>
-            <p className="text-[0.9375rem] leading-6 text-ink-2">About ten minutes: your connection, solar and backup, appliances and past bills, one step at a time.</p>
-            <Button onClick={startByHand}>
-              {inProgress ? "Carry on" : "Start by hand"}
-              <Icon name="arrowRight" size={18} />
-            </Button>
-          </div>
-          <div className="space-y-3 py-6">
-            <h2 className="text-xl leading-7">Just check a bill</h2>
-            <p className="text-[0.9375rem] leading-6 text-ink-2">Two minutes. Enter the units and see every line of the bill worked out, with the tariff it uses.</p>
-            <ButtonLink href="/quick-bill">
-              Quick bill check
-              <Icon name="arrowRight" size={18} />
-            </ButtonLink>
-          </div>
-        </div>
-      </div>
+      {!reviewing && (
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.9375rem] text-ink-2">
+          {inProgress ? `You started “${household?.name}” by hand.` : "No bill to hand?"}
+          <Button variant="ghost" size="sm" onClick={startByHand}>
+            {inProgress ? "Carry on" : "Enter your details yourself"}
+            <Icon name="arrowRight" size={16} />
+          </Button>
+        </p>
+      )}
 
       {!reviewing && <SampleHomes />}
 

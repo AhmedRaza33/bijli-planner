@@ -67,6 +67,19 @@ export function monthlyUnits(appliances: Appliance[], season: "summer" | "winter
   }, 0);
 }
 
+/** April to October, as the engine counts summer (bijli.models.household.SUMMER_MONTHS). */
+export function seasonOf(month: number): "summer" | "winter" {
+  return month >= 4 && month <= 10 ? "summer" : "winter";
+}
+
+/** Average units a month on the bills of one season, or null without any. */
+export function billedUnits(bills: BillRecord[], season: "summer" | "winter"): number | null {
+  const rows = bills.filter((b) => seasonOf(b.month) === season && b.units > 0);
+  return rows.length ? rows.reduce((sum, b) => sum + b.units, 0) / rows.length : null;
+}
+
+export const MATCH_LABEL: Record<"close" | "high" | "low", string> = { close: "Close to your bills", high: "Higher than your bills", low: "Lower than your bills" };
+
 export function isAc(a: Pick<Appliance, "type_id">): boolean {
   return (a.type_id ?? "").startsWith("ac_");
 }

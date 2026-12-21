@@ -15,7 +15,7 @@ import { Badge, Panel, Section } from "@/components/ui/page";
 import { api } from "@/lib/api/client";
 import type { BillRecord, Calibration, Household } from "@/lib/api/types";
 import { MONTHS, fixed } from "@/lib/domain/format";
-import { exportsSolar, isTou, newBillRow } from "@/lib/domain/household";
+import { MATCH_LABEL, exportsSolar, isTou, newBillRow } from "@/lib/domain/household";
 import { useApp } from "@/lib/state/app-state";
 
 /** A labelled cell in a bill row: the label shows above the box on phones and in the header row on wider screens. */
@@ -77,7 +77,7 @@ function Bills({ home }: { home: Household }) {
 
   return (
     <WizardFrame
-      step={5}
+      step={3}
       title="Your past bills"
       intro="Units from your last bills, as many months as you have (a year is best). They tune the appliance estimate to what your meter really recorded, separately for summer and winter."
       back="/setup/appliances"
@@ -167,7 +167,7 @@ function Bills({ home }: { home: Household }) {
 
       {busy === "compare" && !calibration && <Loading text="Comparing…" />}
       {calibration && (
-        <Panel title="How your bills compare" subtitle="Units a day from your bills against units a day from the appliance list.">
+        <Panel title="How your bills compare" subtitle="Units a day on your bills against what the appliance list takes from the grid. The plan uses the list; the bills are a check.">
           <ul className="divide-y divide-rule">
             {calibration.map((c) => (
               <li key={c.season} className="grid gap-2 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-6">
@@ -181,7 +181,7 @@ function Bills({ home }: { home: Household }) {
                       <p>
                         {fixed(c.billed_per_day, 1)} billed vs {fixed(c.estimated_per_day, 1)} estimated
                       </p>
-                      <p className="mt-1">{c.applied ? <Badge tone="accent">scaled ×{fixed(c.k, 2)}</Badge> : <Badge>not scaled</Badge>}</p>
+                      <p className="mt-1">{c.match === "close" ? <Badge tone="good">{MATCH_LABEL.close}</Badge> : c.match !== "none" ? <Badge tone="warn">{MATCH_LABEL[c.match]}</Badge> : null}</p>
                     </>
                   ) : (
                     <Badge>no bills</Badge>

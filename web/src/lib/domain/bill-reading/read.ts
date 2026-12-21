@@ -5,6 +5,7 @@
 
 import { belowTokens, findLabel, inlineTokens, toLines, type LabelHit, type Line } from "./layout";
 import { compact, fixLetters, parseConsumerId, parseDate, parseInteger, parseKw, parseMoney, parseMonthYear, parseNumber, parseReference, parseTariff, type Parsed } from "./text";
+import { readOnlineBill, type ZoneKey } from "./online-bill";
 import { missing, type BillReading, type Charge, type Field, type HistoryRow, type MonthYear, type Token } from "./types";
 
 type Parser<T> = (tokens: Token[]) => Parsed<T> | null;
@@ -334,7 +335,7 @@ const DISCOS: { code: string; words: string[]; names: string[] }[] = [
 /** Every company a bill can come from, as the planner names them. */
 export const DISCO_CODES = DISCOS.map((d) => d.code);
 
-function readDisco(lines: Line[]): Field<string> {
+export function readDisco(lines: Line[]): Field<string> {
   const score = new Map<string, number>();
   const raw = new Map<string, string>();
   for (const line of lines) {
@@ -566,9 +567,24 @@ export function readBill(tokens: Token[], now: Date = new Date()): BillReading {
     unitRate,
     payable: pick(lines, s.payable),
     dueDate: pick(lines, s.dueDate),
+    consumerClass: missing(),
+    tariffCategory: missing(),
+    readingDate: missing(),
+    issueDate: missing(),
+    payableAfter: missing(),
+    billStatus: missing(),
     charges: readCharges(lines),
     history,
   };
+}
+
+/**
+ * A bill from the words on it. When the page was recognised as the online bill, its boxes were
+ * read one by one (`zones`) and are used instead of looking for labels across the page.
+ */
+export function readBillText(tokens: Token[], zones: Record<ZoneKey, Token[]> | null | undefined, now: Date = new Date()): BillReading {
+  if (zones) return readOnlineBill(zones, readDisco(toLines(tokens)));
+  return readBill(tokens, now);
 }
 
 /** How much of a bill was read: used to tell a scanned page from one with real text. */

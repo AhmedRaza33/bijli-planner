@@ -88,6 +88,13 @@ export function applyToHome(mode: Exclude<ImportMode, "quick-bill">, v: BillValu
         notes.push(c.exact ? `City set to ${c.city}, where ${v.disco} is based. Change it on the next step if you live elsewhere.` : `The planner has no weather for ${v.disco}'s own city, so it uses ${c.city}. Change it on the next step if another is closer.`);
       }
     }
+    if (v.consumerClass && v.consumerClass !== next.consumer_class) {
+      next.consumer_class = v.consumerClass;
+      changes.push(`Consumer class: ${v.consumerClass}, as the bill charges it`);
+    }
+    if (v.tariffCategory && !/DOMESTIC|RESIDENTIAL/i.test(v.tariffCategory)) {
+      notes.push(`This bill is for a ${v.tariffCategory.toLowerCase()} connection. The planner's rates are for homes, so its numbers won't match this bill.`);
+    }
     const tvFee = v.charges.find((c) => c.key === "tv")?.amount ?? null;
     if (tvFee != null && tvFee > 0) {
       next.ptv_fee_rs = tvFee;
@@ -143,6 +150,10 @@ export function quickBillFrom(v: BillValues, form: QuickBillForm): { form: Quick
   if (v.exportUnits != null) {
     next.export_units = v.exportUnits;
     filled.push("units exported");
+  }
+  if (v.consumerClass) {
+    next.consumer_class = v.consumerClass;
+    filled.push("consumer class");
   }
   return { form: next, filled };
 }

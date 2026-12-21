@@ -12,7 +12,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Plan",
     links: [
-      { href: "/plan", label: "Today's plan" },
+      { href: "/plan", label: "Your savings" },
       { href: "/bill", label: "Your bill" },
       { href: "/what-if", label: "What if…" },
       { href: "/quick-bill", label: "Quick bill check" },

@@ -212,8 +212,11 @@ def compute_bill(usage: MonthlyUsage, settings: BillSettings, tariff: TariffVers
     components = {c["code"]: c for c in bill_components()}
     adjustments = 0.0
     billing_month = f"{usage.year}-{usage.month:02d}"
-    qta = components.get("QTA")
-    if qta and billing_month in qta["billing_months"] and cls not in qta["excluded_classes"]:
+    # One quarterly adjustment per quarter, each on its own three billing months.
+    qtas = [c for c in bill_components() if c["code"].startswith("QTA") and billing_month in c["billing_months"]]
+    for qta in qtas:
+        if cls in qta["excluded_classes"]:
+            continue
         amount = units * qta["value"]
         adjustments += amount
         lines.append(BillLine("adjustment", f"Quarterly adjustment: Rs {qta['value']:.4f} per unit", amount, qta["source_ref"]))

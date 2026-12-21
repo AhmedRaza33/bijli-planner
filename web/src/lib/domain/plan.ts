@@ -1,7 +1,7 @@
 // What the Plan and Bill screens derive from the planner's answer. The rules are the first website's
 // (pages/Plan.tsx and pages/Bill.tsx), moved out of the components so they can be tested.
 
-import type { ActionItem, Bill, PlanResponse, PlanSettings, ScheduleItem } from "@/lib/api/types";
+import type { ActionItem, Appliance, Bill, PlanResponse, PlanSettings, ScheduleItem } from "@/lib/api/types";
 
 export const SCENARIO_SHORT: Record<string, string> = { typical: "Typical", clear: "Clear", bad: "Hazy" };
 
@@ -105,4 +105,68 @@ export function billLineRows(bill: Bill): LineRow[] {
 
 export function monthlySaving(plan: PlanResponse): number {
   return plan.bills.habits.net_cost - plan.bills.plan.net_cost;
+}
+
+// --- peak hours ------------------------------------------------------------------------------------
+
+/** A heavy appliance whose usual hours fall in the peak window. */
+export interface PeakAppliance {
+  name: string;
+  kw: number;
+  peakHours: number; // a day, on the days it runs
+  extraRs: number; // a day: the peak premium (TOU) or the grid cost (slab homes with solar)
+}
+
+export interface PeakSummary {
+  tou: boolean;
+  window: [number, number];
+  peakRate: number;
+  otherRate: number;
+  usualPeakUnits: number; // a day, from the grid, at the usual times
+  planPeakUnits: number; // a day, from the grid, with the plan
+  heavy: PeakAppliance[];
+}
+
+/** Appliances drawing this much or more are "heavy" for the peak-hours note. */
+export const HEAVY_KW = 1;
+
+/** Hours of a run (start hour, length) inside the window, counting a run that carries on past midnight. */
+export function overlap(start: number, hours: number, [from, to]: [number, number]): number {
+  const a = ((start % 24) + 24) % 24;
+  const b = a + Math.min(hours, 24);
+  const part = (x: number, y: number) => Math.max(0, Math.min(b, y) - Math.max(a, x));
+  return part(from, to) + part(from + 24, to + 24);
+}
+
+/** What peak hours mean for this home on a typical day of the planned month. */
+export function peakSummary(plan: PlanResponse, appliances: Appliance[], month: number): PeakSummary {
+  const tou = plan.meta.billing_class === "tou";
+  const h = plan.meta.slot_minutes / 60;
+  const peakSlots = plan.slots.filter((s) => s.peak);
+  const otherSlots = plan.slots.filter((s) => !s.peak);
+  const peakRate = peakSlots.length ? Math.max(...peakSlots.map((s) => s.price)) : 0;
+  const otherRate = otherSlots.length ? Math.min(...otherSlots.map((s) => s.price)) : peakRate;
+  const window = plan.meta.peak_window;
+  const summer = month >= 4 && month <= 10;
+  const solar = plan.day.solar_kwh > 0;
+  const heavy = appliances
+    .filter((a) => (a.quantity * a.power_w) / 1000 >= HEAVY_KW)
+    .map((a) => {
+      const kw = (a.quantity * a.power_w) / 1000;
+      const hours = summer ? a.hours_summer : a.hours_winter;
+      const peakHours = hours > 0 && a.days_per_week > 0 ? overlap(a.usual_start, hours, window) : 0;
+      const perUnit = tou ? peakRate - otherRate : solar ? peakRate : 0;
+      return { name: a.name, kw, peakHours, extraRs: kw * peakHours * perUnit };
+    })
+    .filter((a) => a.peakHours > 0)
+    .sort((x, y) => y.kw * y.peakHours - x.kw * x.peakHours);
+  return {
+    tou,
+    window,
+    peakRate,
+    otherRate,
+    usualPeakUnits: peakSlots.reduce((sum, s) => sum + s.usual_import_kw * h, 0),
+    planPeakUnits: peakSlots.reduce((sum, s) => sum + s.import_kw * h, 0),
+    heavy,
+  };
 }

@@ -10,6 +10,7 @@ import { api } from "@/lib/api/client";
 import type { BillCheck, Meta } from "@/lib/api/types";
 import { cx } from "@/lib/cx";
 import { billChecks, missingForMode, type BillValues, type Check, type ImportMode } from "@/lib/domain/bill-reading/checks";
+import { billCheckBody, billedForUnits } from "@/lib/domain/bill-reading/match";
 import { DISCO_CODES } from "@/lib/domain/bill-reading/read";
 import { CHECK_BELOW, type BillReading, type MonthYear } from "@/lib/domain/bill-reading/types";
 import { valuesFrom } from "@/lib/domain/bill-reading/values";
@@ -22,13 +23,15 @@ type Status = "read" | "check" | "calculated" | "missing" | "edited";
 interface Def {
   key: ValueKey;
   label: string;
-  kind: "number" | "money" | "text" | "company" | "month" | "date";
+  kind: "number" | "money" | "text" | "company" | "month" | "date" | "class";
   suffix?: string;
   min?: number;
   max?: number;
   step?: number;
   /** Only shown for time-of-use connections, unless the bill had it. */
   tou?: boolean;
+  /** Only shown when the bill had it: details no plan needs, there to check against the bill. */
+  onlyIfRead?: boolean;
   help?: string;
 }
 
@@ -38,7 +41,9 @@ const GROUPS: { title: string; defs: Def[] }[] = [
     defs: [
       { key: "disco", label: "Electricity company", kind: "company" },
       { key: "sanctionedLoad", label: "Sanctioned load", kind: "number", suffix: "kW", min: 0.1, max: 1000, step: 0.1 },
+      { key: "consumerClass", label: "Consumer class", kind: "class", help: "Protected homes pay lower rates; the bill says which this one is." },
       { key: "tariff", label: "Tariff", kind: "text" },
+      { key: "tariffCategory", label: "Tariff category", kind: "text", onlyIfRead: true },
       { key: "reference", label: "Reference number", kind: "text", help: "Only shown here, to check it's your bill. It isn't saved." },
       { key: "consumerId", label: "Consumer ID", kind: "text", help: "Not saved either." },
     ],
@@ -47,6 +52,8 @@ const GROUPS: { title: string; defs: Def[] }[] = [
     title: "This bill",
     defs: [
       { key: "billMonth", label: "Bill month", kind: "month" },
+      { key: "readingDate", label: "Reading date", kind: "date", onlyIfRead: true },
+      { key: "issueDate", label: "Issue date", kind: "date", onlyIfRead: true },
       { key: "dueDate", label: "Due date", kind: "date" },
       { key: "units", label: "Units", kind: "number", suffix: "units", min: 0, max: 100000 },
       { key: "peakUnits", label: "Peak units", kind: "number", suffix: "units", min: 0, max: 100000, tou: true },
@@ -57,6 +64,7 @@ const GROUPS: { title: string; defs: Def[] }[] = [
       { key: "multiplier", label: "Multiplying factor (MF)", kind: "number", min: 0.01, step: 0.01 },
       { key: "mdi", label: "Maximum demand (MDI)", kind: "number", suffix: "kW", min: 0, step: 0.01, tou: true },
       { key: "monthlyAverage", label: "Monthly average", kind: "number", suffix: "units", min: 0 },
+      { key: "billStatus", label: "Meter status", kind: "text", onlyIfRead: true },
     ],
   },
   {
@@ -65,6 +73,7 @@ const GROUPS: { title: string; defs: Def[] }[] = [
       { key: "variableCharges", label: "Variable charges", kind: "money", help: "The energy cost of the units, before adjustments and taxes." },
       { key: "fixedCharges", label: "Fixed charges", kind: "money" },
       { key: "payable", label: "Payable within the due date", kind: "money" },
+      { key: "payableAfter", label: "Payable after the due date", kind: "money", onlyIfRead: true },
     ],
   },
 ];
@@ -89,10 +98,28 @@ function Tag({ status }: { status: Status }) {
 
 const plain = (x: string) => x.replace(/[\s,]/g, "").toUpperCase();
 
+const CLASS_NAMES: Record<string, string> = { protected: "Protected", unprotected: "Unprotected", lifeline: "Lifeline", prepaid: "Prepaid" };
+
+/** Fields the online bill never prints: left out of its review rather than shown as "Not found". */
+const NOT_ON_ONLINE_BILL = new Set<ValueKey>(["peakUnits", "offpeakUnits", "exportUnits", "mdi", "variableCharges", "fixedCharges"]);
+
 function shown(value: BillValues[ValueKey]): string {
   if (value == null) return "";
   if (typeof value === "object") return `${MONTHS_SHORT[(value as MonthYear).month - 1]} ${(value as MonthYear).year}`;
   return String(value);
+}
+
+/** A value as the summary shows it. */
+function display(d: Def, value: BillValues[ValueKey]): string {
+  if (value == null) return "–";
+  if (d.kind === "money") return rs(value as number);
+  if (d.kind === "class") return CLASS_NAMES[value as string] ?? String(value);
+  if (d.kind === "date") {
+    const [y, m, day] = String(value).split("-").map(Number);
+    return y && m && day ? `${day} ${MONTHS_SHORT[m - 1]} ${y}` : String(value);
+  }
+  if (typeof value === "number") return `${num(value, 2)}${d.suffix ? ` ${d.suffix}` : ""}`;
+  return shown(value);
 }
 
 const monthValue = (m: MonthYear | null) => (m ? `${m.year}-${String(m.month).padStart(2, "0")}` : "");
@@ -104,28 +131,8 @@ function parseMonthInput(text: string): MonthYear | null {
 
 // --- the planner's own estimate, as a check -------------------------------------------------------
 
-const NOT_THIS_MONTH = new Set(["arrears", "installment", "deferred", "late_surcharge"]);
-
 function EstimateCheck({ values }: { values: BillValues }) {
-  const tou = values.sanctionedLoad != null && isTou(values.sanctionedLoad);
-  const body = useMemo(() => {
-    const v = values;
-    if (!v.disco || v.sanctionedLoad == null || v.units == null || !v.billMonth || v.payable == null) return null;
-    if (v.billMonth.year < 2026 || (tou && v.peakUnits == null) || (v.exportUnits ?? 0) > 0) return null;
-    return {
-      utility: v.disco,
-      consumer_class: "auto",
-      sanctioned_load_kw: v.sanctionedLoad,
-      phase: 1,
-      units: v.units,
-      peak_units: tou ? v.peakUnits : null,
-      export_units: 0,
-      export_mode: "none",
-      year: v.billMonth.year,
-      month: v.billMonth.month,
-      filer: !v.charges.some((c) => c.key === "income_tax" && c.amount > 0),
-    };
-  }, [values, tou]);
+  const body = useMemo(() => billCheckBody(values), [values]);
   const key = body ? JSON.stringify(body) : "";
   const [result, setResult] = useState<{ key: string; check: BillCheck | null; failed: boolean } | null>(null);
 
@@ -159,13 +166,12 @@ function EstimateCheck({ values }: { values: BillValues }) {
   if (result.failed || !result.check) return <CheckLine status="info" text="The planner's estimate couldn't be worked out just now, so the amount isn't compared." />;
 
   const estimate = result.check.bill.payable;
-  const extra = values.charges.filter((c) => NOT_THIS_MONTH.has(c.key)).reduce((sum, c) => sum + c.amount, 0);
-  const billed = (values.payable ?? 0) - extra;
+  const { billed, leftOut } = billedForUnits(values) ?? { billed: 0, leftOut: false };
   const gap = billed - estimate;
   const share = Math.abs(gap) / Math.max(1, estimate);
-  const what = `The planner works out ${rs(estimate)} for ${num(values.units, 0)} units at the rates of ${result.check.tariff.source_ref}; the bill says ${rs(billed)}${extra ? ", leaving out arrears and instalments" : ""}.`;
+  const what = `The planner works out ${rs(estimate)} for ${num(values.units, 0)} units at the rates of ${result.check.tariff.source_ref}; the bill says ${rs(billed)}${leftOut ? ", leaving out arrears and instalments" : ""}.`;
   if (Math.abs(gap) <= Math.max(100, estimate * 0.03)) return <CheckLine status="ok" text={`${what} They agree.`} />;
-  if (share <= 0.35) return <CheckLine status="info" text={`${what} Fuel adjustments and other charges that change month to month explain a difference like this.`} />;
+  if (share <= 0.35) return <CheckLine status="info" text={`${what} The difference is fuel adjustments and other charges that change month to month; the planner takes them from this bill so its estimates match it.`} />;
   return <CheckLine status="warn" text={`${what} That's too far apart: check the units, the sanctioned load and the amount payable.`} />;
 }
 
@@ -193,9 +199,22 @@ export interface ReviewProps {
   confirmLabel: string;
   onConfirm: (values: BillValues) => Promise<void>;
   onRestart: () => void;
+  /** Show only what needs the person's eye: what couldn't be read clearly, and what's still needed. */
+  simple?: boolean;
 }
 
-export function Review({ mode, reading, method, fileName, meta, preview, confirmLabel, onConfirm, onRestart }: ReviewProps) {
+/** Fields a mode can't do without: shown for filling in when the bill didn't have them. */
+const REQUIRED: Record<ImportMode, ValueKey[]> = {
+  "new-home": ["disco", "sanctionedLoad"],
+  "update-home": ["disco", "sanctionedLoad"],
+  "add-bills": [],
+  "quick-bill": ["disco", "sanctionedLoad", "billMonth", "units"],
+};
+
+/** The headline facts of a bill, for the short summary. */
+const SUMMARY_KEYS: ValueKey[] = ["disco", "sanctionedLoad", "consumerClass", "billMonth", "units", "payable"];
+
+export function Review({ mode, reading, method, fileName, meta, preview, confirmLabel, onConfirm, onRestart, simple = false }: ReviewProps) {
   const [values, setValues] = useState<BillValues>(() => valuesFrom(reading));
   const [edited, setEdited] = useState<ReadonlySet<string>>(new Set());
   const [checked, setChecked] = useState(false);
@@ -223,7 +242,17 @@ export function Review({ mode, reading, method, fileName, meta, preview, confirm
   };
 
   const tou = live.sanctionedLoad != null && isTou(live.sanctionedLoad);
-  const visible = (d: Def) => !d.tou || tou || reading[d.key].source !== "missing";
+  const online = reading.layout === "online";
+  const visible = (d: Def) => {
+    const had = reading[d.key].source !== "missing" || edited.has(d.key);
+    if (d.onlyIfRead && !had) return false;
+    if (online && NOT_ON_ONLINE_BILL.has(d.key) && !had) return false;
+    return !d.tou || tou || had;
+  };
+  // The online bill, read box by box and cross-checked: values it's sure of are listed, not put in boxes, until asked.
+  const [showAll, setShowAll] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const asInput = (d: Def) => !online || showAll || status(d.key) !== "read";
   const defs = GROUPS.flatMap((g) => g.defs).filter(visible);
   const counts = defs.reduce<Record<Status, number>>((c, d) => ({ ...c, [status(d.key)]: c[status(d.key)] + 1 }), { read: 0, check: 0, calculated: 0, missing: 0, edited: 0 });
   const flagged = defs.filter((d) => status(d.key) === "check" && live[d.key] != null);
@@ -232,6 +261,12 @@ export function Review({ mode, reading, method, fileName, meta, preview, confirm
   const needs = missingForMode(live, mode);
   const { changes, notes } = preview(live);
   const companies = meta?.utilities.map((u) => ({ value: u.code, label: u.name })) ?? DISCO_CODES.map((c) => ({ value: c, label: c }));
+
+  const allDefs = GROUPS.flatMap((g) => g.defs);
+  const required = new Set(REQUIRED[mode]);
+  // What the short review asks about: values read unclearly, needed values that weren't found, and anything being edited.
+  const attention = allDefs.filter((d) => visible(d) || required.has(d.key)).filter((d) => edited.has(d.key) || status(d.key) === "check" || (required.has(d.key) && live[d.key] == null));
+  const warnings = checks.filter((c) => c.status === "warn");
 
   const confirm = async () => {
     setBusy(true);
@@ -259,7 +294,17 @@ export function Review({ mode, reading, method, fileName, meta, preview, confirm
       case "text":
         return <TextInput aria-label={d.label} value={(live[d.key] as string | null) ?? ""} onChange={(e) => set(d.key, (e.target.value.trim() || null) as never)} className={cx(flag && "ring-2 ring-warn-mark/70")} autoComplete="off" spellCheck={false} />;
       case "date":
-        return <TextInput type="date" aria-label={d.label} value={live.dueDate ?? ""} onChange={(e) => set("dueDate", e.target.value || null)} className={cx(flag && "ring-2 ring-warn-mark/70")} />;
+        return <TextInput type="date" aria-label={d.label} value={(live[d.key] as string | null) ?? ""} onChange={(e) => set(d.key, (e.target.value || null) as never)} className={cx(flag && "ring-2 ring-warn-mark/70")} />;
+      case "class":
+        return (
+          <Select
+            value={live.consumerClass ?? ""}
+            onChange={(c) => set("consumerClass", c || null)}
+            options={[{ value: "", label: "Not on the bill (worked out from the history)" }, ...Object.entries(CLASS_NAMES).map(([value, label]) => ({ value, label }))]}
+            className={ring}
+            label={d.label}
+          />
+        );
       case "month":
         return <TextInput type="month" aria-label={d.label} placeholder="YYYY-MM" value={monthValue(live.billMonth)} onChange={(e) => set("billMonth", parseMonthInput(e.target.value))} className={cx(flag && "ring-2 ring-warn-mark/70")} />;
       default:
@@ -294,6 +339,101 @@ export function Review({ mode, reading, method, fileName, meta, preview, confirm
     return parts.length ? parts.join(" ") : undefined;
   };
 
+  if (simple && !expanded) {
+    const facts = SUMMARY_KEYS.map((k) => allDefs.find((d) => d.key === k)!).filter((d) => live[d.key] != null);
+    return (
+      <div className="space-y-7">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface-2 px-4 py-3">
+          <p className="flex min-w-0 items-center gap-2 font-medium">
+            <Icon name="file" size={16} className="shrink-0 text-ink-3" />
+            <span className="truncate">{fileName ?? "Filled in by hand"}</span>
+          </p>
+          <Button variant="ghost" size="sm" onClick={onRestart}>
+            <Icon name="refresh" size={16} />
+            Use another file
+          </Button>
+        </div>
+
+        {facts.length > 0 && (
+          <div className="space-y-3">
+            <p className="flex items-center gap-2 text-[0.9375rem] font-medium">
+              <Icon name="good" size={18} className="text-good" />
+              Read from your bill
+            </p>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
+              {facts.map((d) => (
+                <div key={d.key} className="min-w-0">
+                  <dt className="text-[0.8125rem] text-ink-3">{d.label}</dt>
+                  <dd className="truncate text-[1.0625rem] font-medium tabular-nums">{display(d, live[d.key])}</dd>
+                </div>
+              ))}
+              {live.history.length > 0 && (
+                <div className="min-w-0">
+                  <dt className="text-[0.8125rem] text-ink-3">Past bills</dt>
+                  <dd className="text-[1.0625rem] font-medium tabular-nums">{live.history.length} months</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        )}
+
+        {attention.length > 0 ? (
+          <fieldset className="space-y-4 rounded-lg border border-warn-mark/50 bg-surface p-5">
+            <legend className="px-1 text-[0.9375rem] font-medium">Please check {attention.length === 1 ? "this" : `these ${attention.length}`}</legend>
+            <p className="text-sm text-ink-2">We couldn&apos;t read {attention.length === 1 ? "it" : "them"} clearly. Compare with your bill and correct if needed.</p>
+            <div className="grid grid-cols-1 gap-x-5 gap-y-5 @md/import:grid-cols-2">
+              {attention.map((d) => (
+                <Field
+                  key={d.key}
+                  label={
+                    <span>
+                      {d.label}
+                      {d.kind === "money" && <span className="ml-1.5 font-normal text-ink-3">Rs</span>}
+                    </span>
+                  }
+                  help={note(d)}
+                >
+                  {control(d)}
+                </Field>
+              ))}
+            </div>
+          </fieldset>
+        ) : (
+          <p className="flex items-center gap-2 text-[0.9375rem] text-ink-2">
+            <Icon name="check" size={18} className="text-good" />
+            Everything was read clearly. Nothing to check.
+          </p>
+        )}
+
+        {warnings.length > 0 && (
+          <ul className="space-y-2.5">
+            {warnings.map((c) => (
+              <CheckLine key={c.key} status={c.status} text={c.text} />
+            ))}
+          </ul>
+        )}
+
+        <div className="space-y-3">
+          {needs.length > 0 && (
+            <p className="flex gap-2 text-sm leading-5 text-warn-ink" role="status">
+              <Icon name="warning" size={16} className="mt-0.5 shrink-0" />
+              <span>Still needed: {needs.join(", ")}.</span>
+            </p>
+          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="primary" size="lg" onClick={confirm} busy={busy} disabled={needs.length > 0}>
+              {confirmLabel}
+              <Icon name="arrowRight" size={18} />
+            </Button>
+            <Button variant="ghost" onClick={() => setExpanded(true)}>
+              See everything that was read
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     // Laid out by the width it is given, not the screen's: it sits full width on the start page
     // and in a narrower column in Settings and the quick bill check.
@@ -306,8 +446,9 @@ export function Review({ mode, reading, method, fileName, meta, preview, confirm
               <span className="truncate">{fileName ?? "Filled in by hand"}</span>
             </p>
             <p className="text-sm text-ink-2">
-              {method === "text" && "Read from the PDF's own text."}
-              {method === "ocr" && "Read with text recognition from an image. Check the numbers against the bill."}
+              {method === "text" && !online && "Read from the PDF's own text."}
+              {method !== "manual" && online && "Recognised as the online bill and read box by box. The meter readings, the totals and the bar-code line were checked against each other."}
+              {method === "ocr" && !online && "Read with text recognition from an image. Check the numbers against the bill."}
               {method === "manual" && "Nothing was read from the file. Fill in what you can."}
             </p>
           </div>
@@ -316,6 +457,16 @@ export function Review({ mode, reading, method, fileName, meta, preview, confirm
             Use another file
           </Button>
         </div>
+
+        {online && !showAll && (
+          <p className="flex flex-wrap items-center justify-between gap-3 text-sm text-ink-2">
+            <span>Values the bill confirms are listed. Anything to look at is in a box below.</span>
+            <Button variant="ghost" size="sm" onClick={() => setShowAll(true)}>
+              <Icon name="edit" size={16} />
+              Edit all values
+            </Button>
+          </p>
+        )}
 
         <p className="flex flex-wrap gap-x-5 gap-y-2" aria-label="How each field was filled in">
           {(Object.keys(STATUS) as Status[])
@@ -331,8 +482,21 @@ export function Review({ mode, reading, method, fileName, meta, preview, confirm
         {GROUPS.map((g) => (
           <fieldset key={g.title} className="space-y-4">
             <legend className="eyebrow">{g.title}</legend>
+            {g.defs.filter(visible).some((d) => !asInput(d)) && (
+              <dl className="grid grid-cols-1 gap-x-8 @2xl/fields:grid-cols-2">
+                {g.defs
+                  .filter(visible)
+                  .filter((d) => !asInput(d))
+                  .map((d) => (
+                    <div key={d.key} className="flex items-baseline justify-between gap-3 border-b border-rule py-2">
+                      <dt className="text-sm text-ink-2">{d.label}</dt>
+                      <dd className="text-right text-[0.9375rem] font-medium tabular-nums [overflow-wrap:anywhere]">{display(d, live[d.key])}</dd>
+                    </div>
+                  ))}
+              </dl>
+            )}
             <div className="grid grid-cols-1 gap-x-5 gap-y-5 @md/fields:grid-cols-2">
-              {g.defs.filter(visible).map((d) => (
+              {g.defs.filter(visible).filter(asInput).map((d) => (
                 <Field
                   key={d.key}
                   label={

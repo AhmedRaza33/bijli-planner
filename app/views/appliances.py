@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from app import state
-from bijli.calibration import K_RANGE, calibrate
+from bijli.calibration import calibrate
 from bijli.models.appliances import appliance_library, from_type, power_ranges
 from bijli.models.household import ROLES, RUN_MODES, Appliance, check_household
 
@@ -158,15 +158,14 @@ def render() -> None:
 
     st.subheader("Calibration")
     st.caption(
-        "Your bills are the only measured data, so the app scales usage hours until its estimate imports as many "
-        f"units as your bills show. If the factor falls outside {K_RANGE[0]}-{K_RANGE[1]}, it asks you to check "
-        "the appliances instead of scaling."
+        "The plan uses your appliance list as entered. Your bills are a reference: the app compares the units the "
+        "list would take from the grid with what the bills show, so you can tell whether the list is close."
     )
     results = calibrate(home)
     rows = []
     for season, result in results.items():
         if not result.bill_months:
-            rows.append({"Season": season.title(), "Bills": "0", "Billed, units a day": "-", "Estimated, units a day": "-", "Factor": "-", "Status": "No bills"})
+            rows.append({"Season": season.title(), "Bills": "0", "Billed, units a day": "-", "Estimated, units a day": "-", "Status": "No bills"})
             continue
         rows.append(
             {
@@ -174,13 +173,12 @@ def render() -> None:
                 "Bills": str(len(result.bill_months)),
                 "Billed, units a day": f"{result.billed_per_day:.1f}",
                 "Estimated, units a day": f"{result.estimated_per_day:.1f}",
-                "Factor": f"{result.k:.2f}",
-                "Status": "Applied" if result.applied else "Check appliances",
+                "Status": {"close": "Close", "high": "List too high", "low": "List too low"}.get(result.match, "-"),
             }
         )
     st.dataframe(pd.DataFrame(rows), hide_index=True)
     for result in results.values():
-        if result.bill_months and not result.applied:
+        if result.bill_months and result.match != "close":
             st.warning(result.message, icon=":material/warning:")
         elif result.message:
             st.caption(result.message)

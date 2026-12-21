@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { PlanResponse } from "@/lib/api/types";
+import type { Appliance, PlanResponse } from "@/lib/api/types";
 import plans from "./__fixtures__/plans.json";
 import { num, rs } from "./format";
-import { billLineRows, compareRows, defaultSettings, monthlySaving, objectiveParts, planYears, problemSize, todayEntries } from "./plan";
+import { billLineRows, compareRows, defaultSettings, monthlySaving, objectiveParts, overlap, peakSummary, planYears, problemSize, todayEntries } from "./plan";
 
 const TOU_JULY = (plans as unknown as Record<string, PlanResponse>)["TOU home with 5 kW of solar (Lahore)|2026-07"];
 const UPS_JULY = (plans as unknown as Record<string, PlanResponse>)["UPS home with lead-acid batteries (Multan)|2026-07"];
@@ -83,5 +83,54 @@ describe("settings", () => {
   it("years offered start at 2026", () => {
     expect(planYears(new Date(2026, 5, 1))).toEqual([2026, 2027]);
     expect(planYears(new Date(2028, 5, 1))).toEqual([2027, 2028, 2029]);
+  });
+});
+
+describe("peak hours", () => {
+  it("counts the hours of a run inside the window, also past midnight", () => {
+    expect(overlap(19, 2, [17, 21])).toBe(2);
+    expect(overlap(20, 3, [17, 21])).toBe(1);
+    expect(overlap(9, 3, [17, 21])).toBe(0);
+    expect(overlap(22, 24, [17, 21])).toBe(4); // all day
+    expect(overlap(16, 10, [19, 23])).toBe(4);
+  });
+});
+
+describe("peak summary", () => {
+  const ac: Appliance = {
+    key: "ac",
+    name: "AC in lounge",
+    quantity: 1,
+    power_w: 1500,
+    hours_summer: 6,
+    hours_winter: 0,
+    days_per_week: 7,
+    role: "comfort",
+    run: "fixed",
+    usual_start: 18,
+    window_start: 0,
+    window_end: 24,
+    type_id: "ac_inverter_1_5",
+    on_backup: false,
+    min_run_minutes: 0,
+    precool: true,
+  };
+
+  it("prices heavy appliances in peak hours at the peak premium on a TOU meter", () => {
+    const p = peakSummary(TOU_JULY, [ac], 7);
+    expect(p.tou).toBe(true);
+    expect(p.peakRate).toBe(46.85);
+    expect(p.otherRate).toBe(34.53);
+    // 18:00-24:00 against 19:00-23:00: 4 hours at 1.5 kW, Rs 12.32 more a unit.
+    expect(p.heavy).toHaveLength(1);
+    expect(p.heavy[0].peakHours).toBe(4);
+    expect(p.heavy[0].extraRs).toBeCloseTo(1.5 * 4 * (46.85 - 34.53), 6);
+    expect(p.planPeakUnits).toBeLessThanOrEqual(p.usualPeakUnits + 1e-9);
+  });
+
+  it("finds no premium where the slab rate is the same at every hour", () => {
+    const p = peakSummary(UPS_JULY, [ac], 7);
+    expect(p.tou).toBe(false);
+    expect(p.peakRate).toBe(p.otherRate);
   });
 });

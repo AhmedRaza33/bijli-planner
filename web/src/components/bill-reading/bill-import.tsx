@@ -7,10 +7,12 @@ import { useConfirm } from "@/components/ui/confirm";
 import { Icon } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/notice";
 import { cx } from "@/lib/cx";
+import { api } from "@/lib/api/client";
 import { applyToHome } from "@/lib/domain/bill-reading/apply";
 import type { BillValues, ImportMode } from "@/lib/domain/bill-reading/checks";
 import { checkBillFile } from "@/lib/domain/bill-reading/file";
-import { readBill } from "@/lib/domain/bill-reading/read";
+import { billCheckBody, billedForUnits, matchingAdjustment } from "@/lib/domain/bill-reading/match";
+import { readBillText } from "@/lib/domain/bill-reading/read";
 import type { BillReading } from "@/lib/domain/bill-reading/types";
 import { emptyReading, lastBillFrom, VALUE_KEYS } from "@/lib/domain/bill-reading/values";
 import { useApp } from "@/lib/state/app-state";
@@ -28,8 +30,22 @@ type State =
   | { step: "review"; fileName: string | null; method: "text" | "ocr" | "manual"; reading: BillReading }
   | { step: "done"; changes: string[] };
 
+/** The per-unit charges the notified rates leave out, learnt from the bill; null if it can't be worked out. */
+async function adjustmentFromBill(values: BillValues): Promise<number | null> {
+  const zero = billCheckBody(values, 0);
+  const one = billCheckBody(values, 1);
+  const target = billedForUnits(values);
+  if (!zero || !one || !target) return null;
+  try {
+    const [a, b] = await Promise.all([api.billCheck(zero), api.billCheck(one)]);
+    return matchingAdjustment(a.bill.payable, b.bill.payable, target.billed);
+  } catch {
+    return null; // the estimate then goes by the notified rates alone
+  }
+}
+
 const CONFIRM: Record<ImportMode, string> = {
-  "new-home": "Start my home from this bill",
+  "new-home": "Looks right, continue",
   "update-home": "Use these values",
   "add-bills": "Add these months",
   "quick-bill": "Fill in the check",
@@ -48,10 +64,13 @@ function progressText(p: Progress): string {
       return "Loading the text reader. The first time takes a few seconds.";
     case "recognising":
       return several ? `Recognising the text on page ${p.page} of ${p.pages}` : "Recognising the text";
+    case "reading-boxes":
+      return "Online bill found. Reading each box";
   }
 }
 
 function progressFraction(p: Progress): number | null {
+  if (p.stage === "reading-boxes") return p.fraction ?? 0;
   if (p.stage !== "recognising" || p.fraction == null) return null;
   return ((p.page ?? 1) - 1 + p.fraction) / (p.pages ?? 1);
 }
@@ -112,7 +131,7 @@ export function BillImport({
       try {
         const text = await readBillFile(file, check.kind, (progress) => !controller.signal.aborted && setState((s) => (s.step === "reading" ? { ...s, progress } : s)), controller.signal);
         if (controller.signal.aborted) return;
-        const result = readBill(text.tokens);
+        const result = readBillText(text.tokens, text.zones);
         setState(found(result) === 0 ? { step: "empty", fileName: file.name, method: text.method } : { step: "review", fileName: file.name, method: text.method, reading: result });
         scrollToTop();
       } catch (error) {
@@ -141,7 +160,16 @@ export function BillImport({
       scrollToTop();
       return;
     }
-    const { household: next, changes } = applyToHome(mode, values, household, meta ?? NO_META);
+    const applied = applyToHome(mode, values, household, meta ?? NO_META);
+    const changes = [...applied.changes];
+    let next = applied.household;
+    if (mode !== "add-bills") {
+      const fca = await adjustmentFromBill(values);
+      if (fca != null) {
+        next = { ...next, fca_rs_per_kwh: fca };
+        changes.push(`Fuel and other adjustments: Rs ${fca.toFixed(2)} a unit, so estimates match what this bill charged`);
+      }
+    }
     if (mode === "new-home") {
       if (household && !setupDone) {
         const ok = await confirm({
@@ -152,7 +180,7 @@ export function BillImport({
         });
         if (!ok) return;
       }
-      if (await replaceHome(next, { finished: false, to: "/setup/connection" })) save(KEYS.lastBill, lastBillFrom(values));
+      if (await replaceHome(next, { finished: false, to: "/setup/solar" })) save(KEYS.lastBill, lastBillFrom(values));
       return;
     }
     setHousehold(next);
@@ -208,6 +236,7 @@ export function BillImport({
           confirmLabel={CONFIRM[mode]}
           onConfirm={onConfirm}
           onRestart={reset}
+          simple={mode === "new-home" || mode === "quick-bill"}
         />
       )}
 

@@ -19,7 +19,7 @@ function Connection({ home }: { home: Household }) {
   const utilities = meta?.utilities ?? [];
   const cities = meta?.cities ?? [home.city];
   return (
-    <WizardFrame step={2} title="Your connection" intro="It's all on your electricity bill." back="/start" onNext={() => router.push("/setup/solar")}>
+    <WizardFrame step={1} title="Your connection" intro="The basics from your electricity bill." back="/start" onNext={() => router.push("/setup/solar")}>
       <Disclosure
         summary={
           <span className="flex items-center gap-2">

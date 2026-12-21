@@ -11,9 +11,9 @@ import { Icon } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/notice";
 import { Badge, Section } from "@/components/ui/page";
 import { api, errorMessage } from "@/lib/api/client";
-import type { Appliance, Household, Match, Role, RunMode } from "@/lib/api/types";
+import type { Appliance, Calibration, Household, Match, Role, RunMode } from "@/lib/api/types";
 import { num, plural } from "@/lib/domain/format";
-import { ROLE_HELP, ROLE_LABEL, RUN_HELP, RUN_LABEL, applianceFrom, isAc, isMovable, monthlyUnits } from "@/lib/domain/household";
+import { ROLE_HELP, ROLE_LABEL, RUN_HELP, RUN_LABEL, MATCH_LABEL, applianceFrom, isAc, isMovable, monthlyUnits, seasonOf } from "@/lib/domain/household";
 import { useApp } from "@/lib/state/app-state";
 
 const ROLE_TONE: Record<Role, "neutral" | "accent" | "sun"> = { essential: "neutral", flexible: "accent", comfort: "sun" };
@@ -112,6 +112,8 @@ function ApplianceRow({ appliance, open, onToggle, onChange, onRemove, hasBackup
   );
 }
 
+const COMMON = [/^ceiling fan/i, /led/i, /fridge|refrigerator/i, /inverter ac, 1\.5/i, /water motor|pump/i, /washing machine/i, /^iron/i, /\btv\b/i, /geyser|water heater/i, /microwave/i];
+
 function useDebounced<T>(value: T, ms: number): T {
   const [debounced, setDebounced] = useState(value);
   useEffect(() => {
@@ -122,7 +124,7 @@ function useDebounced<T>(value: T, ms: number): T {
 }
 
 function Appliances({ home }: { home: Household }) {
-  const { meta } = useApp();
+  const { meta, settings, setSetupDone } = useApp();
   const set = useSetHome();
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -148,6 +150,28 @@ function Appliances({ home }: { home: Household }) {
   const matches = searching && found.q === debounced ? found.matches : [];
   const totals = useMemo(() => ({ summer: monthlyUnits(home.appliances, "summer"), winter: monthlyUnits(home.appliances, "winter") }), [home.appliances]);
   const hasAc = home.appliances.some((a) => isAc(a) && a.quantity > 0);
+  const season = seasonOf(settings.month);
+  // The bills are a check on the list, not a correction: ask how the list compares, after solar.
+  const [calibration, setCalibration] = useState<{ key: string; seasons: Calibration[] } | null>(null);
+  const checkKey = useDebounced(home.bills.length ? JSON.stringify(home) : "", 600);
+  useEffect(() => {
+    if (!checkKey) return;
+    let live = true;
+    api.calibrate(JSON.parse(checkKey) as Household).then(
+      (seasons) => live && setCalibration({ key: checkKey, seasons }),
+      () => live && setCalibration(null),
+    );
+    return () => {
+      live = false;
+    };
+  }, [checkKey]);
+  const check = calibration && checkKey ? calibration.seasons.find((c) => c.season === season) : undefined;
+  // Quick picks: the everyday appliances, first match for each, not already in the list.
+  const common = useMemo(() => {
+    const types = meta?.appliances ?? [];
+    const have = new Set(home.appliances.map((a) => a.type_id));
+    return COMMON.map((re) => types.find((t) => re.test(t.name))).filter((t, i, all): t is NonNullable<typeof t> => t != null && !have.has(t.id) && all.indexOf(t) === i);
+  }, [meta, home.appliances]);
 
   const add = (typeId: string) => {
     const type = meta?.appliances.find((t) => t.id === typeId);
@@ -163,7 +187,10 @@ function Appliances({ home }: { home: Household }) {
     try {
       const result = await api.check(home);
       setProblems(result.problems);
-      if (result.problems.length === 0) router.push("/setup/bills");
+      if (result.problems.length === 0) {
+        setSetupDone(true);
+        router.push("/plan");
+      }
     } catch (error) {
       setProblems([errorMessage(error)]);
     } finally {
@@ -173,19 +200,28 @@ function Appliances({ home }: { home: Household }) {
 
   return (
     <WizardFrame
-      step={4}
+      step={3}
       title="Your appliances"
-      intro="Add what you use. Typical power and hours are filled in; change them to match your home."
+      intro="Add what you use. Typical power and hours are already filled in."
       back="/setup/solar"
+      nextLabel="See my savings"
       onNext={next}
       busy={busy}
       aside={
-        <div className="shrink-0 border-l-2 border-sun pl-4" aria-live="polite">
-          <p className="figure text-[1.75rem] leading-none">{num(totals.summer, 0)} units</p>
-          <p className="mt-1 text-sm text-ink-2">a month in summer, {num(totals.winter, 0)} in winter</p>
-          <p className="text-[0.8125rem] text-ink-3">
-            {home.appliances.length} {plural(home.appliances.length, "appliance")}, before matching to your bills
-          </p>
+        <div className="shrink-0 space-y-2 border-l-2 border-sun pl-4" aria-live="polite">
+          <p className="figure text-[1.75rem] leading-none">{num(totals[season], 0)} units</p>
+          <p className="text-sm text-ink-2">a month in {season}, from {home.appliances.length} {plural(home.appliances.length, "appliance")}</p>
+          {check && check.match !== "none" && check.bill_months.length > 0 && (
+            <div className="max-w-[17rem] space-y-1 pt-1">
+              <Badge tone={check.match === "close" ? "good" : "warn"}>{MATCH_LABEL[check.match]}</Badge>
+              <p className="text-[0.8125rem] leading-5 text-ink-2">
+                About {num(check.estimated_units / check.bill_months.length, 0)} units a month from the grid{home.pv_kwp > 0 ? " after your solar" : ""}; your {season} bills show{" "}
+                {num(check.billed_units / check.bill_months.length, 0)}.
+                {check.match === "high" && " Some hours may be too long."}
+                {check.match === "low" && " An appliance may be missing."}
+              </p>
+            </div>
+          )}
         </div>
       }
     >
@@ -220,6 +256,24 @@ function Appliances({ home }: { home: Household }) {
           </ul>
         )}
         {searching && found.q === debounced && matches.length === 0 && <p className="text-sm text-ink-2">Nothing like that in the list. Pick the closest one below and change its power.</p>}
+        {common.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-sm font-medium">Most homes have</p>
+            <div className="flex flex-wrap gap-2">
+              {common.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => add(t.id)}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-rule bg-surface px-4 text-[0.9375rem] transition-colors hover:border-ink-3"
+                >
+                  <Icon name="plus" size={15} />
+                  {t.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <Disclosure summary={`The whole list (${meta?.appliances.length ?? 0})`}>
           <div className="flex flex-wrap gap-2">
             {(meta?.appliances ?? []).map((t) => (
@@ -265,8 +319,9 @@ function Appliances({ home }: { home: Household }) {
       </Section>
 
       {hasAc && (
-        <Section title="Comfort" description="Used when pre-cooling and when suggesting small cut-backs.">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+        <Disclosure summary="AC comfort settings" className="border-y border-rule">
+          <p className="pb-4 text-sm text-ink-2">Used when pre-cooling and when suggesting small cut-backs.</p>
+          <div className="grid grid-cols-1 gap-5 pb-4 sm:grid-cols-3">
             <Field label="Your usual AC setting">
               <NumberInput value={home.ac_set_c} onChange={(v) => v != null && set({ ac_set_c: v })} min={16} max={32} step={0.5} suffix="°C" />
             </Field>
@@ -277,7 +332,7 @@ function Appliances({ home }: { home: Household }) {
               <NumberInput value={home.comfort_point_rs} onChange={(v) => v != null && set({ comfort_point_rs: v })} min={0} max={100000} step={10} suffix="Rs" />
             </Field>
           </div>
-        </Section>
+        </Disclosure>
       )}
 
       {problems.length > 0 && (
