@@ -1,4 +1,6 @@
 .git
+.github
+.claude
 .venv
 **/__pycache__
 **/*.pyc
@@ -7,7 +9,11 @@
 local_data
 research
 web/node_modules
-web/dist
+web/.next
+web/**/*.tsbuildinfo
+web/next-env.d.ts
+web-legacy
 app
 tests
 docs/benchmarks/*.png
+**/.env*

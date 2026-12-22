@@ -5,17 +5,44 @@
       "label": "Quarterly tariff adjustment",
       "basis": "per_kwh",
       "value": 1.1948,
-      "billing_months": ["2026-12", "2027-01", "2027-02"],
-      "excluded_classes": ["lifeline", "prepaid"],
+      "billing_months": [
+        "2026-12",
+        "2027-01",
+        "2027-02"
+      ],
+      "excluded_classes": [
+        "lifeline",
+        "prepaid"
+      ],
       "source_ref": "SRO 2356(I)/2026, 9 Dec 2026",
       "source_url": "https://ke.com.pk/wp-content/uploads/2026/12/SRO-2356I-2026-Dated-09-12-2026.pdf",
       "note": "Adjustment for Jul-Sep 2026. Not charged to lifeline consumers, prepaid consumers or incremental-package units."
     },
     {
+      "code": "QTA_2026Q2",
+      "label": "Quarterly tariff adjustment",
+      "basis": "per_kwh",
+      "value": 0.5194,
+      "billing_months": [
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "excluded_classes": [
+        "lifeline",
+        "prepaid"
+      ],
+      "source_ref": "NEPRA quarterly adjustment for Apr-Jun 2026",
+      "source_url": "https://www.brecorder.com/news/40438403/nepra-adjusts-quarterly-tariff-consumers-to-pay-additional-rs1267bn",
+      "note": "Adjustment for Apr-Jun 2026, recovered on September to November 2026 bills (as reported; the SRO number is not on file). Exclusions assumed the same as the next quarter's."
+    },
+    {
       "code": "FCA",
       "label": "Fuel charges adjustment",
       "basis": "per_kwh_user",
-      "excluded_classes": ["lifeline"],
+      "excluded_classes": [
+        "lifeline"
+      ],
       "source_ref": "NEPRA monthly decision",
       "source_url": "https://nepra.org.pk",
       "note": "NEPRA sets it after each month, so the user enters it. The lifeline exclusion is an assumption."
@@ -24,7 +51,10 @@
       "code": "ED",
       "label": "Electricity duty",
       "basis": "pct_of_energy",
-      "value_by_group": {"KE": 1.5, "XWDISCO": 0.0},
+      "value_by_group": {
+        "KE": 1.5,
+        "XWDISCO": 0.0
+      },
       "source_ref": "K-Electric tariff structure page",
       "source_url": "https://www.ke.com.pk/customer-services/tariff-structure/",
       "note": "Provincial duty. K-Electric lists 1.5% of variable charges for homes. Other DISCOs default to 0% because collection was announced to stop from July 2025 (unverified); set it if your bill shows it."

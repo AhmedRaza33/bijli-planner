@@ -12,12 +12,13 @@ local_data/
 # Secrets for docker compose (POSTGRES_PASSWORD, ADMIN_TOKENS, DATABASE_URL)
 .env
 
-# Website build output and packages
+# Website build output and packages (web/.gitignore has the rest)
 web/node_modules/
-web/dist/
+web/.next/
 
 # Local tool settings and OS files
 .claude/settings.local.json
 .DS_Store
 Thumbs.db
 *.log
+

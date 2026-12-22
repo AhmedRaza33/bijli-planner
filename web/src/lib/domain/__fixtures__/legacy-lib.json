@@ -1,0 +1,4044 @@
+{
+ "formatting": [
+  {
+   "value": null,
+   "digits": 0,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": null,
+   "digits": 1,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": null,
+   "digits": 2,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": null,
+   "digits": 3,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": null,
+   "digits": "default",
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__undefined__",
+   "digits": 0,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__undefined__",
+   "digits": 1,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__undefined__",
+   "digits": 2,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__undefined__",
+   "digits": 3,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__undefined__",
+   "digits": "default",
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__NaN__",
+   "digits": 0,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__NaN__",
+   "digits": 1,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__NaN__",
+   "digits": 2,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__NaN__",
+   "digits": 3,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__NaN__",
+   "digits": "default",
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__Inf__",
+   "digits": 0,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__Inf__",
+   "digits": 1,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__Inf__",
+   "digits": 2,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__Inf__",
+   "digits": 3,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__Inf__",
+   "digits": "default",
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__-Inf__",
+   "digits": 0,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__-Inf__",
+   "digits": 1,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__-Inf__",
+   "digits": 2,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__-Inf__",
+   "digits": 3,
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": "__-Inf__",
+   "digits": "default",
+   "rs": "\u2013",
+   "num": "\u2013",
+   "fixed": "\u2013"
+  },
+  {
+   "value": 0,
+   "digits": 0,
+   "rs": "Rs 0",
+   "num": "0",
+   "fixed": "0"
+  },
+  {
+   "value": 0,
+   "digits": 1,
+   "rs": "Rs 0.0",
+   "num": "0",
+   "fixed": "0.0"
+  },
+  {
+   "value": 0,
+   "digits": 2,
+   "rs": "Rs 0.00",
+   "num": "0",
+   "fixed": "0.00"
+  },
+  {
+   "value": 0,
+   "digits": 3,
+   "rs": "Rs 0.000",
+   "num": "0",
+   "fixed": "0.000"
+  },
+  {
+   "value": 0,
+   "digits": "default",
+   "rs": "Rs 0",
+   "num": "0",
+   "fixed": "0.0"
+  },
+  {
+   "value": "__-0__",
+   "digits": 0,
+   "rs": "Rs 0",
+   "num": "-0",
+   "fixed": "-0"
+  },
+  {
+   "value": "__-0__",
+   "digits": 1,
+   "rs": "Rs 0.0",
+   "num": "-0",
+   "fixed": "-0.0"
+  },
+  {
+   "value": "__-0__",
+   "digits": 2,
+   "rs": "Rs 0.00",
+   "num": "-0",
+   "fixed": "-0.00"
+  },
+  {
+   "value": "__-0__",
+   "digits": 3,
+   "rs": "Rs 0.000",
+   "num": "-0",
+   "fixed": "-0.000"
+  },
+  {
+   "value": "__-0__",
+   "digits": "default",
+   "rs": "Rs 0",
+   "num": "-0",
+   "fixed": "-0.0"
+  },
+  {
+   "value": 0.004,
+   "digits": 0,
+   "rs": "Rs 0",
+   "num": "0",
+   "fixed": "0"
+  },
+  {
+   "value": 0.004,
+   "digits": 1,
+   "rs": "Rs 0.0",
+   "num": "0",
+   "fixed": "0.0"
+  },
+  {
+   "value": 0.004,
+   "digits": 2,
+   "rs": "Rs 0.00",
+   "num": "0",
+   "fixed": "0.00"
+  },
+  {
+   "value": 0.004,
+   "digits": 3,
+   "rs": "Rs 0.004",
+   "num": "0.004",
+   "fixed": "0.004"
+  },
+  {
+   "value": 0.004,
+   "digits": "default",
+   "rs": "Rs 0",
+   "num": "0",
+   "fixed": "0.0"
+  },
+  {
+   "value": -0.004,
+   "digits": 0,
+   "rs": "\u2212Rs 0",
+   "num": "-0",
+   "fixed": "-0"
+  },
+  {
+   "value": -0.004,
+   "digits": 1,
+   "rs": "\u2212Rs 0.0",
+   "num": "-0",
+   "fixed": "-0.0"
+  },
+  {
+   "value": -0.004,
+   "digits": 2,
+   "rs": "\u2212Rs 0.00",
+   "num": "-0",
+   "fixed": "-0.00"
+  },
+  {
+   "value": -0.004,
+   "digits": 3,
+   "rs": "\u2212Rs 0.004",
+   "num": "-0.004",
+   "fixed": "-0.004"
+  },
+  {
+   "value": -0.004,
+   "digits": "default",
+   "rs": "\u2212Rs 0",
+   "num": "-0",
+   "fixed": "-0.0"
+  },
+  {
+   "value": 0.4,
+   "digits": 0,
+   "rs": "Rs 0",
+   "num": "0",
+   "fixed": "0"
+  },
+  {
+   "value": 0.4,
+   "digits": 1,
+   "rs": "Rs 0.4",
+   "num": "0.4",
+   "fixed": "0.4"
+  },
+  {
+   "value": 0.4,
+   "digits": 2,
+   "rs": "Rs 0.40",
+   "num": "0.4",
+   "fixed": "0.40"
+  },
+  {
+   "value": 0.4,
+   "digits": 3,
+   "rs": "Rs 0.400",
+   "num": "0.4",
+   "fixed": "0.400"
+  },
+  {
+   "value": 0.4,
+   "digits": "default",
+   "rs": "Rs 0",
+   "num": "0.4",
+   "fixed": "0.4"
+  },
+  {
+   "value": 0.5,
+   "digits": 0,
+   "rs": "Rs 1",
+   "num": "1",
+   "fixed": "1"
+  },
+  {
+   "value": 0.5,
+   "digits": 1,
+   "rs": "Rs 0.5",
+   "num": "0.5",
+   "fixed": "0.5"
+  },
+  {
+   "value": 0.5,
+   "digits": 2,
+   "rs": "Rs 0.50",
+   "num": "0.5",
+   "fixed": "0.50"
+  },
+  {
+   "value": 0.5,
+   "digits": 3,
+   "rs": "Rs 0.500",
+   "num": "0.5",
+   "fixed": "0.500"
+  },
+  {
+   "value": 0.5,
+   "digits": "default",
+   "rs": "Rs 1",
+   "num": "0.5",
+   "fixed": "0.5"
+  },
+  {
+   "value": 1.5,
+   "digits": 0,
+   "rs": "Rs 2",
+   "num": "2",
+   "fixed": "2"
+  },
+  {
+   "value": 1.5,
+   "digits": 1,
+   "rs": "Rs 1.5",
+   "num": "1.5",
+   "fixed": "1.5"
+  },
+  {
+   "value": 1.5,
+   "digits": 2,
+   "rs": "Rs 1.50",
+   "num": "1.5",
+   "fixed": "1.50"
+  },
+  {
+   "value": 1.5,
+   "digits": 3,
+   "rs": "Rs 1.500",
+   "num": "1.5",
+   "fixed": "1.500"
+  },
+  {
+   "value": 1.5,
+   "digits": "default",
+   "rs": "Rs 2",
+   "num": "1.5",
+   "fixed": "1.5"
+  },
+  {
+   "value": 2.5,
+   "digits": 0,
+   "rs": "Rs 3",
+   "num": "3",
+   "fixed": "3"
+  },
+  {
+   "value": 2.5,
+   "digits": 1,
+   "rs": "Rs 2.5",
+   "num": "2.5",
+   "fixed": "2.5"
+  },
+  {
+   "value": 2.5,
+   "digits": 2,
+   "rs": "Rs 2.50",
+   "num": "2.5",
+   "fixed": "2.50"
+  },
+  {
+   "value": 2.5,
+   "digits": 3,
+   "rs": "Rs 2.500",
+   "num": "2.5",
+   "fixed": "2.500"
+  },
+  {
+   "value": 2.5,
+   "digits": "default",
+   "rs": "Rs 3",
+   "num": "2.5",
+   "fixed": "2.5"
+  },
+  {
+   "value": -2.5,
+   "digits": 0,
+   "rs": "\u2212Rs 3",
+   "num": "-3",
+   "fixed": "-3"
+  },
+  {
+   "value": -2.5,
+   "digits": 1,
+   "rs": "\u2212Rs 2.5",
+   "num": "-2.5",
+   "fixed": "-2.5"
+  },
+  {
+   "value": -2.5,
+   "digits": 2,
+   "rs": "\u2212Rs 2.50",
+   "num": "-2.5",
+   "fixed": "-2.50"
+  },
+  {
+   "value": -2.5,
+   "digits": 3,
+   "rs": "\u2212Rs 2.500",
+   "num": "-2.5",
+   "fixed": "-2.500"
+  },
+  {
+   "value": -2.5,
+   "digits": "default",
+   "rs": "\u2212Rs 3",
+   "num": "-2.5",
+   "fixed": "-2.5"
+  },
+  {
+   "value": 9.995,
+   "digits": 0,
+   "rs": "Rs 10",
+   "num": "10",
+   "fixed": "10"
+  },
+  {
+   "value": 9.995,
+   "digits": 1,
+   "rs": "Rs 10.0",
+   "num": "10",
+   "fixed": "10.0"
+  },
+  {
+   "value": 9.995,
+   "digits": 2,
+   "rs": "Rs 10.00",
+   "num": "10",
+   "fixed": "10.00"
+  },
+  {
+   "value": 9.995,
+   "digits": 3,
+   "rs": "Rs 9.995",
+   "num": "9.995",
+   "fixed": "9.995"
+  },
+  {
+   "value": 9.995,
+   "digits": "default",
+   "rs": "Rs 10",
+   "num": "10",
+   "fixed": "10.0"
+  },
+  {
+   "value": 1234.5,
+   "digits": 0,
+   "rs": "Rs 1,235",
+   "num": "1,235",
+   "fixed": "1,235"
+  },
+  {
+   "value": 1234.5,
+   "digits": 1,
+   "rs": "Rs 1,234.5",
+   "num": "1,234.5",
+   "fixed": "1,234.5"
+  },
+  {
+   "value": 1234.5,
+   "digits": 2,
+   "rs": "Rs 1,234.50",
+   "num": "1,234.5",
+   "fixed": "1,234.50"
+  },
+  {
+   "value": 1234.5,
+   "digits": 3,
+   "rs": "Rs 1,234.500",
+   "num": "1,234.5",
+   "fixed": "1,234.500"
+  },
+  {
+   "value": 1234.5,
+   "digits": "default",
+   "rs": "Rs 1,235",
+   "num": "1,234.5",
+   "fixed": "1,234.5"
+  },
+  {
+   "value": 1234.567,
+   "digits": 0,
+   "rs": "Rs 1,235",
+   "num": "1,235",
+   "fixed": "1,235"
+  },
+  {
+   "value": 1234.567,
+   "digits": 1,
+   "rs": "Rs 1,234.6",
+   "num": "1,234.6",
+   "fixed": "1,234.6"
+  },
+  {
+   "value": 1234.567,
+   "digits": 2,
+   "rs": "Rs 1,234.57",
+   "num": "1,234.57",
+   "fixed": "1,234.57"
+  },
+  {
+   "value": 1234.567,
+   "digits": 3,
+   "rs": "Rs 1,234.567",
+   "num": "1,234.567",
+   "fixed": "1,234.567"
+  },
+  {
+   "value": 1234.567,
+   "digits": "default",
+   "rs": "Rs 1,235",
+   "num": "1,234.6",
+   "fixed": "1,234.6"
+  },
+  {
+   "value": -1234.567,
+   "digits": 0,
+   "rs": "\u2212Rs 1,235",
+   "num": "-1,235",
+   "fixed": "-1,235"
+  },
+  {
+   "value": -1234.567,
+   "digits": 1,
+   "rs": "\u2212Rs 1,234.6",
+   "num": "-1,234.6",
+   "fixed": "-1,234.6"
+  },
+  {
+   "value": -1234.567,
+   "digits": 2,
+   "rs": "\u2212Rs 1,234.57",
+   "num": "-1,234.57",
+   "fixed": "-1,234.57"
+  },
+  {
+   "value": -1234.567,
+   "digits": 3,
+   "rs": "\u2212Rs 1,234.567",
+   "num": "-1,234.567",
+   "fixed": "-1,234.567"
+  },
+  {
+   "value": -1234.567,
+   "digits": "default",
+   "rs": "\u2212Rs 1,235",
+   "num": "-1,234.6",
+   "fixed": "-1,234.6"
+  },
+  {
+   "value": 33566.41,
+   "digits": 0,
+   "rs": "Rs 33,566",
+   "num": "33,566",
+   "fixed": "33,566"
+  },
+  {
+   "value": 33566.41,
+   "digits": 1,
+   "rs": "Rs 33,566.4",
+   "num": "33,566.4",
+   "fixed": "33,566.4"
+  },
+  {
+   "value": 33566.41,
+   "digits": 2,
+   "rs": "Rs 33,566.41",
+   "num": "33,566.41",
+   "fixed": "33,566.41"
+  },
+  {
+   "value": 33566.41,
+   "digits": 3,
+   "rs": "Rs 33,566.410",
+   "num": "33,566.41",
+   "fixed": "33,566.410"
+  },
+  {
+   "value": 33566.41,
+   "digits": "default",
+   "rs": "Rs 33,566",
+   "num": "33,566.4",
+   "fixed": "33,566.4"
+  },
+  {
+   "value": 3197.56,
+   "digits": 0,
+   "rs": "Rs 3,198",
+   "num": "3,198",
+   "fixed": "3,198"
+  },
+  {
+   "value": 3197.56,
+   "digits": 1,
+   "rs": "Rs 3,197.6",
+   "num": "3,197.6",
+   "fixed": "3,197.6"
+  },
+  {
+   "value": 3197.56,
+   "digits": 2,
+   "rs": "Rs 3,197.56",
+   "num": "3,197.56",
+   "fixed": "3,197.56"
+  },
+  {
+   "value": 3197.56,
+   "digits": 3,
+   "rs": "Rs 3,197.560",
+   "num": "3,197.56",
+   "fixed": "3,197.560"
+  },
+  {
+   "value": 3197.56,
+   "digits": "default",
+   "rs": "Rs 3,198",
+   "num": "3,197.6",
+   "fixed": "3,197.6"
+  },
+  {
+   "value": 1000000,
+   "digits": 0,
+   "rs": "Rs 1,000,000",
+   "num": "1,000,000",
+   "fixed": "1,000,000"
+  },
+  {
+   "value": 1000000,
+   "digits": 1,
+   "rs": "Rs 1,000,000.0",
+   "num": "1,000,000",
+   "fixed": "1,000,000.0"
+  },
+  {
+   "value": 1000000,
+   "digits": 2,
+   "rs": "Rs 1,000,000.00",
+   "num": "1,000,000",
+   "fixed": "1,000,000.00"
+  },
+  {
+   "value": 1000000,
+   "digits": 3,
+   "rs": "Rs 1,000,000.000",
+   "num": "1,000,000",
+   "fixed": "1,000,000.000"
+  },
+  {
+   "value": 1000000,
+   "digits": "default",
+   "rs": "Rs 1,000,000",
+   "num": "1,000,000",
+   "fixed": "1,000,000.0"
+  },
+  {
+   "value": 123456789.123,
+   "digits": 0,
+   "rs": "Rs 123,456,789",
+   "num": "123,456,789",
+   "fixed": "123,456,789"
+  },
+  {
+   "value": 123456789.123,
+   "digits": 1,
+   "rs": "Rs 123,456,789.1",
+   "num": "123,456,789.1",
+   "fixed": "123,456,789.1"
+  },
+  {
+   "value": 123456789.123,
+   "digits": 2,
+   "rs": "Rs 123,456,789.12",
+   "num": "123,456,789.12",
+   "fixed": "123,456,789.12"
+  },
+  {
+   "value": 123456789.123,
+   "digits": 3,
+   "rs": "Rs 123,456,789.123",
+   "num": "123,456,789.123",
+   "fixed": "123,456,789.123"
+  },
+  {
+   "value": 123456789.123,
+   "digits": "default",
+   "rs": "Rs 123,456,789",
+   "num": "123,456,789.1",
+   "fixed": "123,456,789.1"
+  }
+ ],
+ "hourLabel": [
+  {
+   "h": 0,
+   "label": "00:00"
+  },
+  {
+   "h": 0.25,
+   "label": "00:15"
+  },
+  {
+   "h": 0.5,
+   "label": "00:30"
+  },
+  {
+   "h": 1.5,
+   "label": "01:30"
+  },
+  {
+   "h": 6.75,
+   "label": "06:45"
+  },
+  {
+   "h": 12,
+   "label": "12:00"
+  },
+  {
+   "h": 12.999,
+   "label": "12:60"
+  },
+  {
+   "h": 23.5,
+   "label": "23:30"
+  },
+  {
+   "h": 23.75,
+   "label": "23:45"
+  },
+  {
+   "h": 24,
+   "label": "00:00"
+  },
+  {
+   "h": 24.5,
+   "label": "00:30"
+  },
+  {
+   "h": 47,
+   "label": "23:00"
+  }
+ ],
+ "monthYear": [
+  {
+   "year": 2026,
+   "month": 1,
+   "text": "January 2026"
+  },
+  {
+   "year": 2026,
+   "month": 2,
+   "text": "February 2026"
+  },
+  {
+   "year": 2026,
+   "month": 3,
+   "text": "March 2026"
+  },
+  {
+   "year": 2026,
+   "month": 4,
+   "text": "April 2026"
+  },
+  {
+   "year": 2026,
+   "month": 5,
+   "text": "May 2026"
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "text": "June 2026"
+  },
+  {
+   "year": 2026,
+   "month": 7,
+   "text": "July 2026"
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "text": "August 2026"
+  },
+  {
+   "year": 2026,
+   "month": 9,
+   "text": "September 2026"
+  },
+  {
+   "year": 2026,
+   "month": 10,
+   "text": "October 2026"
+  },
+  {
+   "year": 2026,
+   "month": 11,
+   "text": "November 2026"
+  },
+  {
+   "year": 2026,
+   "month": 12,
+   "text": "December 2026"
+  }
+ ],
+ "cap": [
+  {
+   "text": "",
+   "out": ""
+  },
+  {
+   "text": "a",
+   "out": "A"
+  },
+  {
+   "text": "time of use",
+   "out": "Time of use"
+  },
+  {
+   "text": "Abc",
+   "out": "Abc"
+  },
+  {
+   "text": "\u00fcnder",
+   "out": "\u00dcnder"
+  }
+ ],
+ "constants": {
+  "MONTHS": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October",
+   "November",
+   "December"
+  ],
+  "MONTHS_SHORT": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec"
+  ],
+  "SUMMER_MONTHS": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "CLASS_LABEL": {
+   "tou": "time of use",
+   "lifeline": "lifeline",
+   "protected": "protected",
+   "unprotected": "unprotected",
+   "prepaid": "prepaid"
+  },
+  "DAYS_PER_MONTH": 30.4
+ },
+ "newHousehold": {
+  "name": "My home",
+  "utility": "LESCO",
+  "city": "Lahore",
+  "sanctioned_load_kw": 3,
+  "phase": 1,
+  "consumer_class": "auto",
+  "export_mode": "none",
+  "pv_kwp": 0,
+  "extra_loss_pct": 0,
+  "import_limit_kw": null,
+  "filer": true,
+  "fca_rs_per_kwh": null,
+  "electricity_duty_pct": null,
+  "ptv_fee_rs": 0,
+  "appliances": [],
+  "bills": [],
+  "storage": null,
+  "outages": [],
+  "ac_set_c": 26,
+  "ac_min_c": 22,
+  "comfort_point_rs": 100
+ },
+ "applianceFrom": [
+  {
+   "type_id": "fan_conventional",
+   "existing": [],
+   "result": {
+    "key": "fan_conventional",
+    "name": "Ceiling fan (conventional)",
+    "quantity": 1,
+    "power_w": 100,
+    "hours_summer": 14,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 18,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "fan_conventional",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "fan_efficient",
+   "existing": [
+    "fan_conventional"
+   ],
+   "result": {
+    "key": "fan_efficient",
+    "name": "Ceiling fan (energy-efficient)",
+    "quantity": 1,
+    "power_w": 50,
+    "hours_summer": 14,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 18,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "fan_efficient",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "led_bulb",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient"
+   ],
+   "result": {
+    "key": "led_bulb",
+    "name": "LED bulb or tube",
+    "quantity": 1,
+    "power_w": 12,
+    "hours_summer": 6,
+    "hours_winter": 6,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 18,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "led_bulb",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "fridge",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb"
+   ],
+   "result": {
+    "key": "fridge",
+    "name": "Fridge-freezer (about 350 L)",
+    "quantity": 1,
+    "power_w": 70.8,
+    "hours_summer": 24,
+    "hours_winter": 24,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 0,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "fridge",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "deep_freezer",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge"
+   ],
+   "result": {
+    "key": "deep_freezer",
+    "name": "Deep freezer",
+    "quantity": 1,
+    "power_w": 62.5,
+    "hours_summer": 24,
+    "hours_winter": 24,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 0,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "deep_freezer",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "ac_inverter_1ton",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer"
+   ],
+   "result": {
+    "key": "ac_inverter_1ton",
+    "name": "Inverter AC, 1 ton",
+    "quantity": 1,
+    "power_w": 900,
+    "hours_summer": 8,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "comfort",
+    "run": "fixed",
+    "usual_start": 22,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "ac_inverter_1ton",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "ac_inverter_1_5ton",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton"
+   ],
+   "result": {
+    "key": "ac_inverter_1_5ton",
+    "name": "Inverter AC, 1.5 ton",
+    "quantity": 1,
+    "power_w": 1300,
+    "hours_summer": 8,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "comfort",
+    "run": "fixed",
+    "usual_start": 22,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "ac_inverter_1_5ton",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "ac_inverter_2ton",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton"
+   ],
+   "result": {
+    "key": "ac_inverter_2ton",
+    "name": "Inverter AC, 2 ton",
+    "quantity": 1,
+    "power_w": 1800,
+    "hours_summer": 8,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "comfort",
+    "run": "fixed",
+    "usual_start": 22,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "ac_inverter_2ton",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "ac_non_inverter_1ton",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton"
+   ],
+   "result": {
+    "key": "ac_non_inverter_1ton",
+    "name": "Non-inverter AC, 1 ton",
+    "quantity": 1,
+    "power_w": 1500,
+    "hours_summer": 8,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "comfort",
+    "run": "fixed",
+    "usual_start": 22,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "ac_non_inverter_1ton",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "water_motor",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton"
+   ],
+   "result": {
+    "key": "water_motor",
+    "name": "Water motor, 1 HP",
+    "quantity": 1,
+    "power_w": 750,
+    "hours_summer": 1,
+    "hours_winter": 1,
+    "days_per_week": 7,
+    "role": "flexible",
+    "run": "pausable",
+    "usual_start": 19,
+    "window_start": 6,
+    "window_end": 22,
+    "type_id": "water_motor",
+    "on_backup": false,
+    "min_run_minutes": 15,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "washing_machine",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton",
+    "water_motor"
+   ],
+   "result": {
+    "key": "washing_machine",
+    "name": "Washing machine (semi-automatic)",
+    "quantity": 1,
+    "power_w": 500,
+    "hours_summer": 1,
+    "hours_winter": 1,
+    "days_per_week": 3,
+    "role": "flexible",
+    "run": "one_go",
+    "usual_start": 19,
+    "window_start": 8,
+    "window_end": 20,
+    "type_id": "washing_machine",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "iron",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton",
+    "water_motor",
+    "washing_machine"
+   ],
+   "result": {
+    "key": "iron",
+    "name": "Iron",
+    "quantity": 1,
+    "power_w": 1800,
+    "hours_summer": 0.5,
+    "hours_winter": 0.5,
+    "days_per_week": 7,
+    "role": "flexible",
+    "run": "one_go",
+    "usual_start": 20,
+    "window_start": 8,
+    "window_end": 22,
+    "type_id": "iron",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "geyser_electric",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton",
+    "water_motor",
+    "washing_machine",
+    "iron"
+   ],
+   "result": {
+    "key": "geyser_electric",
+    "name": "Electric geyser, 50 L",
+    "quantity": 1,
+    "power_w": 2000,
+    "hours_summer": 0,
+    "hours_winter": 1.5,
+    "days_per_week": 7,
+    "role": "flexible",
+    "run": "pausable",
+    "usual_start": 18,
+    "window_start": 9,
+    "window_end": 18,
+    "type_id": "geyser_electric",
+    "on_backup": false,
+    "min_run_minutes": 15,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "kettle",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton",
+    "water_motor",
+    "washing_machine",
+    "iron",
+    "geyser_electric"
+   ],
+   "result": {
+    "key": "kettle",
+    "name": "Electric kettle",
+    "quantity": 1,
+    "power_w": 1850,
+    "hours_summer": 0.17,
+    "hours_winter": 0.17,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 7,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "kettle",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "microwave",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton",
+    "water_motor",
+    "washing_machine",
+    "iron",
+    "geyser_electric",
+    "kettle"
+   ],
+   "result": {
+    "key": "microwave",
+    "name": "Microwave oven",
+    "quantity": 1,
+    "power_w": 1250,
+    "hours_summer": 0.25,
+    "hours_winter": 0.25,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 13,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "microwave",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "led_tv",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton",
+    "water_motor",
+    "washing_machine",
+    "iron",
+    "geyser_electric",
+    "kettle",
+    "microwave"
+   ],
+   "result": {
+    "key": "led_tv",
+    "name": "LED TV",
+    "quantity": 1,
+    "power_w": 60,
+    "hours_summer": 5,
+    "hours_winter": 5,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 18,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "led_tv",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "laptop",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton",
+    "water_motor",
+    "washing_machine",
+    "iron",
+    "geyser_electric",
+    "kettle",
+    "microwave",
+    "led_tv"
+   ],
+   "result": {
+    "key": "laptop",
+    "name": "Laptop",
+    "quantity": 1,
+    "power_w": 50,
+    "hours_summer": 4,
+    "hours_winter": 4,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 20,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "laptop",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "wifi_router",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton",
+    "water_motor",
+    "washing_machine",
+    "iron",
+    "geyser_electric",
+    "kettle",
+    "microwave",
+    "led_tv",
+    "laptop"
+   ],
+   "result": {
+    "key": "wifi_router",
+    "name": "Wi-Fi router",
+    "quantity": 1,
+    "power_w": 10,
+    "hours_summer": 24,
+    "hours_winter": 24,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 0,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "wifi_router",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "fan_conventional",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton",
+    "water_motor",
+    "washing_machine",
+    "iron",
+    "geyser_electric",
+    "kettle",
+    "microwave",
+    "led_tv",
+    "laptop",
+    "wifi_router"
+   ],
+   "result": {
+    "key": "fan_conventional_2",
+    "name": "Ceiling fan (conventional) 2",
+    "quantity": 1,
+    "power_w": 100,
+    "hours_summer": 14,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 18,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "fan_conventional",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "fan_conventional",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton",
+    "water_motor",
+    "washing_machine",
+    "iron",
+    "geyser_electric",
+    "kettle",
+    "microwave",
+    "led_tv",
+    "laptop",
+    "wifi_router",
+    "fan_conventional_2"
+   ],
+   "result": {
+    "key": "fan_conventional_3",
+    "name": "Ceiling fan (conventional) 3",
+    "quantity": 1,
+    "power_w": 100,
+    "hours_summer": 14,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 18,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "fan_conventional",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "fridge",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton",
+    "water_motor",
+    "washing_machine",
+    "iron",
+    "geyser_electric",
+    "kettle",
+    "microwave",
+    "led_tv",
+    "laptop",
+    "wifi_router",
+    "fan_conventional_2",
+    "fan_conventional_3"
+   ],
+   "result": {
+    "key": "fridge_2",
+    "name": "Fridge-freezer (about 350 L) 2",
+    "quantity": 1,
+    "power_w": 70.8,
+    "hours_summer": 24,
+    "hours_winter": 24,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 0,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "fridge",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "wifi_router",
+   "existing": [
+    "fan_conventional",
+    "fan_efficient",
+    "led_bulb",
+    "fridge",
+    "deep_freezer",
+    "ac_inverter_1ton",
+    "ac_inverter_1_5ton",
+    "ac_inverter_2ton",
+    "ac_non_inverter_1ton",
+    "water_motor",
+    "washing_machine",
+    "iron",
+    "geyser_electric",
+    "kettle",
+    "microwave",
+    "led_tv",
+    "laptop",
+    "wifi_router",
+    "fan_conventional_2",
+    "fan_conventional_3",
+    "fridge_2"
+   ],
+   "result": {
+    "key": "wifi_router_2",
+    "name": "Wi-Fi router 2",
+    "quantity": 1,
+    "power_w": 10,
+    "hours_summer": 24,
+    "hours_winter": 24,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 0,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "wifi_router",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  },
+  {
+   "type_id": "fan_efficient",
+   "existing_full": [
+    {
+     "key": "fan_efficient",
+     "name": "Custom",
+     "quantity": 1,
+     "power_w": 50,
+     "hours_summer": 14,
+     "hours_winter": 0,
+     "days_per_week": 7,
+     "role": "essential",
+     "run": "fixed",
+     "usual_start": 18,
+     "window_start": 0,
+     "window_end": 24,
+     "type_id": null,
+     "on_backup": false,
+     "min_run_minutes": 0,
+     "precool": false
+    }
+   ],
+   "result": {
+    "key": "fan_efficient_2",
+    "name": "Ceiling fan (energy-efficient)",
+    "quantity": 1,
+    "power_w": 50,
+    "hours_summer": 14,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 18,
+    "window_start": 0,
+    "window_end": 24,
+    "type_id": "fan_efficient",
+    "on_backup": false,
+    "min_run_minutes": 0,
+    "precool": false
+   }
+  }
+ ],
+ "monthlyUnits": [
+  {
+   "home": "Small protected home (Lahore)",
+   "summer": 184.07373714285717,
+   "winter": 98.95373714285715
+  },
+  {
+   "home": "Unprotected 300-unit home (Islamabad)",
+   "summer": 516.1763657142857,
+   "winter": 148.3363657142857
+  },
+  {
+   "home": "TOU home with 5 kW of solar (Lahore)",
+   "summer": 1124.632365714286,
+   "winter": 328.1523657142857
+  },
+  {
+   "home": "UPS home with lead-acid batteries (Multan)",
+   "summer": 628.6563657142858,
+   "winter": 142.25636571428572
+  },
+  {
+   "home": "Hybrid home with a lithium battery (Karachi)",
+   "summer": 946.9747657142857,
+   "winter": 186.97476571428572
+  },
+  {
+   "home": "all types",
+   "summer": 1743.1872457142854,
+   "winter": 347.82724571428565
+  },
+  {
+   "home": "empty",
+   "summer": 0,
+   "winter": 0
+  }
+ ],
+ "isAc": [
+  {
+   "key": "fan_conventional",
+   "type_id": "fan_conventional",
+   "isAc": false
+  },
+  {
+   "key": "led_bulb",
+   "type_id": "led_bulb",
+   "isAc": false
+  },
+  {
+   "key": "fridge",
+   "type_id": "fridge",
+   "isAc": false
+  },
+  {
+   "key": "led_tv",
+   "type_id": "led_tv",
+   "isAc": false
+  },
+  {
+   "key": "water_motor",
+   "type_id": "water_motor",
+   "isAc": false
+  },
+  {
+   "key": "iron",
+   "type_id": "iron",
+   "isAc": false
+  },
+  {
+   "key": "washing_machine",
+   "type_id": "washing_machine",
+   "isAc": false
+  },
+  {
+   "key": "fan_conventional",
+   "type_id": "fan_conventional",
+   "isAc": false
+  },
+  {
+   "key": "led_bulb",
+   "type_id": "led_bulb",
+   "isAc": false
+  },
+  {
+   "key": "fridge",
+   "type_id": "fridge",
+   "isAc": false
+  },
+  {
+   "key": "ac_inverter_1_5ton",
+   "type_id": "ac_inverter_1_5ton",
+   "isAc": true
+  },
+  {
+   "key": "led_tv",
+   "type_id": "led_tv",
+   "isAc": false
+  },
+  {
+   "key": "wifi_router",
+   "type_id": "wifi_router",
+   "isAc": false
+  },
+  {
+   "key": "laptop",
+   "type_id": "laptop",
+   "isAc": false
+  },
+  {
+   "key": "water_motor",
+   "type_id": "water_motor",
+   "isAc": false
+  },
+  {
+   "key": "washing_machine",
+   "type_id": "washing_machine",
+   "isAc": false
+  },
+  {
+   "key": "iron",
+   "type_id": "iron",
+   "isAc": false
+  },
+  {
+   "key": "fan_conventional",
+   "type_id": "fan_conventional",
+   "isAc": false
+  },
+  {
+   "key": "led_bulb",
+   "type_id": "led_bulb",
+   "isAc": false
+  },
+  {
+   "key": "fridge",
+   "type_id": "fridge",
+   "isAc": false
+  },
+  {
+   "key": "deep_freezer",
+   "type_id": "deep_freezer",
+   "isAc": false
+  },
+  {
+   "key": "ac_inverter_1_5ton",
+   "type_id": "ac_inverter_1_5ton",
+   "isAc": true
+  },
+  {
+   "key": "ac_inverter_1_5ton_2",
+   "type_id": "ac_inverter_1_5ton",
+   "isAc": true
+  },
+  {
+   "key": "led_tv",
+   "type_id": "led_tv",
+   "isAc": false
+  },
+  {
+   "key": "wifi_router",
+   "type_id": "wifi_router",
+   "isAc": false
+  },
+  {
+   "key": "laptop",
+   "type_id": "laptop",
+   "isAc": false
+  },
+  {
+   "key": "water_motor",
+   "type_id": "water_motor",
+   "isAc": false
+  },
+  {
+   "key": "washing_machine",
+   "type_id": "washing_machine",
+   "isAc": false
+  },
+  {
+   "key": "iron",
+   "type_id": "iron",
+   "isAc": false
+  },
+  {
+   "key": "geyser_electric",
+   "type_id": "geyser_electric",
+   "isAc": false
+  },
+  {
+   "key": "kettle",
+   "type_id": "kettle",
+   "isAc": false
+  },
+  {
+   "key": "microwave",
+   "type_id": "microwave",
+   "isAc": false
+  },
+  {
+   "key": "fan_conventional",
+   "type_id": "fan_conventional",
+   "isAc": false
+  },
+  {
+   "key": "led_bulb",
+   "type_id": "led_bulb",
+   "isAc": false
+  },
+  {
+   "key": "fridge",
+   "type_id": "fridge",
+   "isAc": false
+  },
+  {
+   "key": "ac_non_inverter_1ton",
+   "type_id": "ac_non_inverter_1ton",
+   "isAc": true
+  },
+  {
+   "key": "led_tv",
+   "type_id": "led_tv",
+   "isAc": false
+  },
+  {
+   "key": "wifi_router",
+   "type_id": "wifi_router",
+   "isAc": false
+  },
+  {
+   "key": "water_motor",
+   "type_id": "water_motor",
+   "isAc": false
+  },
+  {
+   "key": "washing_machine",
+   "type_id": "washing_machine",
+   "isAc": false
+  },
+  {
+   "key": "iron",
+   "type_id": "iron",
+   "isAc": false
+  },
+  {
+   "key": "fan_efficient",
+   "type_id": "fan_efficient",
+   "isAc": false
+  },
+  {
+   "key": "led_bulb",
+   "type_id": "led_bulb",
+   "isAc": false
+  },
+  {
+   "key": "fridge",
+   "type_id": "fridge",
+   "isAc": false
+  },
+  {
+   "key": "ac_inverter_1_5ton",
+   "type_id": "ac_inverter_1_5ton",
+   "isAc": true
+  },
+  {
+   "key": "led_tv",
+   "type_id": "led_tv",
+   "isAc": false
+  },
+  {
+   "key": "wifi_router",
+   "type_id": "wifi_router",
+   "isAc": false
+  },
+  {
+   "key": "laptop",
+   "type_id": "laptop",
+   "isAc": false
+  },
+  {
+   "key": "water_motor",
+   "type_id": "water_motor",
+   "isAc": false
+  },
+  {
+   "key": "washing_machine",
+   "type_id": "washing_machine",
+   "isAc": false
+  },
+  {
+   "key": "iron",
+   "type_id": "iron",
+   "isAc": false
+  },
+  {
+   "key": "kettle",
+   "type_id": "kettle",
+   "isAc": false
+  },
+  {
+   "key": "microwave",
+   "type_id": "microwave",
+   "isAc": false
+  },
+  {
+   "key": "null",
+   "type_id": null,
+   "isAc": false
+  }
+ ],
+ "niceScale": [
+  {
+   "lo": 0,
+   "hi": 0,
+   "count": "default",
+   "out": {
+    "domain": [
+     0,
+     1
+    ],
+    "ticks": [
+     0,
+     0.25,
+     0.5,
+     0.75,
+     1
+    ]
+   }
+  },
+  {
+   "lo": 0,
+   "hi": 1,
+   "count": "default",
+   "out": {
+    "domain": [
+     0,
+     1
+    ],
+    "ticks": [
+     0,
+     0.25,
+     0.5,
+     0.75,
+     1
+    ]
+   }
+  },
+  {
+   "lo": 0,
+   "hi": 0.1,
+   "count": "default",
+   "out": {
+    "domain": [
+     0,
+     0.1
+    ],
+    "ticks": [
+     0,
+     0.025,
+     0.05,
+     0.075,
+     0.1
+    ]
+   }
+  },
+  {
+   "lo": 0,
+   "hi": 3.7,
+   "count": "default",
+   "out": {
+    "domain": [
+     0,
+     4
+    ],
+    "ticks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "lo": 0,
+   "hi": 33566,
+   "count": "default",
+   "out": {
+    "domain": [
+     0,
+     40000
+    ],
+    "ticks": [
+     0,
+     10000,
+     20000,
+     30000,
+     40000
+    ]
+   }
+  },
+  {
+   "lo": -2.5,
+   "hi": 10,
+   "count": "default",
+   "out": {
+    "domain": [
+     -5,
+     10
+    ],
+    "ticks": [
+     -5,
+     0,
+     5,
+     10
+    ]
+   }
+  },
+  {
+   "lo": 22,
+   "hi": 31,
+   "count": "default",
+   "out": {
+    "domain": [
+     20,
+     32.5
+    ],
+    "ticks": [
+     20,
+     22.5,
+     25,
+     27.5,
+     30,
+     32.5
+    ]
+   }
+  },
+  {
+   "lo": 0,
+   "hi": 1e-10,
+   "count": "default",
+   "out": {
+    "domain": [
+     0,
+     1
+    ],
+    "ticks": [
+     0,
+     0.25,
+     0.5,
+     0.75,
+     1
+    ]
+   }
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "count": "default",
+   "out": {
+    "domain": [
+     5,
+     5.6000000000000005
+    ],
+    "ticks": [
+     5,
+     5.2,
+     5.4,
+     5.6
+    ]
+   }
+  },
+  {
+   "lo": -5,
+   "hi": -5,
+   "count": "default",
+   "out": {
+    "domain": [
+     -5,
+     -4.4
+    ],
+    "ticks": [
+     -5,
+     -4.8,
+     -4.6,
+     -4.4
+    ]
+   }
+  },
+  {
+   "lo": "__NaN__",
+   "hi": 1,
+   "count": "default",
+   "out": {
+    "domain": [
+     0,
+     1
+    ],
+    "ticks": [
+     0,
+     0.5,
+     1
+    ]
+   }
+  },
+  {
+   "lo": 0,
+   "hi": "__Inf__",
+   "count": "default",
+   "out": {
+    "domain": [
+     0,
+     1
+    ],
+    "ticks": [
+     0,
+     0.5,
+     1
+    ]
+   }
+  },
+  {
+   "lo": 0,
+   "hi": 47.3,
+   "count": "default",
+   "out": {
+    "domain": [
+     0,
+     60
+    ],
+    "ticks": [
+     0,
+     20,
+     40,
+     60
+    ]
+   }
+  },
+  {
+   "lo": 0,
+   "hi": 1234,
+   "count": 6,
+   "out": {
+    "domain": [
+     0,
+     1250
+    ],
+    "ticks": [
+     0,
+     250,
+     500,
+     750,
+     1000,
+     1250
+    ]
+   }
+  },
+  {
+   "lo": 0.3,
+   "hi": 0.9,
+   "count": 3,
+   "out": {
+    "domain": [
+     0.25,
+     1
+    ],
+    "ticks": [
+     0.25,
+     0.5,
+     0.75,
+     1
+    ]
+   }
+  },
+  {
+   "lo": 19.5,
+   "hi": 33.2,
+   "count": 5,
+   "out": {
+    "domain": [
+     15,
+     35
+    ],
+    "ticks": [
+     15,
+     20,
+     25,
+     30,
+     35
+    ]
+   }
+  },
+  {
+   "lo": -1200,
+   "hi": 3400,
+   "count": 4,
+   "out": {
+    "domain": [
+     -2000,
+     4000
+    ],
+    "ticks": [
+     -2000,
+     0,
+     2000,
+     4000
+    ]
+   }
+  },
+  {
+   "lo": 0,
+   "hi": 2.49,
+   "count": "default",
+   "out": {
+    "domain": [
+     0,
+     3
+    ],
+    "ticks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "lo": 0,
+   "hi": 12000000,
+   "count": "default",
+   "out": {
+    "domain": [
+     0,
+     15000000
+    ],
+    "ticks": [
+     0,
+     5000000,
+     10000000,
+     15000000
+    ]
+   }
+  }
+ ],
+ "niceStep": [
+  {
+   "range": 1,
+   "count": 4,
+   "out": 0.25
+  },
+  {
+   "range": 3.7,
+   "count": 4,
+   "out": 1
+  },
+  {
+   "range": 33566,
+   "count": 4,
+   "out": 10000
+  },
+  {
+   "range": 12.5,
+   "count": 4,
+   "out": 5
+  },
+  {
+   "range": 0.1,
+   "count": 4,
+   "out": 0.025
+  },
+  {
+   "range": 4600,
+   "count": 4,
+   "out": 2000
+  },
+  {
+   "range": 7,
+   "count": 0,
+   "out": 10
+  },
+  {
+   "range": 250,
+   "count": 5,
+   "out": 50
+  }
+ ],
+ "compact": [
+  {
+   "v": 0.001,
+   "out": "0.001"
+  },
+  {
+   "v": 0.05,
+   "out": "0.05"
+  },
+  {
+   "v": 0.5,
+   "out": "0.5"
+  },
+  {
+   "v": 1,
+   "out": "1"
+  },
+  {
+   "v": 9.99,
+   "out": "10"
+  },
+  {
+   "v": 10,
+   "out": "10"
+  },
+  {
+   "v": 99.5,
+   "out": "100"
+  },
+  {
+   "v": 999,
+   "out": "999"
+  },
+  {
+   "v": 1000,
+   "out": "1k"
+  },
+  {
+   "v": 1500,
+   "out": "1.5k"
+  },
+  {
+   "v": 12345,
+   "out": "12.3k"
+  },
+  {
+   "v": 999999,
+   "out": "1,000k"
+  },
+  {
+   "v": 1000000,
+   "out": "1M"
+  },
+  {
+   "v": 2500000,
+   "out": "2.5M"
+  }
+ ],
+ "runs": [
+  {
+   "flags": [],
+   "out": []
+  },
+  {
+   "flags": [
+    false
+   ],
+   "out": []
+  },
+  {
+   "flags": [
+    true
+   ],
+   "out": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "flags": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "out": [
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "flags": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "out": [
+    [
+     2,
+     4
+    ],
+    [
+     7,
+     8
+    ]
+   ]
+  },
+  {
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "out": [
+    [
+     17,
+     21
+    ]
+   ]
+  }
+ ],
+ "tickInterval": [
+  {
+   "slotMinutes": 15,
+   "out": 11
+  },
+  {
+   "slotMinutes": 30,
+   "out": 5
+  },
+  {
+   "slotMinutes": 60,
+   "out": 2
+  }
+ ],
+ "powers": [
+  {
+   "min": 0.01,
+   "max": 500,
+   "out": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100,
+    1000
+   ]
+  },
+  {
+   "min": 1,
+   "max": 1000,
+   "out": [
+    1,
+    10,
+    100,
+    1000
+   ]
+  },
+  {
+   "min": 0.5,
+   "max": 0.5,
+   "out": [
+    0.1,
+    1
+   ]
+  },
+  {
+   "min": 3,
+   "max": 70000,
+   "out": [
+    1,
+    10,
+    100,
+    1000,
+    10000,
+    100000
+   ]
+  }
+ ],
+ "inputs": {
+  "types": [
+   {
+    "id": "fan_conventional",
+    "name": "Ceiling fan (conventional)",
+    "power_w": 100,
+    "power_min_w": 75,
+    "power_max_w": 130,
+    "hours_summer": 14,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 18,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "ProPakistani, Jun 2025 (80-130 W); WealthPK, May 2023 (over 75 W)",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "ceiling fan",
+     "pankha",
+     "fan"
+    ]
+   },
+   {
+    "id": "fan_efficient",
+    "name": "Ceiling fan (energy-efficient)",
+    "power_w": 50,
+    "power_min_w": 40,
+    "power_max_w": 65,
+    "hours_summer": 14,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 18,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "ProPakistani, Jun 2025 (45-55 W); NEECA target 40-60 W via WealthPK, May 2023",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "inverter fan",
+     "dc fan",
+     "energy saver fan",
+     "pankha"
+    ]
+   },
+   {
+    "id": "led_bulb",
+    "name": "LED bulb or tube",
+    "power_w": 12,
+    "power_min_w": 3,
+    "power_max_w": 40,
+    "hours_summer": 6,
+    "hours_winter": 6,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 18,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "Typical label value (assumption); range is an assumption",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "bulb",
+     "light",
+     "batti",
+     "led"
+    ]
+   },
+   {
+    "id": "fridge",
+    "name": "Fridge-freezer (about 350 L)",
+    "power_w": 70.8,
+    "power_min_w": 25,
+    "power_max_w": 150,
+    "hours_summer": 24,
+    "hours_winter": 24,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 0,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "1.7 kWh a day as a steady average: most a new 350 L model may use under NEECA's limit 0.576 x adjusted volume + 420 kWh a year (SRO 414(I)/2024, via CLASP); range is an assumption",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "refrigerator",
+     "fridge",
+     "frij",
+     "freezer"
+    ]
+   },
+   {
+    "id": "deep_freezer",
+    "name": "Deep freezer",
+    "power_w": 62.5,
+    "power_min_w": 25,
+    "power_max_w": 150,
+    "hours_summer": 24,
+    "hours_winter": 24,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 0,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "1.5 kWh a day placeholder; no reliable source found. Use the label's kWh a year divided by 365",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "freezer",
+     "deep freezer"
+    ]
+   },
+   {
+    "id": "ac_inverter_1ton",
+    "name": "Inverter AC, 1 ton",
+    "power_w": 900,
+    "power_min_w": 300,
+    "power_max_w": 1450,
+    "hours_summer": 8,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "comfort",
+    "run": "fixed",
+    "usual_start": 22,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "OLX Pakistan, Apr 2025: 0.9 kWh per running hour (300-1,450 W)",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "air conditioner",
+     "ac",
+     "inverter ac"
+    ]
+   },
+   {
+    "id": "ac_inverter_1_5ton",
+    "name": "Inverter AC, 1.5 ton",
+    "power_w": 1300,
+    "power_min_w": 400,
+    "power_max_w": 2500,
+    "hours_summer": 8,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "comfort",
+    "run": "fixed",
+    "usual_start": 22,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "OLX Pakistan, Apr 2025: 1.3 kWh per running hour (400-2,500 W)",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "air conditioner",
+     "ac",
+     "inverter ac",
+     "split"
+    ]
+   },
+   {
+    "id": "ac_inverter_2ton",
+    "name": "Inverter AC, 2 ton",
+    "power_w": 1800,
+    "power_min_w": 600,
+    "power_max_w": 2700,
+    "hours_summer": 8,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "comfort",
+    "run": "fixed",
+    "usual_start": 22,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "OLX Pakistan, Apr 2025: 1.8 kWh per running hour (600-2,700 W)",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "air conditioner",
+     "ac",
+     "inverter ac"
+    ]
+   },
+   {
+    "id": "ac_non_inverter_1ton",
+    "name": "Non-inverter AC, 1 ton",
+    "power_w": 1500,
+    "power_min_w": 1000,
+    "power_max_w": 1800,
+    "hours_summer": 8,
+    "hours_winter": 0,
+    "days_per_week": 7,
+    "role": "comfort",
+    "run": "fixed",
+    "usual_start": 22,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "OLX Pakistan, Apr 2025: 1,500 W while the compressor runs; range is an assumption",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "air conditioner",
+     "ac",
+     "non inverter ac",
+     "window ac"
+    ]
+   },
+   {
+    "id": "water_motor",
+    "name": "Water motor, 1 HP",
+    "power_w": 750,
+    "power_min_w": 250,
+    "power_max_w": 1100,
+    "hours_summer": 1,
+    "hours_winter": 1,
+    "days_per_week": 7,
+    "role": "flexible",
+    "run": "pausable",
+    "usual_start": 19,
+    "window_start": 6,
+    "window_end": 22,
+    "source": "1 HP = 746 W output; Penn State EGEE 102 lists pumps at 250-1,100 W",
+    "min_run_minutes": 15,
+    "aliases": [
+     "pump",
+     "water pump",
+     "motor",
+     "tanki motor",
+     "pani ki motor"
+    ]
+   },
+   {
+    "id": "washing_machine",
+    "name": "Washing machine (semi-automatic)",
+    "power_w": 500,
+    "power_min_w": 300,
+    "power_max_w": 600,
+    "hours_summer": 1,
+    "hours_winter": 1,
+    "days_per_week": 3,
+    "role": "flexible",
+    "run": "one_go",
+    "usual_start": 19,
+    "window_start": 8,
+    "window_end": 20,
+    "source": "Penn State EGEE 102: clothes washer 350-500 W",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "washer",
+     "kapray dhonay ki machine",
+     "washing"
+    ]
+   },
+   {
+    "id": "iron",
+    "name": "Iron",
+    "power_w": 1800,
+    "power_min_w": 1000,
+    "power_max_w": 2200,
+    "hours_summer": 0.5,
+    "hours_winter": 0.5,
+    "days_per_week": 7,
+    "role": "flexible",
+    "run": "one_go",
+    "usual_start": 20,
+    "window_start": 8,
+    "window_end": 22,
+    "source": "Penn State EGEE 102: 1,000-1,800 W; Anex AG-1022 label 2,200 W (Powerhouse Express, Oct 2026)",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "press",
+     "istri",
+     "steam iron"
+    ]
+   },
+   {
+    "id": "geyser_electric",
+    "name": "Electric geyser, 50 L",
+    "power_w": 2000,
+    "power_min_w": 1000,
+    "power_max_w": 3000,
+    "hours_summer": 0,
+    "hours_winter": 1.5,
+    "days_per_week": 7,
+    "role": "flexible",
+    "run": "pausable",
+    "usual_start": 18,
+    "window_start": 9,
+    "window_end": 18,
+    "source": "NasGas NEG-50 label, 2,000 W (Powerhouse Express, Oct 2026); range is an assumption",
+    "min_run_minutes": 15,
+    "aliases": [
+     "water heater",
+     "geyser",
+     "geezer",
+     "gizer",
+     "heater",
+     "electric geyser"
+    ]
+   },
+   {
+    "id": "kettle",
+    "name": "Electric kettle",
+    "power_w": 1850,
+    "power_min_w": 1500,
+    "power_max_w": 2200,
+    "hours_summer": 0.17,
+    "hours_winter": 0.17,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 7,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "Westpoint WF-578 label, 1,850 W (Powerhouse Express, Oct 2026); range is an assumption",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "electric kettle",
+     "chai kettle"
+    ]
+   },
+   {
+    "id": "microwave",
+    "name": "Microwave oven",
+    "power_w": 1250,
+    "power_min_w": 750,
+    "power_max_w": 1500,
+    "hours_summer": 0.25,
+    "hours_winter": 0.25,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 13,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "Samsung MG23K3515AK label, 1,250 W input (Powerhouse Express, Oct 2026); Penn State: 750-1,100 W",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "oven",
+     "microwave oven"
+    ]
+   },
+   {
+    "id": "led_tv",
+    "name": "LED TV",
+    "power_w": 60,
+    "power_min_w": 30,
+    "power_max_w": 200,
+    "hours_summer": 5,
+    "hours_winter": 5,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 18,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "Penn State EGEE 102: 40-60 W for a 36-inch set; range is an assumption",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "tv",
+     "television",
+     "led"
+    ]
+   },
+   {
+    "id": "laptop",
+    "name": "Laptop",
+    "power_w": 50,
+    "power_min_w": 20,
+    "power_max_w": 100,
+    "hours_summer": 4,
+    "hours_winter": 4,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 20,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "Penn State EGEE 102; range is an assumption",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "computer",
+     "notebook"
+    ]
+   },
+   {
+    "id": "wifi_router",
+    "name": "Wi-Fi router",
+    "power_w": 10,
+    "power_min_w": 5,
+    "power_max_w": 20,
+    "hours_summer": 24,
+    "hours_winter": 24,
+    "days_per_week": 7,
+    "role": "essential",
+    "run": "fixed",
+    "usual_start": 0,
+    "window_start": 0,
+    "window_end": 24,
+    "source": "Penn State EGEE 102: 5-20 W",
+    "min_run_minutes": 0.0,
+    "aliases": [
+     "router",
+     "internet",
+     "wifi",
+     "modem"
+    ]
+   }
+  ],
+  "homes": [
+   {
+    "name": "Small protected home (Lahore)",
+    "appliances": [
+     {
+      "key": "fan_conventional",
+      "name": "Ceiling fan (conventional)",
+      "quantity": 2,
+      "power_w": 100,
+      "hours_summer": 14,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "fan_conventional",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "led_bulb",
+      "name": "LED bulb or tube",
+      "quantity": 4,
+      "power_w": 12,
+      "hours_summer": 6,
+      "hours_winter": 6,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "led_bulb",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "fridge",
+      "name": "Fridge-freezer (about 350 L)",
+      "quantity": 1,
+      "power_w": 70.8,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "fridge",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "led_tv",
+      "name": "LED TV",
+      "quantity": 1,
+      "power_w": 60,
+      "hours_summer": 5,
+      "hours_winter": 5,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "led_tv",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "water_motor",
+      "name": "Water motor, 1 HP",
+      "quantity": 1,
+      "power_w": 750,
+      "hours_summer": 0.5,
+      "hours_winter": 0.5,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "pausable",
+      "usual_start": 19,
+      "window_start": 6,
+      "window_end": 22,
+      "type_id": "water_motor",
+      "on_backup": false,
+      "min_run_minutes": 15,
+      "precool": false
+     },
+     {
+      "key": "iron",
+      "name": "Iron",
+      "quantity": 1,
+      "power_w": 1800,
+      "hours_summer": 0.25,
+      "hours_winter": 0.25,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "one_go",
+      "usual_start": 20,
+      "window_start": 8,
+      "window_end": 22,
+      "type_id": "iron",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "washing_machine",
+      "name": "Washing machine (semi-automatic)",
+      "quantity": 1,
+      "power_w": 500,
+      "hours_summer": 1,
+      "hours_winter": 1,
+      "days_per_week": 2,
+      "role": "flexible",
+      "run": "one_go",
+      "usual_start": 19,
+      "window_start": 8,
+      "window_end": 20,
+      "type_id": "washing_machine",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     }
+    ]
+   },
+   {
+    "name": "Unprotected 300-unit home (Islamabad)",
+    "appliances": [
+     {
+      "key": "fan_conventional",
+      "name": "Ceiling fan (conventional)",
+      "quantity": 4,
+      "power_w": 100,
+      "hours_summer": 14,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "fan_conventional",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "led_bulb",
+      "name": "LED bulb or tube",
+      "quantity": 8,
+      "power_w": 12,
+      "hours_summer": 6,
+      "hours_winter": 6,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "led_bulb",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "fridge",
+      "name": "Fridge-freezer (about 350 L)",
+      "quantity": 1,
+      "power_w": 70.8,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "fridge",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "ac_inverter_1_5ton",
+      "name": "Inverter AC, 1.5 ton",
+      "quantity": 1,
+      "power_w": 1300,
+      "hours_summer": 5,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "comfort",
+      "run": "fixed",
+      "usual_start": 22,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "ac_inverter_1_5ton",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "led_tv",
+      "name": "LED TV",
+      "quantity": 1,
+      "power_w": 60,
+      "hours_summer": 5,
+      "hours_winter": 5,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "led_tv",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "wifi_router",
+      "name": "Wi-Fi router",
+      "quantity": 1,
+      "power_w": 10,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "wifi_router",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "laptop",
+      "name": "Laptop",
+      "quantity": 1,
+      "power_w": 50,
+      "hours_summer": 4,
+      "hours_winter": 4,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 20,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "laptop",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "water_motor",
+      "name": "Water motor, 1 HP",
+      "quantity": 1,
+      "power_w": 750,
+      "hours_summer": 1,
+      "hours_winter": 1,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "pausable",
+      "usual_start": 19,
+      "window_start": 6,
+      "window_end": 22,
+      "type_id": "water_motor",
+      "on_backup": false,
+      "min_run_minutes": 15,
+      "precool": false
+     },
+     {
+      "key": "washing_machine",
+      "name": "Washing machine (semi-automatic)",
+      "quantity": 1,
+      "power_w": 500,
+      "hours_summer": 1,
+      "hours_winter": 1,
+      "days_per_week": 3,
+      "role": "flexible",
+      "run": "one_go",
+      "usual_start": 19,
+      "window_start": 8,
+      "window_end": 20,
+      "type_id": "washing_machine",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "iron",
+      "name": "Iron",
+      "quantity": 1,
+      "power_w": 1800,
+      "hours_summer": 0.5,
+      "hours_winter": 0.5,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "one_go",
+      "usual_start": 20,
+      "window_start": 8,
+      "window_end": 22,
+      "type_id": "iron",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     }
+    ]
+   },
+   {
+    "name": "TOU home with 5 kW of solar (Lahore)",
+    "appliances": [
+     {
+      "key": "fan_conventional",
+      "name": "Ceiling fan (conventional)",
+      "quantity": 6,
+      "power_w": 100,
+      "hours_summer": 14,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "fan_conventional",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "led_bulb",
+      "name": "LED bulb or tube",
+      "quantity": 12,
+      "power_w": 12,
+      "hours_summer": 6,
+      "hours_winter": 6,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "led_bulb",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "fridge",
+      "name": "Fridge-freezer (about 350 L)",
+      "quantity": 1,
+      "power_w": 70.8,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "fridge",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "deep_freezer",
+      "name": "Deep freezer",
+      "quantity": 1,
+      "power_w": 62.5,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "deep_freezer",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "ac_inverter_1_5ton",
+      "name": "AC in bedroom",
+      "quantity": 1,
+      "power_w": 1300,
+      "hours_summer": 8,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "comfort",
+      "run": "fixed",
+      "usual_start": 22,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "ac_inverter_1_5ton",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "ac_inverter_1_5ton_2",
+      "name": "AC in lounge",
+      "quantity": 1,
+      "power_w": 1300,
+      "hours_summer": 8,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "comfort",
+      "run": "fixed",
+      "usual_start": 15,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "ac_inverter_1_5ton",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": true
+     },
+     {
+      "key": "led_tv",
+      "name": "LED TV",
+      "quantity": 2,
+      "power_w": 60,
+      "hours_summer": 5,
+      "hours_winter": 5,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "led_tv",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "wifi_router",
+      "name": "Wi-Fi router",
+      "quantity": 1,
+      "power_w": 10,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "wifi_router",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "laptop",
+      "name": "Laptop",
+      "quantity": 2,
+      "power_w": 50,
+      "hours_summer": 4,
+      "hours_winter": 4,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 20,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "laptop",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "water_motor",
+      "name": "Water motor, 1 HP",
+      "quantity": 1,
+      "power_w": 750,
+      "hours_summer": 1,
+      "hours_winter": 1,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "pausable",
+      "usual_start": 19,
+      "window_start": 6,
+      "window_end": 22,
+      "type_id": "water_motor",
+      "on_backup": false,
+      "min_run_minutes": 15,
+      "precool": false
+     },
+     {
+      "key": "washing_machine",
+      "name": "Washing machine (semi-automatic)",
+      "quantity": 1,
+      "power_w": 500,
+      "hours_summer": 1,
+      "hours_winter": 1,
+      "days_per_week": 3,
+      "role": "flexible",
+      "run": "one_go",
+      "usual_start": 19,
+      "window_start": 8,
+      "window_end": 20,
+      "type_id": "washing_machine",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "iron",
+      "name": "Iron",
+      "quantity": 1,
+      "power_w": 1800,
+      "hours_summer": 0.5,
+      "hours_winter": 0.5,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "one_go",
+      "usual_start": 20,
+      "window_start": 8,
+      "window_end": 22,
+      "type_id": "iron",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "geyser_electric",
+      "name": "Electric geyser, 50 L",
+      "quantity": 1,
+      "power_w": 2000,
+      "hours_summer": 0,
+      "hours_winter": 1.5,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "pausable",
+      "usual_start": 18,
+      "window_start": 9,
+      "window_end": 18,
+      "type_id": "geyser_electric",
+      "on_backup": false,
+      "min_run_minutes": 15,
+      "precool": false
+     },
+     {
+      "key": "kettle",
+      "name": "Electric kettle",
+      "quantity": 1,
+      "power_w": 1850,
+      "hours_summer": 0.17,
+      "hours_winter": 0.17,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 7,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "kettle",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "microwave",
+      "name": "Microwave oven",
+      "quantity": 1,
+      "power_w": 1250,
+      "hours_summer": 0.25,
+      "hours_winter": 0.25,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 13,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "microwave",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     }
+    ]
+   },
+   {
+    "name": "UPS home with lead-acid batteries (Multan)",
+    "appliances": [
+     {
+      "key": "fan_conventional",
+      "name": "Ceiling fan (conventional)",
+      "quantity": 5,
+      "power_w": 100,
+      "hours_summer": 14,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "fan_conventional",
+      "on_backup": true,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "led_bulb",
+      "name": "LED bulb or tube",
+      "quantity": 8,
+      "power_w": 12,
+      "hours_summer": 6,
+      "hours_winter": 6,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "led_bulb",
+      "on_backup": true,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "fridge",
+      "name": "Fridge-freezer (about 350 L)",
+      "quantity": 1,
+      "power_w": 70.8,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "fridge",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "ac_non_inverter_1ton",
+      "name": "Non-inverter AC, 1 ton",
+      "quantity": 1,
+      "power_w": 1500,
+      "hours_summer": 6,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "comfort",
+      "run": "fixed",
+      "usual_start": 22,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "ac_non_inverter_1ton",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "led_tv",
+      "name": "LED TV",
+      "quantity": 1,
+      "power_w": 60,
+      "hours_summer": 5,
+      "hours_winter": 5,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "led_tv",
+      "on_backup": true,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "wifi_router",
+      "name": "Wi-Fi router",
+      "quantity": 1,
+      "power_w": 10,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "wifi_router",
+      "on_backup": true,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "water_motor",
+      "name": "Water motor, 1 HP",
+      "quantity": 1,
+      "power_w": 750,
+      "hours_summer": 1,
+      "hours_winter": 1,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "pausable",
+      "usual_start": 19,
+      "window_start": 6,
+      "window_end": 22,
+      "type_id": "water_motor",
+      "on_backup": false,
+      "min_run_minutes": 15,
+      "precool": false
+     },
+     {
+      "key": "washing_machine",
+      "name": "Washing machine (semi-automatic)",
+      "quantity": 1,
+      "power_w": 500,
+      "hours_summer": 1,
+      "hours_winter": 1,
+      "days_per_week": 3,
+      "role": "flexible",
+      "run": "one_go",
+      "usual_start": 19,
+      "window_start": 8,
+      "window_end": 20,
+      "type_id": "washing_machine",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "iron",
+      "name": "Iron",
+      "quantity": 1,
+      "power_w": 1800,
+      "hours_summer": 0.5,
+      "hours_winter": 0.5,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "one_go",
+      "usual_start": 20,
+      "window_start": 8,
+      "window_end": 22,
+      "type_id": "iron",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     }
+    ]
+   },
+   {
+    "name": "Hybrid home with a lithium battery (Karachi)",
+    "appliances": [
+     {
+      "key": "fan_efficient",
+      "name": "Ceiling fan (energy-efficient)",
+      "quantity": 6,
+      "power_w": 50,
+      "hours_summer": 14,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "fan_efficient",
+      "on_backup": true,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "led_bulb",
+      "name": "LED bulb or tube",
+      "quantity": 10,
+      "power_w": 12,
+      "hours_summer": 6,
+      "hours_winter": 6,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "led_bulb",
+      "on_backup": true,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "fridge",
+      "name": "Fridge-freezer (about 350 L)",
+      "quantity": 1,
+      "power_w": 70.8,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "fridge",
+      "on_backup": true,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "ac_inverter_1_5ton",
+      "name": "Inverter AC, 1.5 ton",
+      "quantity": 2,
+      "power_w": 1300,
+      "hours_summer": 8,
+      "hours_winter": 0,
+      "days_per_week": 7,
+      "role": "comfort",
+      "run": "fixed",
+      "usual_start": 22,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "ac_inverter_1_5ton",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "led_tv",
+      "name": "LED TV",
+      "quantity": 2,
+      "power_w": 60,
+      "hours_summer": 5,
+      "hours_winter": 5,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 18,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "led_tv",
+      "on_backup": true,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "wifi_router",
+      "name": "Wi-Fi router",
+      "quantity": 1,
+      "power_w": 10,
+      "hours_summer": 24,
+      "hours_winter": 24,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 0,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "wifi_router",
+      "on_backup": true,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "laptop",
+      "name": "Laptop",
+      "quantity": 2,
+      "power_w": 50,
+      "hours_summer": 4,
+      "hours_winter": 4,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 20,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "laptop",
+      "on_backup": true,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "water_motor",
+      "name": "Water motor, 1 HP",
+      "quantity": 1,
+      "power_w": 750,
+      "hours_summer": 1,
+      "hours_winter": 1,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "pausable",
+      "usual_start": 19,
+      "window_start": 6,
+      "window_end": 22,
+      "type_id": "water_motor",
+      "on_backup": true,
+      "min_run_minutes": 15,
+      "precool": false
+     },
+     {
+      "key": "washing_machine",
+      "name": "Washing machine (semi-automatic)",
+      "quantity": 1,
+      "power_w": 500,
+      "hours_summer": 1,
+      "hours_winter": 1,
+      "days_per_week": 3,
+      "role": "flexible",
+      "run": "one_go",
+      "usual_start": 19,
+      "window_start": 8,
+      "window_end": 20,
+      "type_id": "washing_machine",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "iron",
+      "name": "Iron",
+      "quantity": 1,
+      "power_w": 1800,
+      "hours_summer": 0.5,
+      "hours_winter": 0.5,
+      "days_per_week": 7,
+      "role": "flexible",
+      "run": "one_go",
+      "usual_start": 20,
+      "window_start": 8,
+      "window_end": 22,
+      "type_id": "iron",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "kettle",
+      "name": "Electric kettle",
+      "quantity": 1,
+      "power_w": 1850,
+      "hours_summer": 0.17,
+      "hours_winter": 0.17,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 7,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "kettle",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     },
+     {
+      "key": "microwave",
+      "name": "Microwave oven",
+      "quantity": 1,
+      "power_w": 1250,
+      "hours_summer": 0.25,
+      "hours_winter": 0.25,
+      "days_per_week": 7,
+      "role": "essential",
+      "run": "fixed",
+      "usual_start": 13,
+      "window_start": 0,
+      "window_end": 24,
+      "type_id": "microwave",
+      "on_backup": false,
+      "min_run_minutes": 0.0,
+      "precool": false
+     }
+    ]
+   }
+  ]
+ }
+}

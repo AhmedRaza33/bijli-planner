@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Pakistani households pay very different prices for the same unit of electricity depending on when they use it, how much they use in the month, and whether it comes from the grid, from their own solar panels or from a battery. We built a web app, Bijli planner, that takes a household's connection, solar, battery, load-shedding hours and appliances, and plans each day so that the bill is as low as it can be without ever breaking a requirement the household set. The planner is a mixed-integer linear program solved with HiGHS, cross-checked by our own simplex method, branch and bound, greedy algorithms, dynamic programs and brute force. On the five sample homes, the plan saves Rs 3,198 a month in July and Rs 9,227 in December for a time-of-use home with 5 kW of solar, and nothing for slab-billed homes without solar, whose price is the same at every hour. We also prove that the scheduling problem is NP-hard (by reduction from PARTITION), show why Dijkstra's algorithm fails on the battery's shortest-path graph, and measure the running time of every algorithm against its theoretical bound.
+Pakistani households pay very different prices for the same unit of electricity depending on when they use it, how much they use in the month, and whether it comes from the grid, from their own solar panels or from a battery. We built a web app, Bijli planner, that takes a household's connection, solar, battery, load-shedding hours and appliances (starting from its electricity bill, read in the browser), and plans each day so that the bill is as low as it can be without ever breaking a requirement the household set. The planner is a mixed-integer linear program solved with HiGHS, cross-checked by our own simplex method, branch and bound, greedy algorithms, dynamic programs and brute force. On the five sample homes, the plan saves Rs 3,198 a month in July and Rs 9,227 in December for a time-of-use home with 5 kW of solar, and nothing for slab-billed homes without solar, whose price is the same at every hour. We also prove that the scheduling problem is NP-hard (by reduction from PARTITION), show why Dijkstra's algorithm fails on the battery's shortest-path graph, and measure the running time of every algorithm against its theoretical bound.
 
 ## 1. The problem
 
@@ -30,7 +30,7 @@ From the project specification:
 4. **Energy charges stay separate from the payable bill**, which adds fixed charges, adjustments and taxes.
 5. **No outdated or unverified rates.** Every tariff has an effective date, a source and a status; the app shows them.
 6. **Results are labelled as estimates** wherever money is shown.
-7. **Incremental development**: a Streamlit MVP first, then the optimization core, then accuracy and slabs, then the website.
+7. **Incremental development**: a Streamlit MVP first, then the optimization core, then accuracy and slabs, then the website, then a redesign of the website on Next.js with bill reading, checked against the first website's results (section 8).
 
 ## 3. Data
 
@@ -49,10 +49,12 @@ New tariffs go through a **two-person workflow** on the admin page: one person c
 ## 4. System design
 
 ```
- Phone or desktop browser (React 19 + TypeScript + Recharts)
-   │  household JSON from localStorage, X-Client-Id header
+ Phone or desktop browser (Next.js + TypeScript + Tailwind + Recharts)
+   │  household JSON from localStorage, X-Client-Id header; bills read on the device
    ▼
- FastAPI backend (api/) ── serves the built website too
+ Next.js server (web/) ── forwards /api/* to the planner
+   ▼
+ FastAPI backend (api/)
    │
    ├── planner: household + month ─► load model, calibration, solar, prices
    │                               ─► day problem ─► solver ─► schedule ─► two bills
@@ -62,11 +64,11 @@ New tariffs go through a **two-person workflow** on the admin page: one person c
 ```
 
 - **Engine** (`bijli/`): pure Python with NumPy and SciPy, no web code. The same engine runs the Phase 1 Streamlit app and the website.
-- **API** (`api/`): 28 routes. Plans are computed per request from the household the browser sends, so planning needs no account.
+- **API** (`api/`): 27 routes under `/api`. Plans are computed per request from the household the browser sends, so planning needs no account.
 - **Database**: 18 tables in three groups: reference data (tariff versions, rates, TOU windows, bill components, export rates, locations, hourly solar, appliance types), households (homes, appliances, bills, storage, outage windows) and results (optimization runs, per-slot results, schedule items, bill estimates). Reference tables are rebuilt from the versioned files at start-up and after each publish.
 - **Privacy**: a household stays in the browser unless the user saves it; saved homes are filed under a random id that only that browser knows.
 - **Security**: admin tokens come from `ADMIN_TOKENS` or are generated at random on first start (there are no default passwords), are compared in constant time, and the creator of a draft can never verify it.
-- **Website**: phone first (large tap targets, a bottom tab bar), with a five-step setup wizard, then Plan, Bill, What-if and Settings tabs. Every chart has a "Show table" view, status colours always come with an icon and a label, and the light and dark themes were checked for colour-blind separation.
+- **Website** (`web/`, Next.js App Router with TypeScript and Tailwind): a home page, then setup from last month's bill or by hand in four steps, then Plan, Bill, What-if and Settings. Phone first (large tap targets, a bottom tab bar). Every chart has a "Show table" view, status colours always come with an icon and a label, and the light and dark themes were checked for colour-blind separation.
 
 ## 5. Models
 
@@ -210,10 +212,11 @@ The measurements match the theory: KMP's comparisons do not grow with the patter
 
 ## 8. Testing and verification
 
-- **265 automated tests** (pytest, about 20 seconds): golden bills for the five sample homes checked by hand; property tests with Hypothesis on the schedulers (windows, total run time, one-go blocks and minimum runs always hold); every exact method against brute force on small days; our simplex and branch and bound against HiGHS, including duals; the battery DP against the MILP; the segment tree against a plain list; the Dijkstra counterexample; the covering DP against brute force on 300 random cases; KMP against naive search and Python's `str.find`; the NP reduction against the subset-sum DP on 40 random instances; the tariff workflow; and the API end to end (plans, bad inputs, saved homes private to each browser, the two-person admin rule).
-- **Type checking**: the website builds under TypeScript strict mode.
-- **Continuous integration**: GitHub Actions runs the tests, builds the website and builds the Docker image on every push.
-- **In the browser**: each screen was checked on a phone-sized and a desktop window, in light and dark themes: the setup wizard from a blank home to a plan (with a UPS and a load-shedding hour), the five sample homes in July and December, the bill and what-if screens, saved homes and plan history, the Algorithms page, and the admin workflow (sign-in, draft, validate, the creator refused as verifier, a second admin verifying, the comparison and the SRO check, publishing).
+- **268 automated tests** (pytest, about 20 seconds): golden bills for the five sample homes checked by hand; property tests with Hypothesis on the schedulers (windows, total run time, one-go blocks and minimum runs always hold); every exact method against brute force on small days; our simplex and branch and bound against HiGHS, including duals; the battery DP against the MILP; the segment tree against a plain list; the Dijkstra counterexample; the covering DP against brute force on 300 random cases; KMP against naive search and Python's `str.find`; the NP reduction against the subset-sum DP on 40 random instances; the tariff workflow; and the API end to end (plans, bad inputs, saved homes private to each browser, the two-person admin rule).
+- **Website checks**: ESLint, TypeScript strict mode, and 194 unit tests (Vitest): the bill reader on text, scanned and photographed bills, and the website's own helpers (number formats, chart scales, request building, setup defaults) against results recorded from the first website.
+- **The redesign changed no result**: before the website was rebuilt on Next.js, every API request the screens make was recorded (65 plans, 21 planner settings, 463 quick bill checks, 12 what-ifs, the calibration, search and algorithm demos). After it, the same requests gave identical answers, and the new screens show the same numbers as the old ones (for example Rs 3,198 saved in July and Rs 9,227 in December for the TOU home with solar, and Rs 41,996 a year for 3 kWp more panels).
+- **Continuous integration**: GitHub Actions runs the Python tests and the website's lint, type check, unit tests and build on every push, then builds the two Docker images, starts them together and checks that the website reaches the API.
+- **In the browser**: each screen was checked on a phone-sized and a desktop window, in light and dark themes: the setup wizard from a blank home to a plan (with a UPS and a load-shedding hour), the five sample homes in July and December, the bill and what-if screens, saved homes and plan history, the Algorithms page, and the admin workflow (sign-in, draft, validate, the creator refused as verifier, a second admin verifying, the comparison and the SRO check, publishing). After the redesign: reading bills as text PDFs, scans and photos, with an empty file, a file that isn't a PDF inside and a PDF that isn't a bill; every page on a phone, a tablet and a desktop width; keyboard focus, labels, headings and colour contrast (WCAG AA in both themes); and the production build of the website.
 
 ## 9. Limitations
 
@@ -226,9 +229,10 @@ The measurements match the theory: KMP's comparisons do not grow with the patter
 | Simple physics | Constant appliance power, a one-node room, ageing only as a wear cost | Conservative defaults that users can change |
 | Load-shedding is unpredictable | Outage hours are the user's estimate | A battery reserve and a separate load-shedding-day plan |
 | Users must act | The app recommends; it doesn't switch anything | Short actions with a reason and a Done tick |
+| Bill layouts differ | The bill reader can miss values on an unfamiliar layout or a blurry photo | Each value is marked as read, to check, worked out or not found; gaps stay blank, and nothing is used until the person confirms |
 | NP-hard in general | Long horizons or many homes can be slow to solve exactly | HiGHS with a time limit, and the greedy fallback |
 
-Also not tested on this machine: PostgreSQL (SQLite is what the tests use) and the Docker image (Docker isn't installed here; CI builds it).
+Also not tested on this machine: PostgreSQL (SQLite is what the tests use), the Docker images (Docker isn't installed here; CI builds them and starts them together) and a Vercel deployment.
 
 ## 10. Future work
 

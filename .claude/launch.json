@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "bijli-site",
+      "name": "bijli-api",
       "runtimeExecutable": "python",
       "runtimeArgs": [
         "-m",
@@ -12,6 +12,18 @@
         "8000"
       ],
       "port": 8000
+    },
+    {
+      "name": "bijli-web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "web/node_modules/next/dist/bin/next",
+        "dev",
+        "web",
+        "--port",
+        "3000"
+      ],
+      "port": 3000
     },
     {
       "name": "bijli",

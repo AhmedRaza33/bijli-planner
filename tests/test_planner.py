@@ -7,6 +7,7 @@ import pytest
 
 from bijli.models.appliances import from_type
 from bijli.models.household import Household, OutageWindow
+from bijli.models.load import build_load
 from bijli.planner import plan_day, short_name
 from bijli.samples import sample_homes
 from bijli.storage import Store
@@ -133,8 +134,12 @@ def test_fifteen_minute_slots_agree_with_hourly_ones():
     fine = plan_day(home, 2026, 12, slot_minutes=15)
     assert fine.problem.T == 96 and fine.violations == []
     assert fine.load.daily_kwh == pytest.approx(hourly.load.daily_kwh, rel=1e-6)
-    # Finer slots can only fit loads better, and the bill stays within a few percent.
-    assert fine.bill_plan.net_cost <= hourly.bill_plan.net_cost * 1.03
+    # Finer slots also time the usual habits differently, so both bills move a little;
+    # the saving the plan finds stays the same within a few percent.
+    hourly_saving = hourly.bill_baseline.net_cost - hourly.bill_plan.net_cost
+    fine_saving = fine.bill_baseline.net_cost - fine.bill_plan.net_cost
+    assert fine_saving == pytest.approx(hourly_saving, rel=0.03)
+    assert fine.bill_plan.net_cost == pytest.approx(hourly.bill_plan.net_cost, rel=0.05)
 
 
 @pytest.mark.parametrize("method", ["greedy", "dp", "milp", "bnb"])
@@ -154,10 +159,14 @@ def test_exact_methods_never_lose_to_the_greedy():
         assert milp.objective_plan <= greedy.objective_plan + 1e-6
 
 
-def test_always_on_appliances_stay_on_after_calibration():
-    plan = plan_day(HOMES["UPS home with lead-acid batteries (Multan)"], 2026, 7)
-    assert plan.k < 1
-    assert (plan.load.fixed_by_appliance["fridge"] > 0).all()
+def test_always_on_appliances_stay_on_when_usage_is_scaled():
+    load = build_load(HOMES["UPS home with lead-acid batteries (Multan)"], 7, k=0.8)
+    assert (load.fixed_by_appliance["fridge"] > 0).all()
+
+
+def test_the_plan_uses_the_list_as_entered():
+    plan = plan_day(HOMES["UPS home with lead-acid batteries (Multan)"], 2026, 7, detail=False)
+    assert plan.k == 1.0
 
 
 def test_outage_windows_wrap_past_midnight():
@@ -168,9 +177,9 @@ def test_outage_windows_wrap_past_midnight():
 
 
 def test_slab_note_near_a_limit():
-    plan = plan_day(HOMES["Unprotected 300-unit home (Islamabad)"], 2026, 12)
+    plan = plan_day(HOMES["Unprotected 300-unit home (Islamabad)"], 2026, 7)
     assert plan.slab_note is not None
-    assert plan.slab_note["limit"] == 200 and plan.slab_note["saving_rs"] > 1000
+    assert plan.slab_note["limit"] == 500 and plan.slab_note["saving_rs"] > 1000
 
 
 def test_short_names():

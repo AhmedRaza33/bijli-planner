@@ -165,3 +165,15 @@ def test_consumer_class_rules():
     assert resolve_consumer_class(3, "auto", [150, 180, 201, 120, 90, 160], t)[0] == "unprotected"
     assert resolve_consumer_class(3, "auto", [150, 180], t)[0] == "unprotected"
     assert resolve_consumer_class(3, "prepaid", [], t)[0] == "prepaid"
+
+
+def test_each_quarter_has_its_own_adjustment():
+    """Apr-Jun 2026 is recovered on Sep-Nov bills at Rs 0.5194, Jul-Sep on Dec-Feb at Rs 1.1948."""
+    tariff = tariff_for(2026, 11)
+    settings = BillSettings("XWDISCO", "unprotected", 2.0)
+    nov = compute_bill(MonthlyUsage(2026, 11, 133), settings, tariff)
+    assert nov.adjustments == pytest.approx(133 * 0.5194)
+    assert nov.payable == pytest.approx((133 * 28.91 + 300 * 2 + 133 * 0.5194) * (1 + GST))
+    dec = compute_bill(MonthlyUsage(2026, 12, 133), settings, tariff_for(2026, 12))
+    assert dec.adjustments == pytest.approx(133 * QTA)
+    assert compute_bill(MonthlyUsage(2026, 8, 133), settings, tariff).adjustments == 0

@@ -46,16 +46,16 @@ def test_dp_table_size_is_k_times_gap():
 
 
 def test_guard_steps_back_under_a_limit_when_it_pays():
-    plan = plan_day(HOMES["Unprotected 300-unit home (Islamabad)"], 2026, 12, detail=False)
+    plan = plan_day(HOMES["Unprotected 300-unit home (Islamabad)"], 2026, 7, detail=False)
     guard = plan.guard
-    assert guard is not None and guard.limit == 200 and guard.need == guard.units - 200
+    assert guard is not None and guard.limit == 500 and guard.need == guard.units - 500
     assert guard.worth_it and guard.saving_rs > guard.comfort_rs
     assert sum(a.units for a in guard.chosen) >= guard.need
     assert guard.bill_after < guard.bill_now
 
 
 def test_guard_reports_the_cliff_when_nothing_covers_it():
-    plan = plan_day(HOMES["UPS home with lead-acid batteries (Multan)"], 2026, 12, detail=False)
+    plan = plan_day(HOMES["Unprotected 300-unit home (Islamabad)"], 2026, 11, detail=False)
     guard = plan.guard
     assert guard is not None and not guard.chosen and not guard.worth_it
     assert "Expect the higher slab" in guard.message

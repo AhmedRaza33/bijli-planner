@@ -798,7 +798,7 @@ def _warnings(home, month, calibration, items, shown: DayCase, billing_class, se
     notes: list[str] = list(setup.variant(shown.problem.has_outages)["notes"])
     problem, schedule, dt = shown.problem, shown.schedule, shown.problem.slot_hours
     season = calibration.get(season_of(month))
-    if season is not None and season.bill_months and not season.applied:
+    if season is not None and season.bill_months and season.match in ("high", "low"):
         warnings.append(season.message)
     unplaced = [i.name for i in items if not i.feasible]
     if unplaced:
